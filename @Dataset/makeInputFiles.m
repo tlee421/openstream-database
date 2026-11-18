@@ -50,6 +50,19 @@ function makeInputFiles(data, opts)
     bcOptions = data.inputOptions2Cell(bcOptions);
 
     Inputs.BoundaryConditions.writeInputFile(data.bcFilePath,TIME,PRESSURE,HIN,MFLOW,bcOptions{:});
+
+    % Obstruction File
+    obsOptions = opts.obstruction;
+    obsOptions = setDefaultOpt(obsOptions, 'ID', 'DEFAULT');
+    obsOptions = setDefaultOpt(obsOptions, 'WALL', entry.obsWall);
+    obsOptions = setDefaultOpt(obsOptions, 'SHAPE' , entry.obsShape);
+    obsOptions = setDefaultOpt(obsOptions, 'DIAMETER' , entry.obsDiameter);
+    obsOptions = setDefaultOpt(obsOptions, 'RLOCATION' , entry.obsRLocation);
+    data.obsID = obsOptions.ID;
+    obsOptions = rmfield(obsOptions,'ID');
+    obsOptions = data.inputOptions2Cell(obsOptions);
+    
+    Inputs.Obstruction.writeInputFile(data.obsFilePath,data.obsID,obsOptions{:});
     
     % Transient boundary conditions (if any)
     if ismember('Transient',entry.Properties.VariableNames)

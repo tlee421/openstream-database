@@ -30,6 +30,7 @@ classdef Dataset < handle
         modelID             = 'DEFAULT'
         geometryID          = 'DEFAULT'
         optionsID           = 'DEFAULT'
+        obsID               = 'DEFAULT'
     end
 
     properties (SetAccess = protected)
@@ -48,6 +49,7 @@ classdef Dataset < handle
         optionsFilePath
         geometryFilePath
         bcFilePath
+        obsFilePath
     end
 
     
@@ -212,6 +214,11 @@ classdef Dataset < handle
             bcFilePath = fullfile(obj.caseFolderPaths.inputs,'bc.inp');
         end
 
+        function obsFilePath = get.obsFilePath(obj)
+        %GET.BCFILEPATH Generate obstruction input file path
+            obsFilePath = fullfile(obj.caseFolderPaths.inputs,'obstruction.inp');
+        end
+
     end
 
     methods
@@ -339,7 +346,8 @@ classdef Dataset < handle
                         'geometry', struct(), ...
                         'model', struct(), ...
                         'options', struct(), ...
-                        'boundaryConditions', struct() ...
+                        'boundaryConditions', struct(), ...
+                        'obstruction', struct()...
                             );
         end
 

@@ -6,11 +6,11 @@
         <TestName>PARAM02_01</TestName>
         <MassFlow>0.055296518</MassFlow>
         <MassFlux>128.0012</MassFlux>
-        <InletEnthalpy>369974.0</InletEnthalpy>
+        <InletEnthalpy>369974</InletEnthalpy>
         <InletQuality>0.7206</InletQuality>
-        <HeatFlux>0.0</HeatFlux>
-        <Power>0.0</Power>
-        <Pressure>150000.0</Pressure>
+        <HeatFlux>0</HeatFlux>
+        <Power>0</Power>
+        <Pressure>143547</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -20,6 +20,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>0.000165395</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>2</TestID>
@@ -27,11 +32,11 @@
         <TestName>PARAM02_02</TestName>
         <MassFlow>0.055296518</MassFlow>
         <MassFlux>128.0012</MassFlux>
-        <InletEnthalpy>369974.0</InletEnthalpy>
+        <InletEnthalpy>369974</InletEnthalpy>
         <InletQuality>0.7206</InletQuality>
-        <HeatFlux>12870.0</HeatFlux>
+        <HeatFlux>12870</HeatFlux>
         <Power>373.43592</Power>
-        <Pressure>150000.0</Pressure>
+        <Pressure>144833</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -41,6 +46,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>0.000147791</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>3</TestID>
@@ -48,11 +58,11 @@
         <TestName>PARAM02_03</TestName>
         <MassFlow>0.055296518</MassFlow>
         <MassFlux>128.0012</MassFlux>
-        <InletEnthalpy>369974.0</InletEnthalpy>
+        <InletEnthalpy>369974</InletEnthalpy>
         <InletQuality>0.7206</InletQuality>
-        <HeatFlux>20737.0</HeatFlux>
+        <HeatFlux>20737</HeatFlux>
         <Power>601.704792</Power>
-        <Pressure>150000.0</Pressure>
+        <Pressure>144137</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -62,6 +72,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>0.000140586</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>4</TestID>
@@ -69,11 +84,11 @@
         <TestName>PARAM02_04</TestName>
         <MassFlow>0.055296518</MassFlow>
         <MassFlux>128.0012</MassFlux>
-        <InletEnthalpy>369974.0</InletEnthalpy>
+        <InletEnthalpy>369974</InletEnthalpy>
         <InletQuality>0.7206</InletQuality>
-        <HeatFlux>23360.0</HeatFlux>
-        <Power>677.8137599999999</Power>
-        <Pressure>150000.0</Pressure>
+        <HeatFlux>23360</HeatFlux>
+        <Power>677.81376</Power>
+        <Pressure>145212</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -83,6 +98,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>0.000128319</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>5</TestID>
@@ -90,11 +110,11 @@
         <TestName>PARAM03_01</TestName>
         <MassFlow>0.055297642</MassFlow>
         <MassFlux>128.0038</MassFlux>
-        <InletEnthalpy>385391.0</InletEnthalpy>
+        <InletEnthalpy>385391</InletEnthalpy>
         <InletQuality>0.8017</InletQuality>
-        <HeatFlux>0.0</HeatFlux>
-        <Power>0.0</Power>
-        <Pressure>150000.0</Pressure>
+        <HeatFlux>0</HeatFlux>
+        <Power>0</Power>
+        <Pressure>146842</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -104,6 +124,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>0.000136508</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>6</TestID>
@@ -111,11 +136,11 @@
         <TestName>PARAM03_02</TestName>
         <MassFlow>0.055297642</MassFlow>
         <MassFlux>128.0038</MassFlux>
-        <InletEnthalpy>385391.0</InletEnthalpy>
+        <InletEnthalpy>385391</InletEnthalpy>
         <InletQuality>0.8017</InletQuality>
-        <HeatFlux>12942.0</HeatFlux>
-        <Power>375.52507199999997</Power>
-        <Pressure>150000.0</Pressure>
+        <HeatFlux>12942</HeatFlux>
+        <Power>375.525072</Power>
+        <Pressure>144020</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -125,6 +150,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>0.00011874</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>7</TestID>
@@ -132,11 +162,11 @@
         <TestName>PARAM03_03</TestName>
         <MassFlow>0.055297642</MassFlow>
         <MassFlux>128.0038</MassFlux>
-        <InletEnthalpy>385391.0</InletEnthalpy>
+        <InletEnthalpy>385391</InletEnthalpy>
         <InletQuality>0.8017</InletQuality>
-        <HeatFlux>15569.0</HeatFlux>
+        <HeatFlux>15569</HeatFlux>
         <Power>451.750104</Power>
-        <Pressure>150000.0</Pressure>
+        <Pressure>144580</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -146,6 +176,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>0.000117469</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>8</TestID>
@@ -153,11 +188,11 @@
         <TestName>PARAM03_04</TestName>
         <MassFlow>0.055297642</MassFlow>
         <MassFlux>128.0038</MassFlux>
-        <InletEnthalpy>385391.0</InletEnthalpy>
+        <InletEnthalpy>385391</InletEnthalpy>
         <InletQuality>0.8017</InletQuality>
-        <HeatFlux>16868.0</HeatFlux>
-        <Power>489.44188799999995</Power>
-        <Pressure>150000.0</Pressure>
+        <HeatFlux>16868</HeatFlux>
+        <Power>489.441888</Power>
+        <Pressure>145227</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -167,6 +202,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>0.000112574</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>9</TestID>
@@ -174,11 +214,11 @@
         <TestName>PARAM04_01</TestName>
         <MassFlow>0.055306152</MassFlow>
         <MassFlux>128.0235</MassFlux>
-        <InletEnthalpy>400504.0</InletEnthalpy>
+        <InletEnthalpy>400504</InletEnthalpy>
         <InletQuality>0.8812</InletQuality>
-        <HeatFlux>0.0</HeatFlux>
-        <Power>0.0</Power>
-        <Pressure>150000.0</Pressure>
+        <HeatFlux>0</HeatFlux>
+        <Power>0</Power>
+        <Pressure>147343</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -188,6 +228,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>0.000117737</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>10</TestID>
@@ -195,11 +240,11 @@
         <TestName>PARAM04_02</TestName>
         <MassFlow>0.055306152</MassFlow>
         <MassFlux>128.0235</MassFlux>
-        <InletEnthalpy>400504.0</InletEnthalpy>
+        <InletEnthalpy>400504</InletEnthalpy>
         <InletQuality>0.8812</InletQuality>
-        <HeatFlux>12857.0</HeatFlux>
-        <Power>373.05871199999996</Power>
-        <Pressure>150000.0</Pressure>
+        <HeatFlux>12857</HeatFlux>
+        <Power>373.058712</Power>
+        <Pressure>148798</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -209,6 +254,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>0.000100109</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>11</TestID>
@@ -216,11 +266,11 @@
         <TestName>PARAM04_03</TestName>
         <MassFlow>0.055306152</MassFlow>
         <MassFlux>128.0235</MassFlux>
-        <InletEnthalpy>400504.0</InletEnthalpy>
+        <InletEnthalpy>400504</InletEnthalpy>
         <InletQuality>0.8812</InletQuality>
-        <HeatFlux>14138.0</HeatFlux>
+        <HeatFlux>14138</HeatFlux>
         <Power>410.228208</Power>
-        <Pressure>150000.0</Pressure>
+        <Pressure>147812</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -230,6 +280,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>9.51e-05</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>12</TestID>
@@ -237,11 +292,11 @@
         <TestName>PARAM04_04</TestName>
         <MassFlow>0.055306152</MassFlow>
         <MassFlux>128.0235</MassFlux>
-        <InletEnthalpy>400504.0</InletEnthalpy>
+        <InletEnthalpy>400504</InletEnthalpy>
         <InletQuality>0.8812</InletQuality>
-        <HeatFlux>15397.0</HeatFlux>
+        <HeatFlux>15397</HeatFlux>
         <Power>446.759352</Power>
-        <Pressure>150000.0</Pressure>
+        <Pressure>147677</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -251,6 +306,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>9.43e-05</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>13</TestID>
@@ -258,11 +318,11 @@
         <TestName>PARAM05_01</TestName>
         <MassFlow>0.056299579</MassFlow>
         <MassFlux>130.3231</MassFlux>
-        <InletEnthalpy>415370.0</InletEnthalpy>
+        <InletEnthalpy>415370</InletEnthalpy>
         <InletQuality>0.9594</InletQuality>
-        <HeatFlux>0.0</HeatFlux>
-        <Power>0.0</Power>
-        <Pressure>150000.0</Pressure>
+        <HeatFlux>0</HeatFlux>
+        <Power>0</Power>
+        <Pressure>147227</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -272,6 +332,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>9.54e-05</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>14</TestID>
@@ -279,11 +344,11 @@
         <TestName>PARAM05_02</TestName>
         <MassFlow>0.056299579</MassFlow>
         <MassFlux>130.3231</MassFlux>
-        <InletEnthalpy>415370.0</InletEnthalpy>
+        <InletEnthalpy>415370</InletEnthalpy>
         <InletQuality>0.9594</InletQuality>
         <HeatFlux>7602.2</HeatFlux>
-        <Power>220.58543519999998</Power>
-        <Pressure>150000.0</Pressure>
+        <Power>220.5854352</Power>
+        <Pressure>146786</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -293,6 +358,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>7.96e-05</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>15</TestID>
@@ -300,11 +370,11 @@
         <TestName>PARAM05_03</TestName>
         <MassFlow>0.056299579</MassFlow>
         <MassFlux>130.3231</MassFlux>
-        <InletEnthalpy>415370.0</InletEnthalpy>
+        <InletEnthalpy>415370</InletEnthalpy>
         <InletQuality>0.9594</InletQuality>
-        <HeatFlux>10111.0</HeatFlux>
-        <Power>293.38077599999997</Power>
-        <Pressure>150000.0</Pressure>
+        <HeatFlux>10111</HeatFlux>
+        <Power>293.380776</Power>
+        <Pressure>146319</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -314,6 +384,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>6.9e-05</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>16</TestID>
@@ -321,11 +396,11 @@
         <TestName>PARAM05_04</TestName>
         <MassFlow>0.056299579</MassFlow>
         <MassFlux>130.3231</MassFlux>
-        <InletEnthalpy>415370.0</InletEnthalpy>
+        <InletEnthalpy>415370</InletEnthalpy>
         <InletQuality>0.9594</InletQuality>
-        <HeatFlux>12552.0</HeatFlux>
+        <HeatFlux>12552</HeatFlux>
         <Power>364.208832</Power>
-        <Pressure>150000.0</Pressure>
+        <Pressure>145245</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -335,6 +410,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>6.39e-05</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>17</TestID>
@@ -342,11 +422,11 @@
         <TestName>PARAM06_01</TestName>
         <MassFlow>0.0642816</MassFlow>
         <MassFlux>148.8</MassFlux>
-        <InletEnthalpy>355602.0</InletEnthalpy>
+        <InletEnthalpy>355602</InletEnthalpy>
         <InletQuality>0.645</InletQuality>
-        <HeatFlux>0.0</HeatFlux>
-        <Power>0.0</Power>
-        <Pressure>150000.0</Pressure>
+        <HeatFlux>0</HeatFlux>
+        <Power>0</Power>
+        <Pressure>142896</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -356,6 +436,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>0.000159369</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>18</TestID>
@@ -363,11 +448,11 @@
         <TestName>PARAM06_02</TestName>
         <MassFlow>0.0642816</MassFlow>
         <MassFlux>148.8</MassFlux>
-        <InletEnthalpy>355602.0</InletEnthalpy>
+        <InletEnthalpy>355602</InletEnthalpy>
         <InletQuality>0.645</InletQuality>
-        <HeatFlux>13125.0</HeatFlux>
+        <HeatFlux>13125</HeatFlux>
         <Power>380.835</Power>
-        <Pressure>150000.0</Pressure>
+        <Pressure>142654</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -377,6 +462,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>0.000142415</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>19</TestID>
@@ -384,11 +474,11 @@
         <TestName>PARAM06_03</TestName>
         <MassFlow>0.0642816</MassFlow>
         <MassFlux>148.8</MassFlux>
-        <InletEnthalpy>355602.0</InletEnthalpy>
+        <InletEnthalpy>355602</InletEnthalpy>
         <InletQuality>0.645</InletQuality>
-        <HeatFlux>18384.0</HeatFlux>
+        <HeatFlux>18384</HeatFlux>
         <Power>533.430144</Power>
-        <Pressure>150000.0</Pressure>
+        <Pressure>142115</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -398,6 +488,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>0.000129309</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>20</TestID>
@@ -405,11 +500,11 @@
         <TestName>PARAM06_04</TestName>
         <MassFlow>0.0642816</MassFlow>
         <MassFlux>148.8</MassFlux>
-        <InletEnthalpy>355602.0</InletEnthalpy>
+        <InletEnthalpy>355602</InletEnthalpy>
         <InletQuality>0.645</InletQuality>
-        <HeatFlux>22300.0</HeatFlux>
-        <Power>647.0568000000001</Power>
-        <Pressure>150000.0</Pressure>
+        <HeatFlux>22300</HeatFlux>
+        <Power>647.0568</Power>
+        <Pressure>142787</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -419,6 +514,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>0.00012746</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>21</TestID>
@@ -426,11 +526,11 @@
         <TestName>PARAM07_01</TestName>
         <MassFlow>0.064282594</MassFlow>
         <MassFlux>148.8023</MassFlux>
-        <InletEnthalpy>369821.0</InletEnthalpy>
+        <InletEnthalpy>369821</InletEnthalpy>
         <InletQuality>0.7198</InletQuality>
-        <HeatFlux>0.0</HeatFlux>
-        <Power>0.0</Power>
-        <Pressure>150000.0</Pressure>
+        <HeatFlux>0</HeatFlux>
+        <Power>0</Power>
+        <Pressure>143072</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -440,6 +540,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>0.000139622</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>22</TestID>
@@ -447,11 +552,11 @@
         <TestName>PARAM07_02</TestName>
         <MassFlow>0.064282594</MassFlow>
         <MassFlux>148.8023</MassFlux>
-        <InletEnthalpy>369821.0</InletEnthalpy>
+        <InletEnthalpy>369821</InletEnthalpy>
         <InletQuality>0.7198</InletQuality>
-        <HeatFlux>13114.0</HeatFlux>
-        <Power>380.51582399999995</Power>
-        <Pressure>150000.0</Pressure>
+        <HeatFlux>13114</HeatFlux>
+        <Power>380.515824</Power>
+        <Pressure>144539</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -461,6 +566,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>0.000119315</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>23</TestID>
@@ -468,11 +578,11 @@
         <TestName>PARAM07_04</TestName>
         <MassFlow>0.064282594</MassFlow>
         <MassFlux>148.8023</MassFlux>
-        <InletEnthalpy>369821.0</InletEnthalpy>
+        <InletEnthalpy>369821</InletEnthalpy>
         <InletQuality>0.7198</InletQuality>
-        <HeatFlux>21000.0</HeatFlux>
-        <Power>609.3359999999999</Power>
-        <Pressure>150000.0</Pressure>
+        <HeatFlux>21000</HeatFlux>
+        <Power>609.336</Power>
+        <Pressure>146942</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -482,6 +592,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>0.000114428</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>24</TestID>
@@ -489,11 +604,11 @@
         <TestName>PARAM08_01</TestName>
         <MassFlow>0.064289894</MassFlow>
         <MassFlux>148.8192</MassFlux>
-        <InletEnthalpy>385011.0</InletEnthalpy>
+        <InletEnthalpy>385011</InletEnthalpy>
         <InletQuality>0.7997</InletQuality>
-        <HeatFlux>0.0</HeatFlux>
-        <Power>0.0</Power>
-        <Pressure>150000.0</Pressure>
+        <HeatFlux>0</HeatFlux>
+        <Power>0</Power>
+        <Pressure>151810</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -503,6 +618,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>0.000120362</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>25</TestID>
@@ -510,11 +630,11 @@
         <TestName>PARAM08_02</TestName>
         <MassFlow>0.064289894</MassFlow>
         <MassFlux>148.8192</MassFlux>
-        <InletEnthalpy>385011.0</InletEnthalpy>
+        <InletEnthalpy>385011</InletEnthalpy>
         <InletQuality>0.7997</InletQuality>
-        <HeatFlux>13105.0</HeatFlux>
+        <HeatFlux>13105</HeatFlux>
         <Power>380.25468</Power>
-        <Pressure>150000.0</Pressure>
+        <Pressure>152836</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -524,6 +644,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>0.00010671</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>26</TestID>
@@ -531,11 +656,11 @@
         <TestName>PARAM08_03</TestName>
         <MassFlow>0.064289894</MassFlow>
         <MassFlux>148.8192</MassFlux>
-        <InletEnthalpy>385011.0</InletEnthalpy>
+        <InletEnthalpy>385011</InletEnthalpy>
         <InletQuality>0.7997</InletQuality>
-        <HeatFlux>15739.0</HeatFlux>
+        <HeatFlux>15739</HeatFlux>
         <Power>456.682824</Power>
-        <Pressure>150000.0</Pressure>
+        <Pressure>152329</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -545,6 +670,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>9.76e-05</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>27</TestID>
@@ -552,11 +682,11 @@
         <TestName>PARAM08_04</TestName>
         <MassFlow>0.064289894</MassFlow>
         <MassFlux>148.8192</MassFlux>
-        <InletEnthalpy>385011.0</InletEnthalpy>
+        <InletEnthalpy>385011</InletEnthalpy>
         <InletQuality>0.7997</InletQuality>
-        <HeatFlux>18366.0</HeatFlux>
+        <HeatFlux>18366</HeatFlux>
         <Power>532.907856</Power>
-        <Pressure>150000.0</Pressure>
+        <Pressure>151885</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -566,6 +696,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>9.61e-05</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>28</TestID>
@@ -573,11 +708,11 @@
         <TestName>PARAM09_01</TestName>
         <MassFlow>0.064282032</MassFlow>
         <MassFlux>148.801</MassFlux>
-        <InletEnthalpy>399991.0</InletEnthalpy>
+        <InletEnthalpy>399991</InletEnthalpy>
         <InletQuality>0.8785</InletQuality>
-        <HeatFlux>0.0</HeatFlux>
-        <Power>0.0</Power>
-        <Pressure>150000.0</Pressure>
+        <HeatFlux>0</HeatFlux>
+        <Power>0</Power>
+        <Pressure>153659</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -587,6 +722,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>0.000105013</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>29</TestID>
@@ -594,11 +734,11 @@
         <TestName>PARAM09_02</TestName>
         <MassFlow>0.064282032</MassFlow>
         <MassFlux>148.801</MassFlux>
-        <InletEnthalpy>399991.0</InletEnthalpy>
+        <InletEnthalpy>399991</InletEnthalpy>
         <InletQuality>0.8785</InletQuality>
-        <HeatFlux>10455.0</HeatFlux>
-        <Power>303.36228000000006</Power>
-        <Pressure>150000.0</Pressure>
+        <HeatFlux>10455</HeatFlux>
+        <Power>303.36228</Power>
+        <Pressure>154618</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -608,6 +748,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>9.21e-05</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>30</TestID>
@@ -615,11 +760,11 @@
         <TestName>PARAM09_03</TestName>
         <MassFlow>0.064282032</MassFlow>
         <MassFlux>148.801</MassFlux>
-        <InletEnthalpy>399991.0</InletEnthalpy>
+        <InletEnthalpy>399991</InletEnthalpy>
         <InletQuality>0.8785</InletQuality>
-        <HeatFlux>13073.0</HeatFlux>
-        <Power>379.32616800000005</Power>
-        <Pressure>150000.0</Pressure>
+        <HeatFlux>13073</HeatFlux>
+        <Power>379.326168</Power>
+        <Pressure>155379</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -629,6 +774,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>8.83e-05</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>31</TestID>
@@ -636,11 +786,11 @@
         <TestName>PARAM09_04</TestName>
         <MassFlow>0.064282032</MassFlow>
         <MassFlux>148.801</MassFlux>
-        <InletEnthalpy>399991.0</InletEnthalpy>
+        <InletEnthalpy>399991</InletEnthalpy>
         <InletQuality>0.8785</InletQuality>
-        <HeatFlux>15635.0</HeatFlux>
+        <HeatFlux>15635</HeatFlux>
         <Power>453.66516</Power>
-        <Pressure>150000.0</Pressure>
+        <Pressure>155929</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -650,6 +800,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>8.21e-05</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>32</TestID>
@@ -657,11 +812,11 @@
         <TestName>PARAM10_01</TestName>
         <MassFlow>0.06328908</MassFlow>
         <MassFlux>146.5025</MassFlux>
-        <InletEnthalpy>415009.0</InletEnthalpy>
+        <InletEnthalpy>415009</InletEnthalpy>
         <InletQuality>0.9575</InletQuality>
-        <HeatFlux>0.0</HeatFlux>
-        <Power>0.0</Power>
-        <Pressure>150000.0</Pressure>
+        <HeatFlux>0</HeatFlux>
+        <Power>0</Power>
+        <Pressure>147221</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -671,6 +826,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>8.38e-05</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>33</TestID>
@@ -678,11 +838,11 @@
         <TestName>PARAM10_02</TestName>
         <MassFlow>0.06328908</MassFlow>
         <MassFlux>146.5025</MassFlux>
-        <InletEnthalpy>415009.0</InletEnthalpy>
+        <InletEnthalpy>415009</InletEnthalpy>
         <InletQuality>0.9575</InletQuality>
         <HeatFlux>2540.3</HeatFlux>
         <Power>73.7093448</Power>
-        <Pressure>150000.0</Pressure>
+        <Pressure>147049</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -692,6 +852,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>8.19e-05</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>34</TestID>
@@ -699,11 +864,11 @@
         <TestName>PARAM10_03</TestName>
         <MassFlow>0.06328908</MassFlow>
         <MassFlux>146.5025</MassFlux>
-        <InletEnthalpy>415009.0</InletEnthalpy>
+        <InletEnthalpy>415009</InletEnthalpy>
         <InletQuality>0.9575</InletQuality>
         <HeatFlux>8805.2</HeatFlux>
-        <Power>255.49168320000004</Power>
-        <Pressure>150000.0</Pressure>
+        <Power>255.4916832</Power>
+        <Pressure>143416</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -713,6 +878,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>7.04e-05</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>35</TestID>
@@ -720,11 +890,11 @@
         <TestName>PARAM10_04</TestName>
         <MassFlow>0.06328908</MassFlow>
         <MassFlux>146.5025</MassFlux>
-        <InletEnthalpy>415009.0</InletEnthalpy>
+        <InletEnthalpy>415009</InletEnthalpy>
         <InletQuality>0.9575</InletQuality>
-        <HeatFlux>10008.0</HeatFlux>
+        <HeatFlux>10008</HeatFlux>
         <Power>290.392128</Power>
-        <Pressure>150000.0</Pressure>
+        <Pressure>145039</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -734,6 +904,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>7.01e-05</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>36</TestID>
@@ -741,11 +916,11 @@
         <TestName>PARAM11_01</TestName>
         <MassFlow>0.072249926</MassFlow>
         <MassFlux>167.2452</MassFlux>
-        <InletEnthalpy>353606.0</InletEnthalpy>
+        <InletEnthalpy>353606</InletEnthalpy>
         <InletQuality>0.6345</InletQuality>
-        <HeatFlux>0.0</HeatFlux>
-        <Power>0.0</Power>
-        <Pressure>150000.0</Pressure>
+        <HeatFlux>0</HeatFlux>
+        <Power>0</Power>
+        <Pressure>148967</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -755,6 +930,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>0.000147186</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>37</TestID>
@@ -762,11 +942,11 @@
         <TestName>PARAM11_02</TestName>
         <MassFlow>0.072249926</MassFlow>
         <MassFlux>167.2452</MassFlux>
-        <InletEnthalpy>353606.0</InletEnthalpy>
+        <InletEnthalpy>353606</InletEnthalpy>
         <InletQuality>0.6345</InletQuality>
-        <HeatFlux>13028.0</HeatFlux>
+        <HeatFlux>13028</HeatFlux>
         <Power>378.020448</Power>
-        <Pressure>150000.0</Pressure>
+        <Pressure>149051</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -776,6 +956,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>0.000128665</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>38</TestID>
@@ -783,11 +968,11 @@
         <TestName>PARAM11_03</TestName>
         <MassFlow>0.072249926</MassFlow>
         <MassFlux>167.2452</MassFlux>
-        <InletEnthalpy>353606.0</InletEnthalpy>
+        <InletEnthalpy>353606</InletEnthalpy>
         <InletQuality>0.6345</InletQuality>
-        <HeatFlux>26165.0</HeatFlux>
+        <HeatFlux>26165</HeatFlux>
         <Power>759.20364</Power>
-        <Pressure>150000.0</Pressure>
+        <Pressure>150364</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -797,6 +982,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>0.000111675</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>39</TestID>
@@ -804,11 +994,11 @@
         <TestName>PARAM11_04</TestName>
         <MassFlow>0.072249926</MassFlow>
         <MassFlux>167.2452</MassFlux>
-        <InletEnthalpy>353606.0</InletEnthalpy>
+        <InletEnthalpy>353606</InletEnthalpy>
         <InletQuality>0.6345</InletQuality>
-        <HeatFlux>28797.0</HeatFlux>
+        <HeatFlux>28797</HeatFlux>
         <Power>835.573752</Power>
-        <Pressure>150000.0</Pressure>
+        <Pressure>149371</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -818,6 +1008,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>0.000108197</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>40</TestID>
@@ -825,11 +1020,11 @@
         <TestName>PARAM12_01</TestName>
         <MassFlow>0.072255542</MassFlow>
         <MassFlux>167.2582</MassFlux>
-        <InletEnthalpy>367160.0</InletEnthalpy>
+        <InletEnthalpy>367160</InletEnthalpy>
         <InletQuality>0.7058</InletQuality>
-        <HeatFlux>0.0</HeatFlux>
-        <Power>0.0</Power>
-        <Pressure>150000.0</Pressure>
+        <HeatFlux>0</HeatFlux>
+        <Power>0</Power>
+        <Pressure>149394</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -839,6 +1034,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>0.000125429</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>41</TestID>
@@ -846,11 +1046,11 @@
         <TestName>PARAM12_02</TestName>
         <MassFlow>0.072255542</MassFlow>
         <MassFlux>167.2582</MassFlux>
-        <InletEnthalpy>367160.0</InletEnthalpy>
+        <InletEnthalpy>367160</InletEnthalpy>
         <InletQuality>0.7058</InletQuality>
-        <HeatFlux>13050.0</HeatFlux>
+        <HeatFlux>13050</HeatFlux>
         <Power>378.6588</Power>
-        <Pressure>150000.0</Pressure>
+        <Pressure>150448</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -860,6 +1060,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>0.000113292</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>42</TestID>
@@ -867,11 +1072,11 @@
         <TestName>PARAM12_03</TestName>
         <MassFlow>0.072255542</MassFlow>
         <MassFlux>167.2582</MassFlux>
-        <InletEnthalpy>367160.0</InletEnthalpy>
+        <InletEnthalpy>367160</InletEnthalpy>
         <InletQuality>0.7058</InletQuality>
-        <HeatFlux>23575.0</HeatFlux>
+        <HeatFlux>23575</HeatFlux>
         <Power>684.0522</Power>
-        <Pressure>150000.0</Pressure>
+        <Pressure>154265</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -881,6 +1086,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>0.00010514</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>43</TestID>
@@ -888,11 +1098,11 @@
         <TestName>PARAM12_04</TestName>
         <MassFlow>0.072255542</MassFlow>
         <MassFlux>167.2582</MassFlux>
-        <InletEnthalpy>367160.0</InletEnthalpy>
+        <InletEnthalpy>367160</InletEnthalpy>
         <InletQuality>0.7058</InletQuality>
-        <HeatFlux>24886.0</HeatFlux>
+        <HeatFlux>24886</HeatFlux>
         <Power>722.092176</Power>
-        <Pressure>150000.0</Pressure>
+        <Pressure>151598</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -902,6 +1112,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>0.000101892</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>44</TestID>
@@ -909,11 +1124,11 @@
         <TestName>PARAM13_01</TestName>
         <MassFlow>0.07226699</MassFlow>
         <MassFlux>167.2847</MassFlux>
-        <InletEnthalpy>382235.0</InletEnthalpy>
+        <InletEnthalpy>382235</InletEnthalpy>
         <InletQuality>0.7851</InletQuality>
-        <HeatFlux>0.0</HeatFlux>
-        <Power>0.0</Power>
-        <Pressure>150000.0</Pressure>
+        <HeatFlux>0</HeatFlux>
+        <Power>0</Power>
+        <Pressure>141936</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -923,6 +1138,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>0.000108825</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>45</TestID>
@@ -930,11 +1150,11 @@
         <TestName>PARAM13_02</TestName>
         <MassFlow>0.07226699</MassFlow>
         <MassFlux>167.2847</MassFlux>
-        <InletEnthalpy>382235.0</InletEnthalpy>
+        <InletEnthalpy>382235</InletEnthalpy>
         <InletQuality>0.7851</InletQuality>
-        <HeatFlux>13057.0</HeatFlux>
+        <HeatFlux>13057</HeatFlux>
         <Power>378.861912</Power>
-        <Pressure>150000.0</Pressure>
+        <Pressure>144158</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -944,6 +1164,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>9.75e-05</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>46</TestID>
@@ -951,11 +1176,11 @@
         <TestName>PARAM13_03</TestName>
         <MassFlow>0.07226699</MassFlow>
         <MassFlux>167.2847</MassFlux>
-        <InletEnthalpy>382235.0</InletEnthalpy>
+        <InletEnthalpy>382235</InletEnthalpy>
         <InletQuality>0.7851</InletQuality>
-        <HeatFlux>18317.0</HeatFlux>
-        <Power>531.4860719999999</Power>
-        <Pressure>150000.0</Pressure>
+        <HeatFlux>18317</HeatFlux>
+        <Power>531.486072</Power>
+        <Pressure>142676</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -965,6 +1190,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>9.2e-05</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>47</TestID>
@@ -972,11 +1202,11 @@
         <TestName>PARAM13_04</TestName>
         <MassFlow>0.07226699</MassFlow>
         <MassFlux>167.2847</MassFlux>
-        <InletEnthalpy>382235.0</InletEnthalpy>
+        <InletEnthalpy>382235</InletEnthalpy>
         <InletQuality>0.7851</InletQuality>
-        <HeatFlux>19628.0</HeatFlux>
-        <Power>569.5260480000001</Power>
-        <Pressure>150000.0</Pressure>
+        <HeatFlux>19628</HeatFlux>
+        <Power>569.526048</Power>
+        <Pressure>142194</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -986,6 +1216,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>9.05e-05</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>48</TestID>
@@ -993,11 +1228,11 @@
         <TestName>PARAM14_01</TestName>
         <MassFlow>0.072264269</MassFlow>
         <MassFlux>167.2784</MassFlux>
-        <InletEnthalpy>397367.0</InletEnthalpy>
+        <InletEnthalpy>397367</InletEnthalpy>
         <InletQuality>0.8647</InletQuality>
-        <HeatFlux>0.0</HeatFlux>
-        <Power>0.0</Power>
-        <Pressure>150000.0</Pressure>
+        <HeatFlux>0</HeatFlux>
+        <Power>0</Power>
+        <Pressure>142669</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -1007,6 +1242,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>9.49e-05</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>49</TestID>
@@ -1014,11 +1254,11 @@
         <TestName>PARAM14_02</TestName>
         <MassFlow>0.072264269</MassFlow>
         <MassFlux>167.2784</MassFlux>
-        <InletEnthalpy>397367.0</InletEnthalpy>
+        <InletEnthalpy>397367</InletEnthalpy>
         <InletQuality>0.8647</InletQuality>
-        <HeatFlux>10385.0</HeatFlux>
+        <HeatFlux>10385</HeatFlux>
         <Power>301.33116</Power>
-        <Pressure>150000.0</Pressure>
+        <Pressure>143963</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -1028,6 +1268,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>8.69e-05</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>50</TestID>
@@ -1035,11 +1280,11 @@
         <TestName>PARAM14_03</TestName>
         <MassFlow>0.072264269</MassFlow>
         <MassFlux>167.2784</MassFlux>
-        <InletEnthalpy>397367.0</InletEnthalpy>
+        <InletEnthalpy>397367</InletEnthalpy>
         <InletQuality>0.8647</InletQuality>
-        <HeatFlux>13023.0</HeatFlux>
+        <HeatFlux>13023</HeatFlux>
         <Power>377.875368</Power>
-        <Pressure>150000.0</Pressure>
+        <Pressure>143110</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -1049,6 +1294,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>8.45e-05</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>51</TestID>
@@ -1056,11 +1306,11 @@
         <TestName>PARAM14_04</TestName>
         <MassFlow>0.072264269</MassFlow>
         <MassFlux>167.2784</MassFlux>
-        <InletEnthalpy>397367.0</InletEnthalpy>
+        <InletEnthalpy>397367</InletEnthalpy>
         <InletQuality>0.8647</InletQuality>
-        <HeatFlux>15641.0</HeatFlux>
+        <HeatFlux>15641</HeatFlux>
         <Power>453.839256</Power>
-        <Pressure>150000.0</Pressure>
+        <Pressure>145364</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -1070,6 +1320,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>8.19e-05</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>52</TestID>
@@ -1077,11 +1332,11 @@
         <TestName>PARAM15_01</TestName>
         <MassFlow>0.072256925</MassFlow>
         <MassFlux>167.2614</MassFlux>
-        <InletEnthalpy>412728.0</InletEnthalpy>
+        <InletEnthalpy>412728</InletEnthalpy>
         <InletQuality>0.9455</InletQuality>
-        <HeatFlux>0.0</HeatFlux>
-        <Power>0.0</Power>
-        <Pressure>150000.0</Pressure>
+        <HeatFlux>0</HeatFlux>
+        <Power>0</Power>
+        <Pressure>148022</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -1091,6 +1346,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>8.13e-05</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>53</TestID>
@@ -1098,11 +1358,11 @@
         <TestName>PARAM15_02</TestName>
         <MassFlow>0.072256925</MassFlow>
         <MassFlux>167.2614</MassFlux>
-        <InletEnthalpy>412728.0</InletEnthalpy>
+        <InletEnthalpy>412728</InletEnthalpy>
         <InletQuality>0.9455</InletQuality>
         <HeatFlux>5062.6</HeatFlux>
-        <Power>146.89640160000002</Power>
-        <Pressure>150000.0</Pressure>
+        <Power>146.8964016</Power>
+        <Pressure>148220</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -1112,6 +1372,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>7.77e-05</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>54</TestID>
@@ -1119,11 +1384,11 @@
         <TestName>PARAM15_03</TestName>
         <MassFlow>0.072256925</MassFlow>
         <MassFlux>167.2614</MassFlux>
-        <InletEnthalpy>412728.0</InletEnthalpy>
+        <InletEnthalpy>412728</InletEnthalpy>
         <InletQuality>0.9455</InletQuality>
         <HeatFlux>8915.6</HeatFlux>
         <Power>258.6950496</Power>
-        <Pressure>150000.0</Pressure>
+        <Pressure>148747</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -1133,6 +1398,11 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>7.3e-05</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
     <dataset>
         <TestID>55</TestID>
@@ -1140,11 +1410,11 @@
         <TestName>PARAM15_04</TestName>
         <MassFlow>0.072256925</MassFlow>
         <MassFlux>167.2614</MassFlux>
-        <InletEnthalpy>412728.0</InletEnthalpy>
+        <InletEnthalpy>412728</InletEnthalpy>
         <InletQuality>0.9455</InletQuality>
-        <HeatFlux>12608.0</HeatFlux>
+        <HeatFlux>12608</HeatFlux>
         <Power>365.833728</Power>
-        <Pressure>150000.0</Pressure>
+        <Pressure>149988</Pressure>
         <Length>0.403</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -1154,5 +1424,10 @@
         <WallPower>1</WallPower>
         <Fluid>R245fa</Fluid>
         <MeasuredFilmThickness>6.61e-05</MeasuredFilmThickness>
+        <obsWall>1</obsWall>
+        <obsShape>CIRCLE</obsShape>
+        <obsDiameter>0.0025</obsDiameter>
+        <obsRLocation>0.8</obsRLocation>
+        <obsRLocation>0.5</obsRLocation>
     </dataset>
 </struct>
