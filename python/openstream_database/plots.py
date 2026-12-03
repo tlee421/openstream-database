@@ -11,6 +11,18 @@ import pandas as pd
 from openstream.mlab import interp1
 
 
+def newfig(name, **kw):
+    """MATLAB ``figure('Name', name)``: always a new figure (matplotlib reuses figures by label)."""
+    import matplotlib.pyplot as plt
+    fig = plt.figure(**kw)
+    fig.set_label(name)
+    try:
+        fig.canvas.manager.set_window_title(name)
+    except Exception:  # noqa: BLE001
+        pass
+    return fig
+
+
 def _plt():
     import matplotlib.pyplot as plt
     return plt
@@ -97,7 +109,7 @@ def filmThicknessAt(dataItem, where):
 
 def _parity(meas, pred, predHH, title):
     plt = _plt()
-    fig = plt.figure("Predicted vs Measured Film Thickness")
+    fig = newfig("Predicted vs Measured Film Thickness")
     ax = fig.add_subplot(111)
     ax.scatter(meas, pred, s=50, color="#0072BD", label="Three Field Model")
     ax.scatter(meas, predHH, s=50, facecolors="none", edgecolors="#0072BD", label="Henstock and Hanratty")
@@ -170,7 +182,7 @@ def plotDryoutLocation(data, rng=None):
     x[~measDry] = zNone
     y = zP.copy()
     y[~predDry] = zNone
-    fig = plt.figure("Predicted vs Measured Dryout Location")
+    fig = newfig("Predicted vs Measured Dryout Location")
     ax = fig.add_subplot(111)
     if np.any(measDry):
         ax.errorbar(x[measDry], y[measDry], xerr=[x[measDry] - zL[measDry], zU[measDry] - x[measDry]],
@@ -279,7 +291,7 @@ def _tc_parity_plot(T, title, xlabel, ylabel, figname, zero_origin):
     if v.empty:
         warnings.warn("No valid measured/simulated pairs found to plot.")
         return None
-    fig = plt.figure(figname, figsize=(6.5, 5.5))
+    fig = newfig(figname, figsize=(6.5, 5.5))
     ax = fig.add_subplot(111)
     allv = np.concatenate([v["Measured"], v["Predicted"]])
     lims = [0, allv.max() * 1.1 or 0.02] if zero_origin else [allv.min() - 2, allv.max() + 2]
@@ -342,8 +354,8 @@ def sawai_plotResults(data, solver):
     plt = _plt()
     if solver.lower() != "fourfield":
         return None
-    fig1 = plt.figure("Wave time period", figsize=(12, 8))
-    fig2 = plt.figure("Wave velocity", figsize=(12, 8))
+    fig1 = newfig("Wave time period", figsize=(12, 8))
+    fig2 = newfig("Wave velocity", figsize=(12, 8))
     lines = ["-", "--"]
     markers = ["*", "p"]
     nrow = math.ceil(len(data) / 2)
@@ -443,7 +455,7 @@ def wurtz_plotResults(data, param, solver):
     name = str(data[0].entryData["TestName"])
     p = param.lower()
     s = solver.lower()
-    fig = plt.figure(f"{name} - {param}", figsize=(12, 5))
+    fig = newfig(f"{name} - {param}", figsize=(12, 5))
     Rev = lambda: np.array([float(d.results.mixSolver.mixture[0].vapor.RE()[-1, 0]) for d in data])  # noqa: E731
     if p == "quality":
         if s == "mixture":
@@ -513,7 +525,7 @@ def wurtz_plotResults(data, param, solver):
 def groeneveld_plotResults(data, solver, rng):
     plt = _plt()
     bc = lambda k: np.array([d.entryData[k] for d in data], dtype=float)  # noqa: E731
-    fig = plt.figure("Check outlet quality")
+    fig = newfig("Check outlet quality")
     ax = fig.add_subplot(111)
     ax.plot(bc("XOUT"), [d.misc[0]["X"] for d in data], ".")
     ax.set_xlabel("Reported outlet quality [-]")
@@ -530,7 +542,7 @@ def groeneveld_plotResults(data, solver, rng):
         CPR = np.array([d.misc[-1]["CPR"] for d in data])
         CHFm = bc("HeatFlux")
         CHFc = CHFm * CPR
-        f = plt.figure("Histograms & CPR vs MFF", figsize=(10, 8))
+        f = newfig("Histograms & CPR vs MFF", figsize=(10, 8))
         a = f.add_subplot(221); a.hist(WL0, bins=np.arange(-1, 1.01, 0.1)); a.set_xlabel("Min film flow [kg/s/m]")
         a = f.add_subplot(222); a.hist(CPR, bins=np.arange(0, 2.01, 0.1)); a.set_xlabel("P/M critical power")
         a = f.add_subplot(223); a.plot(WL0, CPR, "."); a.set_xlim(-1, 1); a.set_ylim(0, 2)
@@ -551,7 +563,7 @@ def _groeneveld_scatter(data, yparam, rng):
     params = ["Pressure", "MassFlux", "X", "InletSubcooling", "Diameter", "Length", "LD", "AFL", "E0"]
     names = ["Pressure", "Mass Flux", "X outlet", "Inlet subcooling", "Diameter", "Length", "L/D", "Annular flow length", "E0"]
     units = ["Pa", "kg/s/m^2", "-", "J/kg", "m", "m", "-", "m", "-"]
-    fig = plt.figure(f"{yname} scatter plots", figsize=(12, 10))
+    fig = newfig(f"{yname} scatter plots", figsize=(12, 10))
     for k, pn in enumerate(params):
         ax = fig.add_subplot(3, 3, k + 1)
         try:
@@ -574,7 +586,7 @@ def adamsson_plotResults(data, name="", param="film"):
     n = len(data)
     nc = math.ceil(math.sqrt(n))
     nr = math.ceil(n / nc)
-    fig = plt.figure(name or "Adamsson2006", figsize=(4 * nc, 3.2 * nr))
+    fig = newfig(name or "Adamsson2006", figsize=(4 * nc, 3.2 * nr))
     for i, d in enumerate(data):
         e = d.entryData
         r = d.results

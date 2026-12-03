@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 validation/refs/
 validation/out/
+projects/+*/
+projects/figures*/

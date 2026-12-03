@@ -1,0 +1,14 @@
+[PASS] obs_01: inputs identical=True, worst 2.66e-08 over 81 arrays | py 8.2s, MATLAB 18.3s
+[PASS] obs_03: inputs identical=True, worst 4.92e-11 over 87 arrays | py 8.9s, MATLAB 8.3s
+[PASS] obs_20: inputs identical=True, worst 5.82e-11 over 93 arrays | py 12.4s, MATLAB 12.9s
+[PASS] obs_41: inputs identical=True, worst 1.81e-08 over 93 arrays | py 8.4s, MATLAB 6.9s
+[PASS] obs_60: inputs identical=True, worst 6.78e-11 over 105 arrays | py 9.7s, MATLAB 8.5s
+[PASS] obs_csbase_20: inputs identical=True, worst 5.82e-11 over 93 arrays | py 12.7s, MATLAB 13.1s
+[PASS] farrell_01: inputs identical=True, worst 1.83e-16 over 90 arrays | py 0.5s, MATLAB 0.9s
+[PASS] farrell_10: inputs identical=True, worst 1.52e-15 over 132 arrays | py 1.2s, MATLAB 1.5s
+[PASS] farrell_30: inputs identical=True, worst 6.77e-16 over 114 arrays | py 1.1s, MATLAB 1.2s
+[PASS] groeneveld_11: MATLAB error (Unrecognized table variable name 'obsWall'.) | Python: KeyError: "Dataset entry has no field(s) for obstruction option(s) ['WALL', 'SHAPE', 'DIAM
+[PASS] adamsson_01: MATLAB error (Unrecognized table variable name 'obsWall'.) | Python: KeyError: "Dataset entry has no field(s) for obstruction option(s) ['WALL', 'SHAPE', 'DIAM
+[PASS] wurtz_01: MATLAB error (Unrecognized table variable name 'obsWall'.) | Python: KeyError: "Dataset entry has no field(s) for obstruction option(s) ['WALL', 'SHAPE', 'DIAM
+
+12/12 database cases pass

@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openstream-database"
+version = "0.1.0"
+description = "Experimental datasets and batch runs for OpenSTREAM (Python port)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["openstream", "numpy", "scipy", "pandas", "matplotlib"]
+
+[tool.setuptools.packages.find]
+include = ["openstream_database*"]

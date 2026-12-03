@@ -35,6 +35,9 @@ def _ensure_openstream_on_path():
         import openstream  # noqa: F401
 
 
+_ensure_openstream_on_path()   # before datasets.py / plots.py import openstream
+
+
 class Entry(dict):
     """One dataset row (MATLAB ``entryData``) with attribute access."""
 

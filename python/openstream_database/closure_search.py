@@ -7,9 +7,9 @@ score tables are pandas DataFrames.
 
 Configuration keys are the same MD5 hashes as in MATLAB (``csConfigKey``),
 so a configuration has the same key in both implementations.  The Python
-cache (``<key>.pkl``) is separate from the MATLAB cache (``<key>.mat``);
-``csRun(..., readMatlabCache=True)`` reuses MATLAB records when no Python
-record exists.
+cache (``<key>.pkl``) is separate from the MATLAB cache (``<key>.mat``):
+MATLAB stores the record text fields as ``string`` objects, which cannot be
+read outside MATLAB.
 """
 
 from __future__ import annotations
@@ -385,7 +385,7 @@ def csRunOne(opts, entry, runIdx, mode, workDir):
 
 
 def _matlab_record(m):
-    """Convert one record loaded from a MATLAB cache (.mat) into a Python record."""
+    """Convert one MATLAB record (loaded with scipy, strings saved as char) into a Python record."""
     rec = csEmptyRecord()
     for k in rec:
         if not hasattr(m, k):
@@ -405,7 +405,7 @@ def _matlab_record(m):
     return rec
 
 
-def _loadCache(cacheDir, cfg, nRunTotal, readMatlab):
+def _loadCache(cacheDir, cfg, nRunTotal):
     recs = [None] * nRunTotal
     f = pathlib.Path(cacheDir) / f"{cfg['key']}.pkl"
     if f.is_file():
@@ -413,12 +413,6 @@ def _loadCache(cacheDir, cfg, nRunTotal, readMatlab):
             S = pickle.load(fh)
         for i, r in enumerate(S["recs"][:nRunTotal]):
             recs[i] = r
-    elif readMatlab and (pathlib.Path(cacheDir) / f"{cfg['key']}.mat").is_file():
-        from scipy.io import loadmat
-        S = loadmat(pathlib.Path(cacheDir) / f"{cfg['key']}.mat", squeeze_me=True, struct_as_record=False)
-        for i, r in enumerate(np.atleast_1d(S["recs"])[:nRunTotal]):
-            if hasattr(r, "status"):
-                recs[i] = _matlab_record(r)
     return recs
 
 
@@ -462,8 +456,7 @@ def _fmt(sec):
 
 
 def csRun(configs, runIdx, alldata, mode="full", preData=None, cacheDir=None,
-          workDir=None, chunkSize=48, useParallel=True, nWorkers=6, retryErrors=False, verbose=True,
-          readMatlabCache=False):
+          workDir=None, chunkSize=48, useParallel=True, nWorkers=6, retryErrors=False, verbose=True):
     """Run (or load from cache) every configuration on every run. Returns a nC x nR array of records."""
     if mode not in ("upstream", "full", "fullHT", "pre"):
         raise ValueError("mode must be upstream, full, fullHT or pre")
@@ -489,7 +482,7 @@ def csRun(configs, runIdx, alldata, mode="full", preData=None, cacheDir=None,
     cache = []
     tasks = []
     for c, cfg in enumerate(configs):
-        cache.append(_loadCache(cacheDir, cfg, nRunTotal, readMatlabCache))
+        cache.append(_loadCache(cacheDir, cfg, nRunTotal))
         for r, run in enumerate(runIdx):
             rec = cache[c][run - 1]
             usable = (rec is not None and rec.get("version", 0) >= csVersion() and modeOK(rec.get("mode", ""))
@@ -988,7 +981,9 @@ def csPlotScreen(F, observable, tol):
         eff, tolp, unit = F["maxEffect"] * 1e3, tol * 1e3, "largest change in dryout onset [mm]"
     else:
         eff, tolp, unit = F["maxEffect"] * 1e6, tol * 1e6, "largest change in film thickness [µm]"
-    fig, ax = plt.subplots(num=f"Screening: {observable}")
+    from .plots import newfig
+    fig = newfig(f"Screening: {observable}")
+    ax = fig.add_subplot(111)
     ax.barh(np.arange(len(F)), eff, 0.6, color="#2970B3")
     ax.axvline(tolp, ls="--", color="0.35", lw=1.2)
     ax.set_yticks(np.arange(len(F)))
@@ -1005,7 +1000,9 @@ def csPlotRanking(T, metric, topN=20):
     T = T[T["eligible"]].head(topN)
     lab = [("* " + l if b else l) for l, b in zip(T["label"], T["inBeam"])]
     v = T[metric].to_numpy()
-    fig, ax = plt.subplots(num=f"Ranking: {metric}", figsize=(9, max(3, 0.3 * len(T))))
+    from .plots import newfig
+    fig = newfig(f"Ranking: {metric}", figsize=(9, max(3, 0.3 * len(T))))
+    ax = fig.add_subplot(111)
     ax.barh(np.arange(len(T)), v[::-1], 0.6, color="#2970B3")
     if v.size:
         ax.axvline(v[0], ls="--", color="0.35", lw=1.2)
