@@ -38,6 +38,7 @@ fieldMap = {
     'Heat Flux [W/m^2]',              'HeatFlux'
     'Combined Heater Power [W]',      'Power'
     'Pressure [Pa]',                  'Pressure'
+    'Saturation Temp [C]',            'SaturationTemp'
     'Length [m]',                     'Length'
     'Area [m^2]',                     'Area'
     'Perimeter [m]',                  'Perimeter'

@@ -32,25 +32,27 @@ opts.model.NNODESWAKE = 51;                                                % Num
 % Mixture Model
 opts.model.VOID = "SLIP";                                                  % Void fraction model
 opts.model.SLIP = 1.0;                                                     % Slip ratio 
+opts.model.TPFM = "SLIP";                                                  % Two-phase multiplier model           
 
 % Three Field Model
 opts.model.OAFENTRAINED  = 'EQUILIBRIUM';                                  % Entrained model at onset of annular flow
 opts.model.OAFDROPRATIO  =  0.001;                                         % Ratio of Drops to film at OAF
 opts.model.DEPOSITION    = 'OKAWA';                                        % Drop deposition model
-opts.model.ENTRAINMENT   = 'OKAWACT';                                      % Film entrainment model
+opts.model.ENTRAINMENT   = 'OKAWAMFVAL';                                      % Film entrainment model
 %opts.model.OKAWACOEFS    = [320 0 0.0310 2.3 0.0675 1 0.2950 0.5];
 opts.model.MOMENTFILM    = 'ALGEBRAIC';                                    % Film momentum conservation model
-opts.model.THINFILMFRIC  = 'TRACE';                                        % Thin film wall friction model
+opts.model.THINFILMFRIC  = 'LAMINAR';                                        % Thin film wall friction model
 opts.model.THINFILMTHICK = 5E-6;                                           % Minimum Film Thickness
 opts.model.VAPORFRIC = 'WALLISTHICK';                                      % Interfacial friction factor model
 opts.model.OAFTRANSITION = [0.1 -0.1];                                     % Onset of annular flow transition smoothing coefficients
+opts.model.FWLAM = 16;                                                     % Laminar film wall friction factor model  
 
 % Obstruction Model
 opts.model.OBSWSPLIT = 'BASEFILM';                                         % Mass division model at the obstruction
 opts.model.OBSWSPLITCOEF = 0.53;                                           % Scalar value for film mass division at the obstruction
-opts.model.VELPROFILE = 'NUSSELT';                                         % Film velocity profile used to compute mass flow rate of basefilm in OBSWSPLIT
+opts.model.VELPROFILE = 'UNIFORM';                                         % Film velocity profile used to compute mass flow rate of basefilm in OBSWSPLIT
 opts.model.WAKEWIDTH = 'LARGEOBS';                                         % Wake width model
-opts.model.BASEYPLUS = 5;                                                  % Base film Y plus, used for HTC calc
+opts.model.BASEYPLUS = 8;                                                  % Base film Y plus, used for HTC calc
 opts.model.MNODEHT = 125;                                                  % Number of nodes in HT model in lateral direction
 opts.model.NNODEHT = 125;                                                  % Number of nodes in HT model in the wall normal direction
 opts.model.FILMCROSSFLOW = 'NONE';                                         % Film crossflow model

@@ -8,7 +8,7 @@ function plotDryoutAgreement()
 %
 %   Uses the same offset correction and dry/wet classification as
 %   detectDryout (it is called with WriteXml=false, so the XML is not
-%   modified). Three figures are displayed (nothing is saved to disk):
+%   modified). Four figures are displayed (nothing is saved to disk):
 %
 %     Rise vs. wake         Temperature rise above the most upstream wet
 %                           TC vs. dry wake width, for every TC that can be
@@ -19,6 +19,11 @@ function plotDryoutAgreement()
 %                           wake. The shaded band is the dryout onset interval.
 %     Wetted-TC variation   Histogram of the rise at every wetted TC (no wake
 %                           measured), against the dry threshold.
+%     HTC vs. wake          Effective wall HTC, q / (T - T_sat), vs. dry wake
+%                           width for every TC of every heated run. T is
+%                           offset-corrected; T_sat is the run's saturation
+%                           temperature plus the group bias (unheated-run
+%                           wall temperature minus its saturation temperature).
 %
 %% ---------------------------------------------------------------- settings
 % Path to the test-matrix XML
@@ -41,6 +46,7 @@ opts.TCExclude = {'PARAM_05_04', 5; ...
 %% ------------------------------------------------------------------- run
 results = Obstruction.data.detectDryout(xmlPath, RiseThreshold=opts.RiseThreshold, ...
     WriteXml=false, ReportPath="", Verbose=false);
+results = addEffectiveHtc(results, xmlPath);
 heated = results([results.Valid] & [results.HeatFlux] > 0);
 for k = 1:numel(heated)
     heated(k).Excluded = excludedTCs(heated(k).TestName, numel(heated(k).Temps), opts);
@@ -51,6 +57,7 @@ c = colors();
 plotRiseVsWake(heated, opts, c);
 plotRunProfiles(heated, c);
 plotWetTcVariation(heated, opts, c);
+plotHtcVsWake(heated, c);
 end
 
 
@@ -281,5 +288,90 @@ ylabel(ax, 'Number of TCs');
 title(ax, 'Scatter in wetted-TC temperatures');
 annotation(fig, 'textbox', [ax.Position(1) 0 ax.Position(3) 0.05], 'String', ...
     'Wetted = heated run, TC2–TC5, no dry wake measured at the TC. Temperatures are offset-corrected using each group''s unheated run.', ...
+    'EdgeColor', 'none', 'HorizontalAlignment', 'center', 'VerticalAlignment', 'middle');
+end
+
+
+%% ------------------------------------------------------ 4. HTC vs. wake width
+function results = addEffectiveHtc(results, xmlPath)
+%ADDEFFECTIVEHTC Add per-TC effective wall HTC, Heff = q / (Tcorr - Tsat_eff).
+%   Tsat_eff = run saturation temperature + group bias, where the bias is
+%   the unheated run's mean wall temperature minus its saturation
+%   temperature (the wall TCs read ~1 C above T_sat with no heating).
+ds = readstruct(xmlPath).dataset;
+if numel(ds) ~= numel(results)
+    error('plotDryoutAgreement:mismatch', 'XML has %d datasets but %d results.', ...
+          numel(ds), numel(results));
+end
+Tsat = nan(1, numel(ds));
+for k = 1:numel(ds)
+    if isfield(ds(k), 'SaturationTemp') && ~all(ismissing(ds(k).SaturationTemp))
+        Tsat(k) = double(ds(k).SaturationTemp);
+    end
+end
+
+bias = containers.Map('KeyType', 'char', 'ValueType', 'double');
+for k = 1:numel(results)
+    r = results(k);
+    if r.Valid && r.HeatFlux == 0 && r.HasReference && ~isKey(bias, char(r.Group))
+        bias(char(r.Group)) = r.T0 - Tsat(k);
+    end
+end
+
+for k = 1:numel(results)
+    r = results(k);
+    results(k).Heff = nan(1, numel(r.Temps));
+    g = char(r.Group);
+    if ~r.Valid || r.HeatFlux <= 0 || isnan(Tsat(k)) || ~isKey(bias, g)
+        continue
+    end
+    dT = r.Tcorr - (Tsat(k) + bias(g));
+    h = r.HeatFlux ./ dT;
+    h(dT <= 0) = NaN;   % at or below T_sat: HTC undefined
+    results(k).Heff = h;
+end
+end
+
+function plotHtcVsWake(heated, c)
+pts = struct('w', {}, 'h', {}, 'cls', {});
+for k = 1:numel(heated)
+    r = heated(k);
+    for i = find(~isnan(r.Heff))
+        if r.Excluded(i)
+            cls = "excluded";
+        else
+            cls = "tc";
+        end
+        pts(end+1) = struct('w', r.WakeWidth(i) * 1e3, 'h', r.Heff(i), 'cls', cls); %#ok<AGROW>
+    end
+end
+cls = [pts.cls];
+
+fig = newFigure(7.5, 5.2, 'HTC vs. wake width');
+ax = axes(fig, 'Position', [0.11 0.16 0.86 0.75]);
+styleAxes(ax);
+ax.YScale = 'log';
+
+sel = cls == "excluded";
+hEx = scatter(ax, [pts(sel).w], [pts(sel).h], 42, c.excluded, 'x');
+sel = cls == "tc";
+hN = scatter(ax, [pts(sel).w], [pts(sel).h], 36, c.agree, 'filled');
+
+ticks = [300 500 1000 2000 5000 10000 20000];
+hv = [pts.h];
+ax.YLim = [0.8 * min(hv), 1.25 * max(hv)];
+ax.YTick = ticks(ticks >= ax.YLim(1) & ticks <= ax.YLim(2));
+ax.YTickLabel = arrayfun(@commaInt, ax.YTick, 'UniformOutput', false);
+ax.YMinorTick = 'on';
+ax.XLim = [-0.4, max([pts.w, 1]) * 1.08];
+xlabel(ax, 'Dry wake width at TC [mm]');
+ylabel(ax, 'h_{eff} = q'''' / (T_w − T_{sat}) [W/m²K]');
+title(ax, 'Effective wall HTC vs. measured dry wake width (TC1–TC5)');
+legend(ax, [hN hEx], {sprintf('TC1–TC5 (%d)', nnz(cls == "tc")), ...
+       sprintf('Excluded after image review (%d)', nnz(cls == "excluded"))}, ...
+       'Location', 'northeast');
+annotation(fig, 'textbox', [ax.Position(1) 0 ax.Position(3) 0.05], 'String', ...
+    ['All TCs of all heated runs. T_w is offset-corrected; T_{sat} is the run''s saturation ' ...
+     'temperature plus the group bias (unheated wall temperature minus its T_{sat}). Log y axis.'], ...
     'EdgeColor', 'none', 'HorizontalAlignment', 'center', 'VerticalAlignment', 'middle');
 end

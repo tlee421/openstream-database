@@ -11,6 +11,7 @@
         <HeatFlux>0</HeatFlux>
         <Power>0</Power>
         <Pressure>140189</Pressure>
+        <SaturationTemp>23.58</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -21,8 +22,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000181609</PreObsFilmThickness>
         <PostObsFilmThickness>3.75816263166545e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -43,6 +42,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>0</DryoutTCIndex>
         <DryoutZLower>NaN</DryoutZLower>
         <DryoutZUpper>NaN</DryoutZUpper>
@@ -67,6 +68,7 @@
         <HeatFlux>12899</HeatFlux>
         <Power>487.5822</Power>
         <Pressure>141447</Pressure>
+        <SaturationTemp>23.82</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -77,8 +79,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000183093</PreObsFilmThickness>
         <PostObsFilmThickness>3.02307411082747e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -99,6 +99,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>0</DryoutTCIndex>
         <DryoutZLower>NaN</DryoutZLower>
         <DryoutZUpper>NaN</DryoutZUpper>
@@ -123,6 +125,7 @@
         <HeatFlux>26001</HeatFlux>
         <Power>982.8378</Power>
         <Pressure>141039</Pressure>
+        <SaturationTemp>23.74</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -133,8 +136,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000176077</PreObsFilmThickness>
         <PostObsFilmThickness>1.8713940897541102e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -155,6 +156,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>4</DryoutTCIndex>
         <DryoutZLower>0.06</DryoutZLower>
         <DryoutZUpper>0.07</DryoutZUpper>
@@ -179,6 +182,7 @@
         <HeatFlux>26646</HeatFlux>
         <Power>1007.2188</Power>
         <Pressure>143529</Pressure>
+        <SaturationTemp>24.21</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -189,8 +193,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000179264</PreObsFilmThickness>
         <PostObsFilmThickness>2.23063469174955e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -211,6 +213,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>3</DryoutTCIndex>
         <DryoutZLower>0.05</DryoutZLower>
         <DryoutZUpper>0.06</DryoutZUpper>
@@ -235,6 +239,7 @@
         <HeatFlux>0</HeatFlux>
         <Power>0</Power>
         <Pressure>143547</Pressure>
+        <SaturationTemp>24.21</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -245,8 +250,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000165395</PreObsFilmThickness>
         <PostObsFilmThickness>2.7295731907719302e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -267,6 +270,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>0</DryoutTCIndex>
         <DryoutZLower>NaN</DryoutZLower>
         <DryoutZUpper>NaN</DryoutZUpper>
@@ -291,6 +296,7 @@
         <HeatFlux>12870</HeatFlux>
         <Power>486.486</Power>
         <Pressure>144833</Pressure>
+        <SaturationTemp>24.45</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -301,8 +307,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000147791</PreObsFilmThickness>
         <PostObsFilmThickness>2.40130819484604e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -323,6 +327,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>0</DryoutTCIndex>
         <DryoutZLower>NaN</DryoutZLower>
         <DryoutZUpper>NaN</DryoutZUpper>
@@ -347,6 +353,7 @@
         <HeatFlux>20737</HeatFlux>
         <Power>783.8586</Power>
         <Pressure>144137</Pressure>
+        <SaturationTemp>24.32</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -357,8 +364,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000140586</PreObsFilmThickness>
         <PostObsFilmThickness>2.6555015935252398e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -379,6 +384,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>3</DryoutTCIndex>
         <DryoutZLower>0.05</DryoutZLower>
         <DryoutZUpper>0.06</DryoutZUpper>
@@ -403,6 +410,7 @@
         <HeatFlux>23360</HeatFlux>
         <Power>883.0079999999999</Power>
         <Pressure>145212</Pressure>
+        <SaturationTemp>24.52</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -413,8 +421,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000128319</PreObsFilmThickness>
         <PostObsFilmThickness>2.18631532095118e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -435,6 +441,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>3</DryoutTCIndex>
         <DryoutZLower>0.05</DryoutZLower>
         <DryoutZUpper>0.06</DryoutZUpper>
@@ -459,6 +467,7 @@
         <HeatFlux>0</HeatFlux>
         <Power>0</Power>
         <Pressure>146842</Pressure>
+        <SaturationTemp>24.83</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -469,8 +478,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000136508</PreObsFilmThickness>
         <PostObsFilmThickness>2.44512238629123e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -491,6 +498,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>0</DryoutTCIndex>
         <DryoutZLower>NaN</DryoutZLower>
         <DryoutZUpper>NaN</DryoutZUpper>
@@ -515,6 +524,7 @@
         <HeatFlux>12942</HeatFlux>
         <Power>489.20759999999996</Power>
         <Pressure>144020</Pressure>
+        <SaturationTemp>24.3</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -525,8 +535,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.00011874</PreObsFilmThickness>
         <PostObsFilmThickness>2.41304592962611e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -547,6 +555,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>4</DryoutTCIndex>
         <DryoutZLower>0.06</DryoutZLower>
         <DryoutZUpper>0.07</DryoutZUpper>
@@ -571,6 +581,7 @@
         <HeatFlux>15569</HeatFlux>
         <Power>588.5082</Power>
         <Pressure>144580</Pressure>
+        <SaturationTemp>24.41</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -581,8 +592,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000117469</PreObsFilmThickness>
         <PostObsFilmThickness>2.1983652244438102e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -603,6 +612,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>3</DryoutTCIndex>
         <DryoutZLower>0.05</DryoutZLower>
         <DryoutZUpper>0.06</DryoutZUpper>
@@ -627,6 +638,7 @@
         <HeatFlux>16868</HeatFlux>
         <Power>637.6104</Power>
         <Pressure>145227</Pressure>
+        <SaturationTemp>24.53</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -637,8 +649,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000112574</PreObsFilmThickness>
         <PostObsFilmThickness>2.12709119072085e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -659,6 +669,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>1</DryoutTCIndex>
         <DryoutZLower>0</DryoutZLower>
         <DryoutZUpper>0.04</DryoutZUpper>
@@ -683,6 +695,7 @@
         <HeatFlux>0</HeatFlux>
         <Power>0</Power>
         <Pressure>147343</Pressure>
+        <SaturationTemp>24.92</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -693,8 +706,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000117737</PreObsFilmThickness>
         <PostObsFilmThickness>2.15585388434762e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -715,6 +726,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>0</DryoutTCIndex>
         <DryoutZLower>NaN</DryoutZLower>
         <DryoutZUpper>NaN</DryoutZUpper>
@@ -739,6 +752,7 @@
         <HeatFlux>12857</HeatFlux>
         <Power>485.9946</Power>
         <Pressure>148798</Pressure>
+        <SaturationTemp>25.18</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -749,8 +763,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000100109</PreObsFilmThickness>
         <PostObsFilmThickness>1.50988386840779e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -771,6 +783,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>1</DryoutTCIndex>
         <DryoutZLower>0</DryoutZLower>
         <DryoutZUpper>0.04</DryoutZUpper>
@@ -795,6 +809,7 @@
         <HeatFlux>14138</HeatFlux>
         <Power>534.4164000000001</Power>
         <Pressure>147812</Pressure>
+        <SaturationTemp>25</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -805,8 +820,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>9.51e-05</PreObsFilmThickness>
         <PostObsFilmThickness>1.34702577221894e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -827,6 +840,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>1</DryoutTCIndex>
         <DryoutZLower>0</DryoutZLower>
         <DryoutZUpper>0.04</DryoutZUpper>
@@ -851,6 +866,7 @@
         <HeatFlux>15397</HeatFlux>
         <Power>582.0065999999999</Power>
         <Pressure>147677</Pressure>
+        <SaturationTemp>24.98</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -861,8 +877,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>9.43e-05</PreObsFilmThickness>
         <PostObsFilmThickness>1.20215913905418e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -883,6 +897,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>1</DryoutTCIndex>
         <DryoutZLower>0</DryoutZLower>
         <DryoutZUpper>0.04</DryoutZUpper>
@@ -907,6 +923,7 @@
         <HeatFlux>0</HeatFlux>
         <Power>0</Power>
         <Pressure>147227</Pressure>
+        <SaturationTemp>24.9</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -917,8 +934,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>9.54e-05</PreObsFilmThickness>
         <PostObsFilmThickness>2.1610675815378e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -939,6 +954,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>0</DryoutTCIndex>
         <DryoutZLower>NaN</DryoutZLower>
         <DryoutZUpper>NaN</DryoutZUpper>
@@ -963,6 +980,7 @@
         <HeatFlux>7602.2</HeatFlux>
         <Power>287.36316</Power>
         <Pressure>146786</Pressure>
+        <SaturationTemp>24.82</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -973,8 +991,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>7.96e-05</PreObsFilmThickness>
         <PostObsFilmThickness>1.35292109326633e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -995,6 +1011,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>1</DryoutTCIndex>
         <DryoutZLower>0</DryoutZLower>
         <DryoutZUpper>0.04</DryoutZUpper>
@@ -1019,6 +1037,7 @@
         <HeatFlux>10111</HeatFlux>
         <Power>382.1958</Power>
         <Pressure>146319</Pressure>
+        <SaturationTemp>24.73</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -1029,8 +1048,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>6.9e-05</PreObsFilmThickness>
         <PostObsFilmThickness>1.17309938204416e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -1051,6 +1068,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>1</DryoutTCIndex>
         <DryoutZLower>0</DryoutZLower>
         <DryoutZUpper>0.04</DryoutZUpper>
@@ -1075,6 +1094,7 @@
         <HeatFlux>12552</HeatFlux>
         <Power>474.4656</Power>
         <Pressure>145245</Pressure>
+        <SaturationTemp>24.53</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -1085,8 +1105,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>6.39e-05</PreObsFilmThickness>
         <PostObsFilmThickness>1.2033715700921899e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -1107,6 +1125,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>1</DryoutTCIndex>
         <DryoutZLower>0</DryoutZLower>
         <DryoutZUpper>0.04</DryoutZUpper>
@@ -1131,6 +1151,7 @@
         <HeatFlux>0</HeatFlux>
         <Power>0</Power>
         <Pressure>142896</Pressure>
+        <SaturationTemp>24.09</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -1141,8 +1162,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000159369</PreObsFilmThickness>
         <PostObsFilmThickness>3.0102084396098997e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -1163,6 +1182,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>0</DryoutTCIndex>
         <DryoutZLower>NaN</DryoutZLower>
         <DryoutZUpper>NaN</DryoutZUpper>
@@ -1187,6 +1208,7 @@
         <HeatFlux>13125</HeatFlux>
         <Power>496.12499999999994</Power>
         <Pressure>142654</Pressure>
+        <SaturationTemp>24.05</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -1197,8 +1219,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000142415</PreObsFilmThickness>
         <PostObsFilmThickness>2.39231339540484e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -1219,6 +1239,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>0</DryoutTCIndex>
         <DryoutZLower>NaN</DryoutZLower>
         <DryoutZUpper>NaN</DryoutZUpper>
@@ -1243,6 +1265,7 @@
         <HeatFlux>18384</HeatFlux>
         <Power>694.9152</Power>
         <Pressure>142115</Pressure>
+        <SaturationTemp>23.95</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -1253,8 +1276,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000129309</PreObsFilmThickness>
         <PostObsFilmThickness>2.31304080940668e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -1275,6 +1296,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>0</DryoutTCIndex>
         <DryoutZLower>NaN</DryoutZLower>
         <DryoutZUpper>NaN</DryoutZUpper>
@@ -1299,6 +1322,7 @@
         <HeatFlux>22300</HeatFlux>
         <Power>842.9399999999999</Power>
         <Pressure>142787</Pressure>
+        <SaturationTemp>24.07</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -1309,8 +1333,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.00012746</PreObsFilmThickness>
         <PostObsFilmThickness>2.26324456130851e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -1331,6 +1353,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>0</DryoutTCIndex>
         <DryoutZLower>NaN</DryoutZLower>
         <DryoutZUpper>NaN</DryoutZUpper>
@@ -1355,6 +1379,7 @@
         <HeatFlux>0</HeatFlux>
         <Power>0</Power>
         <Pressure>143072</Pressure>
+        <SaturationTemp>24.13</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -1365,8 +1390,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000139622</PreObsFilmThickness>
         <PostObsFilmThickness>2.8866407858810403e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -1387,6 +1410,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>0</DryoutTCIndex>
         <DryoutZLower>NaN</DryoutZLower>
         <DryoutZUpper>NaN</DryoutZUpper>
@@ -1411,6 +1436,7 @@
         <HeatFlux>13114</HeatFlux>
         <Power>495.7092</Power>
         <Pressure>144539</Pressure>
+        <SaturationTemp>24.4</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -1421,8 +1447,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000119315</PreObsFilmThickness>
         <PostObsFilmThickness>2.3845988877827398e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -1443,6 +1467,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>0</DryoutTCIndex>
         <DryoutZLower>NaN</DryoutZLower>
         <DryoutZUpper>NaN</DryoutZUpper>
@@ -1467,6 +1493,7 @@
         <HeatFlux>18367</HeatFlux>
         <Power>694.2726</Power>
         <Pressure>144517</Pressure>
+        <SaturationTemp>24.4</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -1477,8 +1504,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000121718</PreObsFilmThickness>
         <PostObsFilmThickness>2.49401507093934e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -1499,6 +1524,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>5</DryoutTCIndex>
         <DryoutZLower>0.07</DryoutZLower>
         <DryoutZUpper>0.08</DryoutZUpper>
@@ -1523,6 +1550,7 @@
         <HeatFlux>21000</HeatFlux>
         <Power>793.8</Power>
         <Pressure>146942</Pressure>
+        <SaturationTemp>24.84</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -1533,8 +1561,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000114428</PreObsFilmThickness>
         <PostObsFilmThickness>2.0582571435767998e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -1555,6 +1581,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>4</DryoutTCIndex>
         <DryoutZLower>0.06</DryoutZLower>
         <DryoutZUpper>0.07</DryoutZUpper>
@@ -1579,6 +1607,7 @@
         <HeatFlux>0</HeatFlux>
         <Power>0</Power>
         <Pressure>151810</Pressure>
+        <SaturationTemp>25.73</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -1589,8 +1618,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000120362</PreObsFilmThickness>
         <PostObsFilmThickness>2.5412053588747e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -1611,6 +1638,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>0</DryoutTCIndex>
         <DryoutZLower>NaN</DryoutZLower>
         <DryoutZUpper>NaN</DryoutZUpper>
@@ -1635,6 +1664,7 @@
         <HeatFlux>13105</HeatFlux>
         <Power>495.36899999999997</Power>
         <Pressure>152836</Pressure>
+        <SaturationTemp>25.91</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -1645,8 +1675,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.00010671</PreObsFilmThickness>
         <PostObsFilmThickness>1.9245428734714e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -1667,6 +1695,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>5</DryoutTCIndex>
         <DryoutZLower>0.07</DryoutZLower>
         <DryoutZUpper>0.08</DryoutZUpper>
@@ -1691,6 +1721,7 @@
         <HeatFlux>15739</HeatFlux>
         <Power>594.9342</Power>
         <Pressure>152329</Pressure>
+        <SaturationTemp>25.82</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -1701,8 +1732,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>9.76e-05</PreObsFilmThickness>
         <PostObsFilmThickness>1.5590597091691e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -1723,6 +1752,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>4</DryoutTCIndex>
         <DryoutZLower>0.06</DryoutZLower>
         <DryoutZUpper>0.07</DryoutZUpper>
@@ -1747,6 +1778,7 @@
         <HeatFlux>18366</HeatFlux>
         <Power>694.2348</Power>
         <Pressure>151885</Pressure>
+        <SaturationTemp>25.74</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -1757,8 +1789,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>9.61e-05</PreObsFilmThickness>
         <PostObsFilmThickness>1.28481987695342e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -1779,6 +1809,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>3</DryoutTCIndex>
         <DryoutZLower>0.05</DryoutZLower>
         <DryoutZUpper>0.06</DryoutZUpper>
@@ -1803,6 +1835,7 @@
         <HeatFlux>0</HeatFlux>
         <Power>0</Power>
         <Pressure>153659</Pressure>
+        <SaturationTemp>26.06</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -1813,8 +1846,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000105013</PreObsFilmThickness>
         <PostObsFilmThickness>1.48730851270226e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -1835,6 +1866,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>0</DryoutTCIndex>
         <DryoutZLower>NaN</DryoutZLower>
         <DryoutZUpper>NaN</DryoutZUpper>
@@ -1859,6 +1892,7 @@
         <HeatFlux>10455</HeatFlux>
         <Power>395.19899999999996</Power>
         <Pressure>154618</Pressure>
+        <SaturationTemp>26.23</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -1869,8 +1903,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>9.21e-05</PreObsFilmThickness>
         <PostObsFilmThickness>1.50093523912452e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -1891,6 +1923,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>3</DryoutTCIndex>
         <DryoutZLower>0.05</DryoutZLower>
         <DryoutZUpper>0.06</DryoutZUpper>
@@ -1915,6 +1949,7 @@
         <HeatFlux>13073</HeatFlux>
         <Power>494.1594</Power>
         <Pressure>155379</Pressure>
+        <SaturationTemp>26.36</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -1925,8 +1960,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>8.83e-05</PreObsFilmThickness>
         <PostObsFilmThickness>1.3940482381131901e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -1947,6 +1980,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>1</DryoutTCIndex>
         <DryoutZLower>0</DryoutZLower>
         <DryoutZUpper>0.04</DryoutZUpper>
@@ -1971,6 +2006,7 @@
         <HeatFlux>15635</HeatFlux>
         <Power>591.0029999999999</Power>
         <Pressure>155929</Pressure>
+        <SaturationTemp>26.46</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -1981,8 +2017,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>8.21e-05</PreObsFilmThickness>
         <PostObsFilmThickness>1.38605051947335e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -2003,6 +2037,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>1</DryoutTCIndex>
         <DryoutZLower>0</DryoutZLower>
         <DryoutZUpper>0.04</DryoutZUpper>
@@ -2027,6 +2063,7 @@
         <HeatFlux>0</HeatFlux>
         <Power>0</Power>
         <Pressure>147221</Pressure>
+        <SaturationTemp>24.9</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -2037,8 +2074,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>8.38e-05</PreObsFilmThickness>
         <PostObsFilmThickness>1.898228502721e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -2059,6 +2094,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>0</DryoutTCIndex>
         <DryoutZLower>NaN</DryoutZLower>
         <DryoutZUpper>NaN</DryoutZUpper>
@@ -2083,6 +2120,7 @@
         <HeatFlux>2540.3</HeatFlux>
         <Power>96.02334</Power>
         <Pressure>147049</Pressure>
+        <SaturationTemp>24.86</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -2093,8 +2131,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>8.19e-05</PreObsFilmThickness>
         <PostObsFilmThickness>1.76890679839975e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -2115,6 +2151,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>4</DryoutTCIndex>
         <DryoutZLower>0.06</DryoutZLower>
         <DryoutZUpper>0.07</DryoutZUpper>
@@ -2139,6 +2177,7 @@
         <HeatFlux>8805.2</HeatFlux>
         <Power>332.83656</Power>
         <Pressure>143416</Pressure>
+        <SaturationTemp>24.19</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -2149,8 +2188,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>7.04e-05</PreObsFilmThickness>
         <PostObsFilmThickness>1.0423954467131101e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -2171,6 +2208,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>1</DryoutTCIndex>
         <DryoutZLower>0</DryoutZLower>
         <DryoutZUpper>0.04</DryoutZUpper>
@@ -2195,6 +2234,7 @@
         <HeatFlux>10008</HeatFlux>
         <Power>378.3024</Power>
         <Pressure>145039</Pressure>
+        <SaturationTemp>24.49</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -2205,8 +2245,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>7.01e-05</PreObsFilmThickness>
         <PostObsFilmThickness>7.713748783910331e-06</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -2227,6 +2265,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>1</DryoutTCIndex>
         <DryoutZLower>0</DryoutZLower>
         <DryoutZUpper>0.04</DryoutZUpper>
@@ -2251,6 +2291,7 @@
         <HeatFlux>0</HeatFlux>
         <Power>0</Power>
         <Pressure>148967</Pressure>
+        <SaturationTemp>25.21</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -2261,8 +2302,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000147186</PreObsFilmThickness>
         <PostObsFilmThickness>5.5452405091638e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -2283,6 +2322,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>0</DryoutTCIndex>
         <DryoutZLower>NaN</DryoutZLower>
         <DryoutZUpper>NaN</DryoutZUpper>
@@ -2307,6 +2348,7 @@
         <HeatFlux>13028</HeatFlux>
         <Power>492.45840000000004</Power>
         <Pressure>149051</Pressure>
+        <SaturationTemp>25.23</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -2317,8 +2359,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000128665</PreObsFilmThickness>
         <PostObsFilmThickness>5.2794585929403395e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -2339,6 +2379,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>0</DryoutTCIndex>
         <DryoutZLower>NaN</DryoutZLower>
         <DryoutZUpper>NaN</DryoutZUpper>
@@ -2363,6 +2405,7 @@
         <HeatFlux>26165</HeatFlux>
         <Power>989.0369999999999</Power>
         <Pressure>150364</Pressure>
+        <SaturationTemp>25.47</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -2373,8 +2416,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000111675</PreObsFilmThickness>
         <PostObsFilmThickness>5.0359037726682404e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -2395,6 +2436,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>0</DryoutTCIndex>
         <DryoutZLower>NaN</DryoutZLower>
         <DryoutZUpper>NaN</DryoutZUpper>
@@ -2419,6 +2462,7 @@
         <HeatFlux>28797</HeatFlux>
         <Power>1088.5266</Power>
         <Pressure>149371</Pressure>
+        <SaturationTemp>25.29</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -2429,8 +2473,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000108197</PreObsFilmThickness>
         <PostObsFilmThickness>4.80297068153906e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -2451,6 +2493,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>5</DryoutTCIndex>
         <DryoutZLower>0.07</DryoutZLower>
         <DryoutZUpper>0.08</DryoutZUpper>
@@ -2475,6 +2519,7 @@
         <HeatFlux>0</HeatFlux>
         <Power>0</Power>
         <Pressure>149394</Pressure>
+        <SaturationTemp>25.29</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -2485,8 +2530,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000125429</PreObsFilmThickness>
         <PostObsFilmThickness>5.41560094456219e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -2507,6 +2550,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>0</DryoutTCIndex>
         <DryoutZLower>NaN</DryoutZLower>
         <DryoutZUpper>NaN</DryoutZUpper>
@@ -2531,6 +2576,7 @@
         <HeatFlux>13050</HeatFlux>
         <Power>493.28999999999996</Power>
         <Pressure>150448</Pressure>
+        <SaturationTemp>25.48</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -2541,8 +2587,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000113292</PreObsFilmThickness>
         <PostObsFilmThickness>4.86320594166855e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -2563,6 +2607,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>0</DryoutTCIndex>
         <DryoutZLower>NaN</DryoutZLower>
         <DryoutZUpper>NaN</DryoutZUpper>
@@ -2587,6 +2633,7 @@
         <HeatFlux>23575</HeatFlux>
         <Power>891.1349999999999</Power>
         <Pressure>154265</Pressure>
+        <SaturationTemp>26.16</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -2597,8 +2644,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.00010514</PreObsFilmThickness>
         <PostObsFilmThickness>4.69639692255737e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -2619,6 +2664,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>5</DryoutTCIndex>
         <DryoutZLower>0.07</DryoutZLower>
         <DryoutZUpper>0.08</DryoutZUpper>
@@ -2643,6 +2690,7 @@
         <HeatFlux>24886</HeatFlux>
         <Power>940.6908000000001</Power>
         <Pressure>151598</Pressure>
+        <SaturationTemp>25.69</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -2653,8 +2701,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000101892</PreObsFilmThickness>
         <PostObsFilmThickness>4.91958985957176e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -2675,6 +2721,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>4</DryoutTCIndex>
         <DryoutZLower>0.06</DryoutZLower>
         <DryoutZUpper>0.07</DryoutZUpper>
@@ -2699,6 +2747,7 @@
         <HeatFlux>0</HeatFlux>
         <Power>0</Power>
         <Pressure>141936</Pressure>
+        <SaturationTemp>23.91</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -2709,8 +2758,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>0.000108825</PreObsFilmThickness>
         <PostObsFilmThickness>4.1818887777483e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -2731,6 +2778,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>0</DryoutTCIndex>
         <DryoutZLower>NaN</DryoutZLower>
         <DryoutZUpper>NaN</DryoutZUpper>
@@ -2755,6 +2804,7 @@
         <HeatFlux>13057</HeatFlux>
         <Power>493.5546</Power>
         <Pressure>144158</Pressure>
+        <SaturationTemp>24.33</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -2765,8 +2815,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>9.75e-05</PreObsFilmThickness>
         <PostObsFilmThickness>3.8685344692075704e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -2787,6 +2835,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>0</DryoutTCIndex>
         <DryoutZLower>NaN</DryoutZLower>
         <DryoutZUpper>NaN</DryoutZUpper>
@@ -2811,6 +2861,7 @@
         <HeatFlux>18317</HeatFlux>
         <Power>692.3826</Power>
         <Pressure>142676</Pressure>
+        <SaturationTemp>24.05</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -2821,8 +2872,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>9.2e-05</PreObsFilmThickness>
         <PostObsFilmThickness>4.19245487595911e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -2843,6 +2892,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>4</DryoutTCIndex>
         <DryoutZLower>0.06</DryoutZLower>
         <DryoutZUpper>0.07</DryoutZUpper>
@@ -2867,6 +2918,7 @@
         <HeatFlux>19628</HeatFlux>
         <Power>741.9384</Power>
         <Pressure>142194</Pressure>
+        <SaturationTemp>23.96</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -2877,8 +2929,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>9.05e-05</PreObsFilmThickness>
         <PostObsFilmThickness>3.97909871306435e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -2899,6 +2949,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>4</DryoutTCIndex>
         <DryoutZLower>0.06</DryoutZLower>
         <DryoutZUpper>0.07</DryoutZUpper>
@@ -2923,6 +2975,7 @@
         <HeatFlux>0</HeatFlux>
         <Power>0</Power>
         <Pressure>142669</Pressure>
+        <SaturationTemp>24.05</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -2933,8 +2986,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>9.49e-05</PreObsFilmThickness>
         <PostObsFilmThickness>3.6540948118074e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -2955,6 +3006,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>0</DryoutTCIndex>
         <DryoutZLower>NaN</DryoutZLower>
         <DryoutZUpper>NaN</DryoutZUpper>
@@ -2979,6 +3032,7 @@
         <HeatFlux>10385</HeatFlux>
         <Power>392.553</Power>
         <Pressure>143963</Pressure>
+        <SaturationTemp>24.29</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -2989,8 +3043,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>8.69e-05</PreObsFilmThickness>
         <PostObsFilmThickness>3.44370739226771e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -3011,6 +3063,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>4</DryoutTCIndex>
         <DryoutZLower>0.06</DryoutZLower>
         <DryoutZUpper>0.07</DryoutZUpper>
@@ -3035,6 +3089,7 @@
         <HeatFlux>13023</HeatFlux>
         <Power>492.2694</Power>
         <Pressure>143110</Pressure>
+        <SaturationTemp>24.13</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -3045,8 +3100,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>8.45e-05</PreObsFilmThickness>
         <PostObsFilmThickness>3.5060417817644794e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -3067,6 +3120,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>3</DryoutTCIndex>
         <DryoutZLower>0.05</DryoutZLower>
         <DryoutZUpper>0.06</DryoutZUpper>
@@ -3091,6 +3146,7 @@
         <HeatFlux>15641</HeatFlux>
         <Power>591.2298</Power>
         <Pressure>145364</Pressure>
+        <SaturationTemp>24.55</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -3101,8 +3157,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>8.19e-05</PreObsFilmThickness>
         <PostObsFilmThickness>3.7947198286351105e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -3123,6 +3177,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>1</DryoutTCIndex>
         <DryoutZLower>0</DryoutZLower>
         <DryoutZUpper>0.04</DryoutZUpper>
@@ -3147,6 +3203,7 @@
         <HeatFlux>0</HeatFlux>
         <Power>0</Power>
         <Pressure>148022</Pressure>
+        <SaturationTemp>25.04</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -3157,8 +3214,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>8.13e-05</PreObsFilmThickness>
         <PostObsFilmThickness>3.67928668197979e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -3179,6 +3234,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>0</DryoutTCIndex>
         <DryoutZLower>NaN</DryoutZLower>
         <DryoutZUpper>NaN</DryoutZUpper>
@@ -3203,6 +3260,7 @@
         <HeatFlux>5062.6</HeatFlux>
         <Power>191.36628</Power>
         <Pressure>148220</Pressure>
+        <SaturationTemp>25.08</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -3213,8 +3271,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>7.77e-05</PreObsFilmThickness>
         <PostObsFilmThickness>4.22311420016588e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -3235,6 +3291,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>3</DryoutTCIndex>
         <DryoutZLower>0.05</DryoutZLower>
         <DryoutZUpper>0.06</DryoutZUpper>
@@ -3259,6 +3317,7 @@
         <HeatFlux>8915.6</HeatFlux>
         <Power>337.00968</Power>
         <Pressure>148747</Pressure>
+        <SaturationTemp>25.17</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -3269,8 +3328,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>7.3e-05</PreObsFilmThickness>
         <PostObsFilmThickness>3.6720945545002004e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -3291,6 +3348,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>1</DryoutTCIndex>
         <DryoutZLower>0</DryoutZLower>
         <DryoutZUpper>0.04</DryoutZUpper>
@@ -3315,6 +3374,7 @@
         <HeatFlux>12608</HeatFlux>
         <Power>476.5824</Power>
         <Pressure>149988</Pressure>
+        <SaturationTemp>25.4</SaturationTemp>
         <Length>0.525</Length>
         <Area>0.000432</Area>
         <Perimeter>0.096</Perimeter>
@@ -3325,8 +3385,6 @@
         <Fluid>R245fa</Fluid>
         <PreObsFilmThickness>6.61e-05</PreObsFilmThickness>
         <PostObsFilmThickness>2.64399604388136e-05</PostObsFilmThickness>
-        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
-        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <obsWall>1</obsWall>
         <obsShape>CIRCLE</obsShape>
         <obsDiameter>0.0025</obsDiameter>
@@ -3347,6 +3405,8 @@
         <MeasurementZLocation>0.06</MeasurementZLocation>
         <MeasurementZLocation>0.07</MeasurementZLocation>
         <MeasurementZLocation>0.08</MeasurementZLocation>
+        <PreObsFTZLocation>-0.017</PreObsFTZLocation>
+        <PostObsFTZLocation>0.0175</PostObsFTZLocation>
         <DryoutTCIndex>1</DryoutTCIndex>
         <DryoutZLower>0</DryoutZLower>
         <DryoutZUpper>0.04</DryoutZUpper>
