@@ -38,6 +38,7 @@ classdef Dataset < handle
         isLightWeight       = false
         results             = []
         misc
+        runError            = ""                                           % Error message if runCase failed ("" otherwise)
     end
 
     properties (Access = private, Transient)
@@ -291,12 +292,23 @@ classdef Dataset < handle
         function [notconvergedMix, notconverged] = checkConvergence(data)
         %CHECKCONVERGENCE Check solver convergence
         
+            % Runs that failed with an error (runCase continueOnError) or
+            % have no results are counted as not converged
+            failed = arrayfun(@(x) isempty(x.results) || strlength(x.runError) > 0, data);
+            if any(failed)
+                fprintf('\nRuns that failed with an error: %s', sprintf('%d ', find(failed)))
+                for k = find(failed)
+                    fprintf('\n\t%d: %s', k, data(k).runError)
+                end
+            end
+
             % Mixing solver convergence check
             notconvergedMix = [];
-            if isprop(data(1).results,'mixSolver')
-                state     = arrayfun(@(x) x.results.mixSolver.STATE,data,'uni',0); % Solver state
-                converged = cellfun(@(x) ismember(x,{'INITIALSTEPCONVERGED','SOLVEDCONVERGED'}),state); % Convergence flag
-                
+            withResults = find(~failed);
+            if ~isempty(withResults) && isprop(data(withResults(1)).results,'mixSolver')
+                converged = false(size(data));
+                converged(withResults) = arrayfun(@(x) isConverged(x.results.mixSolver.STATE), data(withResults));
+
                 notconvergedMix = find(~converged);
                 if isempty(notconvergedMix)
                     fprintf('\nAll %d mixture solver runs converged',length(data))
@@ -304,16 +316,20 @@ classdef Dataset < handle
                     fprintf(['\nMixture solver not converged for run indexes ' repmat('%d ',1,length(notconvergedMix))],notconvergedMix)
                 end
             end
-            
+
             % Main solver convergence check
-            state     = arrayfun(@(x) x.results.STATE,data,'uni',0);                  % Solver state
-            converged = cellfun(@(x) ismember(x,{'INITIALSTEPCONVERGED','SOLVEDCONVERGED'}),state);           % Convergence flag
-            
+            converged = false(size(data));
+            converged(withResults) = arrayfun(@(x) isConverged(x.results.STATE), data(withResults));
+
             notconverged = find(~converged);
             if isempty(notconverged)
                 fprintf('\nAll %d main solver runs converged\n\n',length(data))
             else
                 fprintf(['\nMain solver not converged for run indexes ' repmat('%d ',1,length(notconverged)) '\n\n'],notconverged)
+            end
+
+            function tf = isConverged(state)
+                tf = ismember(string(state), ["INITIALSTEPCONVERGED","SOLVEDCONVERGED"]);
             end
             
         end

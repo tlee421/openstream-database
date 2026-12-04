@@ -26,7 +26,7 @@ opts = alldata.inputOptions();                                             % Ini
 %----Specify Closure Relations-----
 
 %General Model Options
-opts.model.NNODES = 105;                                                   % Number of axial nodes along the full channel (sets node spacing; pre-obstruction segment gets ~0.8*NNODES)
+opts.model.NNODES = 105;                                                   % Number of axial intervals along the full channel (NNODES+1 nodes; sets the node spacing, the pre-obstruction segment gets ~0.8*NNODES)
 opts.model.NNODESWAKE = 51;                                                % Number of axial nodes in the post-obstruction (wake) segment. 0 = same node spacing as the rest of the channel
 
 % Mixture Model

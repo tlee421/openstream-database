@@ -12,7 +12,7 @@ solver = 'ThreeField';
 
 % Power iteration settings
 %poweriter = false;
-poweriter = true;
+poweriter = false;
 WLMax     = 1E-4; 
 maxIter   = 20;
 

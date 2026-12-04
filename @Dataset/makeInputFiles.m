@@ -51,18 +51,35 @@ function makeInputFiles(data, opts)
 
     Inputs.BoundaryConditions.writeInputFile(data.bcFilePath,TIME,PRESSURE,HIN,MFLOW,bcOptions{:});
 
-    % Obstruction File
-    obsOptions = opts.obstruction;
-    obsOptions = setDefaultOpt(obsOptions, 'ID', 'DEFAULT');
-    obsOptions = setDefaultOpt(obsOptions, 'WALL', entry.obsWall);
-    obsOptions = setDefaultOpt(obsOptions, 'SHAPE' , entry.obsShape);
-    obsOptions = setDefaultOpt(obsOptions, 'DIAMETER' , entry.obsDiameter);
-    obsOptions = setDefaultOpt(obsOptions, 'RLOCATION' , entry.obsRLocation);
-    data.obsID = obsOptions.ID;
-    obsOptions = rmfield(obsOptions,'ID');
-    obsOptions = data.inputOptions2Cell(obsOptions);
-    
-    Inputs.Obstruction.writeInputFile(data.obsFilePath,data.obsID,obsOptions{:});
+    % Obstruction file (only for entries or options that define an
+    % obstruction; datasets without obstruction columns write none)
+    if isfield(opts, 'obstruction')
+        obsOptions = opts.obstruction;
+    else
+        obsOptions = struct();
+    end
+    obsEntryFields = {'WALL','obsWall'; 'SHAPE','obsShape'; ...
+                      'DIAMETER','obsDiameter'; 'RLOCATION','obsRLocation'};
+    if istable(entry)
+        entryFields = entry.Properties.VariableNames;
+    else
+        entryFields = fieldnames(entry);
+    end
+    hasObsEntry = any(ismember(obsEntryFields(:,2), entryFields));
+    hasObsOpts = ~isempty(setdiff(fieldnames(obsOptions), {'ID'}));
+    if hasObsEntry || hasObsOpts
+        obsOptions = setDefaultOpt(obsOptions, 'ID', 'DEFAULT');
+        for k = 1:size(obsEntryFields,1)
+            if ismember(obsEntryFields{k,2}, entryFields)
+                obsOptions = setDefaultOpt(obsOptions, obsEntryFields{k,1}, entry.(obsEntryFields{k,2}));
+            end
+        end
+        data.obsID = obsOptions.ID;
+        obsOptions = rmfield(obsOptions,'ID');
+        obsOptions = data.inputOptions2Cell(obsOptions);
+
+        Inputs.Obstruction.writeInputFile(data.obsFilePath,data.obsID,obsOptions{:});
+    end
     
     % Transient boundary conditions (if any)
     if ismember('Transient',entry.Properties.VariableNames)
