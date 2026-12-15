@@ -8,8 +8,9 @@ function E = csErrors(R, configs, runIdx, alldata, sp)
 %   csCrossValidate.
 %
 %   Film thickness is compared at the measurement locations stored in the
-%   dataset, PreObsFTZLocation and PostObsFTZLocation (signed distance from
-%   the obstruction center), by linear interpolation of the predicted
+%   dataset, PreObsFTMeasZLocation and PostObsFTMeasZLocation (absolute z,
+%   shifted by ObstructionZLocation to the obstruction-center reference
+%   used by csExtract), by linear interpolation of the predicted
 %   profile: obstructed wall upstream, wake track downstream. This is the
 %   same definition as plotPre/PostObsThickness. Runs without these fields
 %   fall back to the end of the pre-obstruction segment and wake node
@@ -17,15 +18,15 @@ function E = csErrors(R, configs, runIdx, alldata, sp)
 %
 %   Name-value options
 %     ftUncertainty film thickness measurement uncertainty [m]       (8.6e-6)
-%     postFTNode    fallback wake node when PostObsFTZLocation is absent (3)
+%     postFTNode    fallback wake node when PostObsFTMeasZLocation is absent (3)
 %     dryoutSource  "temperature": DryoutZLower/DryoutZUpper (TC rise)
 %                   "wake":        WakeDryoutZLower/WakeDryoutZUpper  ("temperature")
 %     filterDWW     drop the image-review outliers used by
 %                   plotDryWakeWidthParity (same lists)                (true)
 %     excludeFTpre  runs whose upstream film thickness is not scored.
-%                   Default: the runs left out of the Farrell2024
-%                   pre-obstruction dataset (filtered by the experimenter,
-%                   suspected measurement error). Other metrics still use
+%                   Default: PARAM01_01-04_L and PARAM07_03_L, the runs
+%                   whose upstream film the experimenter filtered as
+%                   suspect (left out of the old Farrell2024 dataset). Other metrics still use
 %                   these runs. Pass strings(1,0) to score all.
 %
 %   Film thickness errors:
@@ -51,7 +52,7 @@ arguments
     sp.postFTNode (1,1) double = 3
     sp.dryoutSource (1,1) string {mustBeMember(sp.dryoutSource, ["temperature" "wake"])} = "temperature"
     sp.filterDWW (1,1) logical = true
-    sp.excludeFTpre (1,:) string = ["PARAM01_01" "PARAM01_02" "PARAM01_03" "PARAM01_04" "PARAM07_03"]
+    sp.excludeFTpre (1,:) string = ["PARAM01_01_L" "PARAM01_02_L" "PARAM01_03_L" "PARAM01_04_L" "PARAM07_03_L"]
 end
 
 [nC, nR] = size(R);
@@ -78,27 +79,31 @@ zTC = cell(1, nR); dwwMeas = cell(1, nR); twMeas = cell(1, nR);
 for r = 1:nR
     i = runIdx(r);
     E.TestName(r)    = string(getv(T, i, 'TestName'));
-    E.group(r)       = extractBefore(E.TestName(r) + "_", "_");
+    E.group(r)       = regexprep(E.TestName(r), "_\d+(_[A-Za-z]+)?$", "$1");   % test condition: PARAM03_02_L -> PARAM03_L
     E.heatFlux(r)    = num(getv(T, i, 'HeatFlux'));
     E.massFlux(r)    = num(getv(T, i, 'MassFlux'));
     E.quality(r)     = num(getv(T, i, 'InletQuality'));
     E.FTpre_meas(r)  = num(getv(T, i, 'PreObsFilmThickness'));
     if ismember(E.TestName(r), sp.excludeFTpre), E.FTpre_meas(r) = NaN; end
     E.FTpost_meas(r) = num(getv(T, i, 'PostObsFilmThickness'));
-    if ismember('PreObsFTZLocation', T.Properties.VariableNames)
-        E.zFTpre(r)  = num(getv(T, i, 'PreObsFTZLocation'));
+    % Measured locations are absolute z from the channel inlet; csExtract
+    % stores the predictions relative to the obstruction center, so shift
+    % by ObstructionZLocation (the obstruction center).
+    zObs = num(getv(T, i, 'ObstructionZLocation'));
+    if ismember('PreObsFTMeasZLocation', T.Properties.VariableNames)
+        E.zFTpre(r)  = num(getv(T, i, 'PreObsFTMeasZLocation')) - zObs;
     end
-    if ismember('PostObsFTZLocation', T.Properties.VariableNames)
-        E.zFTpost(r) = num(getv(T, i, 'PostObsFTZLocation'));
+    if ismember('PostObsFTMeasZLocation', T.Properties.VariableNames)
+        E.zFTpost(r) = num(getv(T, i, 'PostObsFTMeasZLocation')) - zObs;
     end
     if sp.dryoutSource == "temperature"
-        E.zL(r) = num(getv(T, i, 'DryoutZLower'));
-        E.zU(r) = num(getv(T, i, 'DryoutZUpper'));
+        E.zL(r) = num(getv(T, i, 'DryoutZLower')) - zObs;
+        E.zU(r) = num(getv(T, i, 'DryoutZUpper')) - zObs;
     else
-        E.zL(r) = num(getv(T, i, 'WakeDryoutZLower'));
-        E.zU(r) = num(getv(T, i, 'WakeDryoutZUpper'));
+        E.zL(r) = num(getv(T, i, 'WakeDryoutZLower')) - zObs;
+        E.zU(r) = num(getv(T, i, 'WakeDryoutZUpper')) - zObs;
     end
-    zTC{r}     = num(getv(T, i, 'MeasurementZLocation'));
+    zTC{r}     = num(getv(T, i, 'TempMeasZLocation')) - zObs;
     dwwMeas{r} = num(getv(T, i, 'DryWakeWidth'));
     twMeas{r}  = num(getv(T, i, 'Temps'));
     E.zLastTC(r) = max(zTC{r});
@@ -209,10 +214,11 @@ x = x(:).';
 end
 
 function keep = dwwKeep(name, nTC)
-% Image-review exclusions, same lists as the private tcParityData.m.
-fullExclude = ["PARAM_07_03" "PARAM_07_04" "PARAM_08_02" "PARAM_10_02" ...
-               "PARAM_15_02" "PARAM_13_02" "PARAM_11_04" "PARAM_12_03" "PARAM_06_04"];
-tcExclude = {'PARAM_05_04', 5; 'PARAM_03_03', 2; 'PARAM_09_02', [1 2]; 'PARAM_12_04', [1 2 3]};
+% Image-review exclusions, same lists as the private tcParityData.m
+% (large-obstruction runs).
+fullExclude = ["PARAM07_03_L" "PARAM07_04_L" "PARAM08_02_L" "PARAM10_02_L" ...
+               "PARAM15_02_L" "PARAM13_02_L" "PARAM11_04_L" "PARAM12_03_L" "PARAM06_04_L"];
+tcExclude = {'PARAM05_04_L', 5; 'PARAM03_03_L', 2; 'PARAM09_02_L', [1 2]; 'PARAM12_04_L', [1 2 3]};
 norm = @(s) upper(erase(string(s), "_"));
 keep = true(1, nTC);
 if any(norm(fullExclude) == norm(name))

@@ -1,8 +1,8 @@
 function plotPostObsThickness(data, solver, range)
 %PLOTPOSTOBSTHICKNESS Predicted vs measured post-obstruction film thickness.
 %   The prediction is the wake-track film thickness at the measurement
-%   location given in the dataset (PostObsFTZLocation, signed distance
-%   from the obstruction center), see private/filmThicknessAt.m.
+%   location given in the dataset (PostObsFTMeasZLocation, absolute z
+%   from the channel inlet), see private/filmThicknessAt.m.
 %   The optional range input selects a subset of the data.
 
 arguments

@@ -4,9 +4,10 @@ function summary = plotDryoutLocation(data, solver, range)
 %   with where the wall thermocouples show dryout began.
 %
 %   Predicted onset: first axial node after the obstruction where the dry
-%   wake width from ObstructionSolver.DRYWAKEW is non-zero, as a distance
-%   from the obstruction center (the same reference as the thermocouple
-%   locations).
+%   wake width from ObstructionSolver.DRYWAKEW is non-zero, as an absolute
+%   position from the channel inlet (the same reference as the thermocouple
+%   locations, TempMeasZLocation). The axes start at the obstruction
+%   center (ObstructionZLocation).
 %
 %   Measured onset: the interval [DryoutZLower, DryoutZUpper] from
 %   Obstruction.data.detectDryout, i.e. between the last wet and the first
@@ -38,12 +39,16 @@ zLower = nan(n, 1);
 zUpper = nan(n, 1);
 zPred = nan(n, 1);
 zLastTC = nan(n, 1);
+zObs = nan(n, 1);
 for k = 1:n
     e = data(k).entryData;
     testName(k) = string(e.TestName);
     zLower(k) = e.DryoutZLower;
     zUpper(k) = e.DryoutZUpper;
-    zMeas = e.MeasurementZLocation;
+    zMeas = e.TempMeasZLocation;                                           % [m] absolute TC positions
+    if any(strcmp(fieldnames(e), 'ObstructionZLocation'))
+        zObs(k) = e.ObstructionZLocation;                                  % [m] obstruction center
+    end
     zLastTC(k) = max(zMeas(:));
     zPred(k) = getPredictedDryoutLocation(data(k));
 end
@@ -68,9 +73,12 @@ neither = ~measuredDry & ~predictedDry;
 % dryout have no band and are drawn as markers in a "None" column at the
 % right. Runs with no predicted dryout sit in a "None" row at the top.
 zMax = max([zUpper; zPred; zLastTC], [], 'omitnan');                       % largest real z on either axis
-zNone = zMax * 1.2;                                                        % position of the "None" row/column
-zSplit = zMax * 1.1;                                                       % dotted line separating "None"
-axMax = zMax * 1.28;
+zMin = min([zObs; zLower; zPred], [], 'omitnan');                         % axes start at the obstruction
+if isempty(zMin) || ~isfinite(zMin), zMin = 0; end
+span = zMax - zMin;
+zNone = zMax + 0.2 * span;                                                 % position of the "None" row/column
+zSplit = zMax + 0.1 * span;                                                % dotted line separating "None"
+axMax = zMax + 0.28 * span;
 
 xPlot = (zLower + zUpper) / 2;
 xPlot(~measuredDry) = zNone;
@@ -108,17 +116,17 @@ axis equal;
 xlabel('Measured dryout location z [m]');
 ylabel('Predicted dryout location z [m]');
 
-xlim([0 axMax]);
-ylim([0 axMax]);
-plot([0 zSplit], [0 zSplit], 'k--', 'LineWidth', 1.2, 'HandleVisibility', 'off');
+xlim([zMin axMax]);
+ylim([zMin axMax]);
+plot([zMin zSplit], [zMin zSplit], 'k--', 'LineWidth', 1.2, 'HandleVisibility', 'off');
 xline(zSplit, ':', 'Color', [0.5 0.5 0.5], 'LineWidth', 1, 'HandleVisibility', 'off');
 yline(zSplit, ':', 'Color', [0.5 0.5 0.5], 'LineWidth', 1, 'HandleVisibility', 'off');
 
 % Numeric ticks for real z values, plus a "None" tick on each axis
 ax = gca;
 steps = [0.005 0.01 0.02 0.025 0.05 0.1 0.2 0.5 1];
-step = steps(find(zSplit ./ steps <= 6, 1));                                % at most ~6 numeric ticks
-ticks = 0:step:zSplit;
+step = steps(find((zSplit - zMin) ./ steps <= 6, 1));                      % at most ~6 numeric ticks
+ticks = ceil(zMin / step - 1e-9) * step : step : zSplit;
 ticks = ticks(ticks < zSplit);
 ax.XTick = [ticks zNone];
 ax.YTick = [ticks zNone];
@@ -138,7 +146,7 @@ counts = accumarray(grp, 1);
 isBand = accumarray(grp, measuredDry, [], @any);
 halfWidth = accumarray(grp, bandPos, [], @max);                            % [m] half-width of each band
 labelStyle = {'FontSize', 9, 'BackgroundColor', 'w', 'Margin', 0.5};
-minLabelGap = 0.03 * axMax;                                                % [m] closer than this, labels collide
+minLabelGap = 0.03 * (axMax - zMin);                                               % [m] closer than this, labels collide
 
 labelled = find(counts > 1);
 bandLabels = labelled(isBand(labelled));
@@ -174,7 +182,7 @@ for k = 1:numel(bandLabels)
 end
 
 % Marker labels: to the right of the marker, clear of it
-markerGap = 0.015 * axMax;                                                 % [m] gap between marker and label
+markerGap = 0.015 * (axMax - zMin);                                                % [m] gap between marker and label
 for g = markerLabels.'
     text(pos(g, 1) + markerGap, pos(g, 2), sprintf('\\times%d', counts(g)), labelStyle{:}, ...
          'HorizontalAlignment', 'left', 'VerticalAlignment', 'middle');
@@ -210,7 +218,7 @@ end
 end
 
 function z = getPredictedDryoutLocation(dataItem)
-%GETPREDICTEDDRYOUTLOCATION Distance behind the obstruction [m] of the first
+%GETPREDICTEDDRYOUTLOCATION Absolute position [m] of the first post-obstruction
 %   node with a non-zero dry wake width (NaN if the wake never dries).
 
 z = NaN;
@@ -232,7 +240,7 @@ end
 
 idx = find(dryWakeWidth(:) > 0, 1, 'first');
 if ~isempty(idx)
-    z = Z(idx) - obstructionCenter(obsSolver, Z);                          % [m] distance from obstruction center
+    z = Z(idx);                                                            % [m] absolute position
 end
 
 end

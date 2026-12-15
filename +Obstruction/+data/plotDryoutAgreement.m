@@ -1,10 +1,15 @@
-function plotDryoutAgreement()
+function plotDryoutAgreement(sel)
 %PLOTDRYOUTAGREEMENT Plot agreement between TC temperature rise and dry wake width.
 %
 %   Obstruction.data.plotDryoutAgreement()
+%   Obstruction.data.plotDryoutAgreement(Size="L")   % large obstruction only
 %
 %   Edit the settings below and call it as above. (It is a function rather
 %   than a script because MATLAB cannot run scripts inside a +package folder.)
+%
+%   Size   "all" (default), "L" (large, 2.5 mm, *_L runs) or "S" (small,
+%          1.25 mm, *_S runs). Offsets still come from each group's own
+%          unheated run; only the plotted runs are selected.
 %
 %   Uses the same offset correction and dry/wet classification as
 %   detectDryout (it is called with WriteXml=false, so the XML is not
@@ -25,39 +30,66 @@ function plotDryoutAgreement()
 %                           temperature plus the group bias (unheated-run
 %                           wall temperature minus its saturation temperature).
 %
+arguments
+    sel.Size (1,1) string {mustBeMember(sel.Size, ["all" "L" "S"])} = "all"
+end
+
 %% ---------------------------------------------------------------- settings
 % Path to the test-matrix XML
 xmlPath = fullfile(fileparts(fileparts(mfilename('fullpath'))), '+src', 'Obstruction.xml');
 
 % Dry threshold passed to detectDryout [C]
-opts.RiseThreshold = 0.75;
+opts.RiseThreshold = 0.5;
 
-% Runs excluded after image review ('PARAM_07_03' and 'PARAM07_03' are both accepted)
-opts.FullExclude = {'PARAM_07_03', 'PARAM_07_04', 'PARAM_08_02', 'PARAM_10_02', ...
-                    'PARAM_15_02', 'PARAM_13_02', 'PARAM_11_04', 'PARAM_12_03', ...
-                    'PARAM_06_04'};
+% Runs excluded after image review (underscores are ignored: 'PARAM07_03_L' = 'PARAM0703L').
+% Made for the large-obstruction runs (_L) of the old dataset.
+opts.FullExclude = {'PARAM07_03_L', 'PARAM07_04_L', 'PARAM08_02_L', 'PARAM10_02_L', ...
+                    'PARAM15_02_L', 'PARAM13_02_L', 'PARAM11_04_L', 'PARAM12_03_L', ...
+                    'PARAM06_04_L'};
 
 % {run, [TC indices]} rows excluded after image review
-opts.TCExclude = {'PARAM_05_04', 5; ...
-                  'PARAM_03_03', 2; ...
-                  'PARAM_09_02', [1, 2]; ...
-                  'PARAM_12_04', [1, 2, 3]};
+opts.TCExclude = {'PARAM05_04_L', 5; ...
+                  'PARAM03_03_L', 2; ...
+                  'PARAM09_02_L', [1, 2]; ...
+                  'PARAM12_04_L', [1, 2, 3]};
 
 %% ------------------------------------------------------------------- run
 results = Obstruction.data.detectDryout(xmlPath, RiseThreshold=opts.RiseThreshold, ...
     WriteXml=false, ReportPath="", Verbose=false);
 results = addEffectiveHtc(results, xmlPath);
 heated = results([results.Valid] & [results.HeatFlux] > 0);
+if sel.Size ~= "all"
+    heated = heated(endsWith([heated.TestName], "_" + sel.Size));
+end
+if isempty(heated)
+    error('plotDryoutAgreement:noRuns', 'No heated runs with Size = "%s".', sel.Size);
+end
 for k = 1:numel(heated)
     heated(k).Excluded = excludedTCs(heated(k).TestName, numel(heated(k).Temps), opts);
 end
 
 c = colors();
 
+figsBefore = findall(groot, 'Type', 'figure');
 plotRiseVsWake(heated, opts, c);
 plotRunProfiles(heated, c);
 plotWetTcVariation(heated, opts, c);
 plotHtcVsWake(heated, c);
+
+% Label the new figures with the selected obstruction size
+if sel.Size ~= "all"
+    label = struct('L', 'large obstruction', 'S', 'small obstruction').(sel.Size);
+    for fig = setdiff(findall(groot, 'Type', 'figure'), figsBefore).'
+        fig.Name = sprintf('%s (%s)', fig.Name, label);
+        axs = findall(fig, 'Type', 'axes');
+        if isscalar(axs)
+            axs.Title.String = sprintf('%s, %s', axs.Title.String, label);
+        else
+            tl = findall(fig, 'Type', 'tiledlayout');
+            if ~isempty(tl), title(tl(1), label); end
+        end
+    end
+end
 end
 
 
@@ -201,7 +233,7 @@ for row = 1:numel(groups)
                     'MarkerFaceColor', face);
         end
 
-        ax.XLim = [-0.3 8.5];
+        ax.XLim = [r.ObstructionZ * 1e2 - 0.3, max(z) + 0.5];               % from the obstruction center
         valid = sh(~isnan(sh));
         if ~isempty(valid)
             lo = min(valid) - 0.5;
@@ -213,7 +245,7 @@ for row = 1:numel(groups)
             ylabel(ax, 'ΔT [°C]');
         end
         if row == numel(groups)
-            xlabel(ax, 'z behind obstruction [cm]');
+            xlabel(ax, 'z [cm]');
         end
     end
 end

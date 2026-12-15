@@ -1,7 +1,9 @@
 % CLOSURESEARCH Staged search for the closure set that best predicts wake dryout.
 %
-% Runs the Farrell obstructed annular flow cases (same dataset and solver
-% as projects/Obstruction.m) over many closure sets, working downstream:
+% Runs the large-obstruction (*_L) obstructed annular flow cases (same
+% dataset, 4-wall MFVAL geometry and solver as projects/Obstruction.m) over
+% many closure sets, working downstream. Every stage uses the full
+% ObstructionSolver.solve, so solver changes are always included:
 %
 %   Stage 0  numerics         results must not depend on mesh/tolerance
 %   Stage 1  upstream film    mixture + three-field closures  -> pre-obstruction FT
@@ -20,11 +22,13 @@
 %     at the inlet.
 %   - Available closures are compared at their own coefficients. The only
 %     tuned coefficient is BASEYPLUS (with OBSWSPLIT = BASEFILM).
-%   - Dryout location from the thermocouple rise (detectDryout, 0.75 C).
-%   - Film thickness compared at PreObsFTZLocation / PostObsFTZLocation
-%     from the dataset (17 mm upstream / 17.5 mm downstream).
+%   - Dryout location from the thermocouple rise (detectDryout, recomputed
+%     below with riseThreshold = 0.5 C above the most upstream wet TC).
+%   - Film thickness compared at PreObsFTMeasZLocation / PostObsFTMeasZLocation
+%     from the dataset (absolute z: 0.403 m / 0.4375 m for the large
+%     obstruction, center at 0.42 m).
 %
-% Results are cached per closure set in closureSearch/results/cache, so
+% Results are cached per closure set in closureSearch/results/cache_v3, so
 % re-running a section only simulates what is new. Run section by section
 % (Ctrl+Enter) and review each stage before starting the next.
 %
@@ -41,11 +45,27 @@ end
 
 SMOKE = getenv("CS_SMOKE") == "1";   % true: 3 runs, 1 level per factor, quick end-to-end check (set CS_SMOKE=1)
 
+obsSize       = "L";              % obstruction size: "L" = large (2.5 mm, *_L runs), "S" = small (*_S)
+riseThreshold = 0.5;              % [C] TC rise above the most upstream wet TC that counts as dry
+
 alldata = Obstruction.Obstruction();
-runs    = 1:height(alldata.dataset);
+names   = string(alldata.dataset.TestName);
+runs    = find(endsWith(names, "_" + obsSize)).';
 if SMOKE
-    runs = [3 20 41];              % PARAM01_03, PARAM05_04, PARAM11_01
+    runs = find(ismember(names, ["PARAM03_01" "PARAM05_04" "PARAM13_03"] + "_" + obsSize)).';   % unheated, early dryout, late dryout
 end
+fprintf("Closure search on %d runs (obstruction size %s)\n", numel(runs), obsSize);
+
+% Measured dryout interval at the chosen threshold (overrides the values
+% stored in Obstruction.xml, so the threshold is explicit here).
+dryRes = Obstruction.data.detectDryout(RiseThreshold=riseThreshold, WriteXml=false, ReportPath="", Verbose=false);
+[found, iRes] = ismember(names, [dryRes.TestName]);
+assert(all(found), 'detectDryout did not return every dataset run.');
+alldata.dataset.DryoutTCIndex    = [dryRes(iRes).DryoutTCIndex].';
+alldata.dataset.DryoutZLower     = [dryRes(iRes).DryoutZLower].';
+alldata.dataset.DryoutZUpper     = [dryRes(iRes).DryoutZUpper].';
+alldata.dataset.WakeDryoutZLower = [dryRes(iRes).WakeDryoutZLower].';
+alldata.dataset.WakeDryoutZUpper = [dryRes(iRes).WakeDryoutZUpper].';
 
 % Measurement uncertainty and tolerances
 ftU      = 8.6e-6;                 % [m] film thickness measurement uncertainty
@@ -56,7 +76,9 @@ zTol     = 0.002;                  % [m] dryout onset: ~ one wake node (51 nodes
                                    %      The measured interval (10 mm TC spacing) is handled by the error definition.
 K        = 5;                      % beam size carried between stages
 
-runOpts = {'cacheDir',    fullfile(here, 'closureSearch', 'results', 'cache'), ...
+% cache_v3: records of the current dataset (csVersion 3). The older cache
+% folders (cache, cache_pre) hold results of the previous dataset.
+runOpts = {'cacheDir',    fullfile(here, 'closureSearch', 'results', 'cache_v3'), ...
            'workDir',     fullfile(tempdir, 'closureSearch'), ...
            'nWorkers',    6};
 scoreOpts = {'ftUncertainty', ftU, ...
@@ -91,43 +113,36 @@ csScreen(E0, cfg0, "zDry",   "DO_mae_mm",      zTol);
 % If the mesh matters, update NNODES/NNODESWAKE in csBaseline.m and re-run.
 checkpoint(outDir, "stage0", who);
 
-%% Stage 1 setup - pre-obstruction film on the Farrell2024 cases
-% Stage 1 uses the Farrell2024 pre-obstruction dataset (projects/Farrell.m):
-% a three-field solve of a channel that ends at the upstream film
-% measurement location, with no obstruction solver. It is faster and
-% avoids obstruction-solver convergence failures while many mixture and
-% three-field closures are being tried. Same heat input per unit area and
-% the same single 0.096 m wall as the Obstruction cases. (On 3 runs, the
-% film at the measurement location agrees with the obstruction-solver
-% upstream segment to within ~1.5 um unheated, ~4.5 um heated; the gap is
-% numerical, see the mesh check below.)
+%% Stage 1 setup - pre-obstruction film from the full obstruction solve
+% Stage 1 runs the same full ObstructionSolver.solve as every other stage
+% and compares the segment-1 film at PreObsFTMeasZLocation. Only the
+% upstream film is scored here, but the full solve keeps stage 1 consistent
+% with the obstruction solver (and its cached records are reused by later
+% stages when a closure set recurs).
 %
-% Runs left out of Farrell2024 (PARAM01_xx, PARAM07_03) were filtered by
-% the experimenter and their upstream film values are suspect. They are
-% not run here, and csErrors leaves their upstream film out of the score
-% in the later stages (option excludeFTpre).
+% Runs whose upstream film the experimenter filtered as suspect
+% (PARAM01_xx_L, PARAM07_03_L; csErrors option excludeFTpre) are not run
+% here, and csErrors leaves their upstream film out of the score in the
+% later stages.
 %
 % Order: adiabatic runs first (inlet equilibrium is exact, no evaporation,
 % so only entrainment/deposition and film/vapor momentum act), then the
 % heated runs with the adiabatic-best closure sets.
-preData = Farrell2024.Farrell2024();
-names   = string(alldata.dataset.TestName);
-preRuns = runs(ismember(names(runs), string(preData.dataset.TestName)));
+ftPreSuspect = ["PARAM01_01" "PARAM01_02" "PARAM01_03" "PARAM01_04" "PARAM07_03"] + "_L";   % = csErrors excludeFTpre default
+preRuns = runs(~ismember(names(runs), ftPreSuspect));
 adRuns  = preRuns(alldata.dataset.Power(preRuns) == 0);
 htRuns  = preRuns(alldata.dataset.Power(preRuns) > 0);
-preOpts = {'cacheDir', fullfile(here, 'closureSearch', 'results', 'cache_pre'), ...
-           'workDir',  fullfile(tempdir, 'closureSearch'), ...
-           'nWorkers', 6, 'mode', "pre", 'preData', preData};
+preOpts = [runOpts, {'mode', "full"}];
 ftTieAd = ftU / sqrt(numel(adRuns)) * 1e6;   % [um] ranking tie on the adiabatic runs
 ftTiePre= ftU / sqrt(numel(preRuns)) * 1e6;  % [um] ranking tie on all pre-obstruction runs
 
 %% Stage 1a - screen upstream closures on ADIABATIC pre-obstruction film
 % Every available option of each mixture and three-field closure, one at a
 % time from the baseline (Obstruction.m) closure set. OKAWAGEN is left
-% out (needs user coefficients); VAPORFRIC = CONSTANT is broken in the
-% solver (see README).
+% out (needs user coefficients). VAPORFRIC = CONSTANT works again since the
+% Dec 2026 fix but is not in the level list (see README).
 s1 = struct();
-s1.ENTRAINMENT  = csLevels('ENTRAINMENT',  ["GOVAN" "OKAWA2003" "OKAWA2004" "OKAWA2004MOD" "OKAWAMFVAL" "OKAWARD"]);
+s1.ENTRAINMENT  = csLevels('ENTRAINMENT',  ["GOVAN" "OKAWA2003" "OKAWA2004" "OKAWA2004MOD" "OKAWACT" "OKAWAMFVAL" "OKAWARD"]);   % the baseline level is dropped by csOAT
 s1.DEPOSITION   = csLevels('DEPOSITION',   "GOVAN");
 s1.THINFILMFRIC = csLevels('THINFILMFRIC', ["LAMINAR" "TURBULENT" "TRANSITION"]);
 s1.MOMENTFILM   = csLevels('MOMENTFILM',   ["EQUILIBRIUMS" "EQUILIBRIUM" "FULL"]);
@@ -257,8 +272,8 @@ else
     R2 = csRun(cfg2, runs, alldata, runOpts{:}, 'mode', "full");
     E2 = csErrors(R2, cfg2, runs, alldata, scoreOpts{:});
 end
-% Upstream reference from the full solve itself (stage 1 scores come from
-% the Farrell2024 pre-obstruction cases).
+% Upstream reference: best FTpre among the stage-2 sets (VAPORFRIC/VOID
+% may have changed it), scored on all runs of this stage.
 S2 = csScore(E2);
 ftPreBest = min(S2.FTpre_rmse_um(S2.convFrac >= 0.95));
 [T2, beam2] = csRank(E2, "FTpost_rmse_um", K=K, tieTol=ftTie, tieBreak="FTpost_withinU", ...
@@ -306,6 +321,11 @@ R4 = csRun(cfg4, runs, alldata, runOpts{:}, 'mode', "fullHT");
 E4 = csErrors(R4, cfg4, runs, alldata, scoreOpts{:});
 T4 = csRank(E4, "DO_mae_mm", K=numel(cfg4), minConvFrac=0);
 disp(T4(:, ["rank" "DO_mae_mm" "DO_hit" "FTpre_rmse_um" "FTpost_rmse_um" "DWW_rmse_mm" "TW_rmse_C"]));
+% Same finalists with every dry wake width scored (no image-review
+% exclusions from the previous dataset; filterDWW only affects DWW).
+E4all = csErrors(R4, cfg4, runs, alldata, scoreOpts{:}, 'filterDWW', false);
+T4all = csRank(E4all, "DO_mae_mm", K=numel(cfg4), minConvFrac=0);
+disp(T4all(:, ["rank" "DO_mae_mm" "DO_hit" "FTpre_rmse_um" "FTpost_rmse_um" "DWW_rmse_mm" "TW_rmse_C"]));
 % BASEYPLUS also sets the wet-wall HTC, so TW_rmse_C is affected by the
 % value chosen in stage 2.
 
@@ -337,18 +357,21 @@ end
 function checkpoint(outDir, name, vars) %#ok<INUSD>
 % Save scores, rankings and configurations of the caller (not the raw
 % records, which are in the cache) and export open figures.
-keep = vars(~startsWith(vars, "R") & ~ismember(vars, ["alldata" "preData" "dataBest"]));
+keep = vars(~startsWith(vars, "R") & ~ismember(vars, ["alldata" "dataBest"]));
 evalin('caller', sprintf('save(''%s'', %s);', fullfile(outDir, name + ".mat"), ...
     strjoin("'" + string(keep) + "'", ", ")));
 figs = findall(groot, 'Type', 'figure');
+used = strings(0, 1);
 for k = 1:numel(figs)
     fn = matlab.lang.makeValidName(string(figs(k).Name));
     if fn == "x", fn = "fig" + k; end
+    if any(used == fn), fn = fn + "_" + k; end                   % figures with the same name
+    used(end+1) = fn; %#ok<AGROW>
     try
         exportgraphics(figs(k), fullfile(outDir, name + "_" + fn + ".png"), 'Resolution', 150);
     catch
     end
-    close(figs(k));
+    if isvalid(figs(k)), close(figs(k)); end                     % a figure may already be gone
 end
 fprintf('[%s] checkpoint %s saved\n', string(datetime("now", "Format", "HH:mm")), name);
 end

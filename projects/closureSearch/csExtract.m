@@ -36,10 +36,6 @@ catch err
     rec.message = strtrim(rec.message + " [diagnostic, not fatal] " + string(err.message));
 end
 
-if mode == "upstream"
-    return
-end
-
 % --- wake segment
 try
     seg3  = s.solutionSets(3).solver;

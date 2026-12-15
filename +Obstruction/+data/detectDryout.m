@@ -13,7 +13,8 @@ function results = detectDryout(xmlPath, opts)
 %   first measurement location.
 %
 %   Method
-%     1. Offset correction: within each test group (e.g. PARAM03_*), the
+%     1. Offset correction: within each test group (same PARAM number and
+%        obstruction size, e.g. PARAM03_*_L), the
 %        unheated run (HeatFlux = 0) should read the same temperature at
 %        every TC. Its deviations from the mean are treated as fixed TC
 %        offsets and subtracted from every heated run in that group. The
@@ -31,19 +32,21 @@ function results = detectDryout(xmlPath, opts)
 %
 %   Fields added to every <dataset> in the XML (existing values untouched)
 %     DryoutTCIndex       1-based index of the first dry TC (0 = no dryout)
-%     DryoutZLower        z where dryout may begin [m] (ObstructionZ if TC1 dry)
+%     DryoutZLower        z where dryout may begin [m] (obstruction center if TC1 dry)
 %     DryoutZUpper        z of the first dry TC [m]
 %     TCDry               repeated 0/1 per TC (TC1 from wake, TC2..N from temperature)
 %     WakeDryoutZLower    as DryoutZLower, but from the dry wake widths
 %     WakeDryoutZUpper    as DryoutZUpper, but from the dry wake widths
 %     DryoutDiscrepancy   1 if temperature and wake width disagree at any TC
 %     DryoutNotes         why the run was flagged (empty when no discrepancy)
-%   Z values are NaN when no dryout is detected.
+%   Z values are absolute positions from the channel inlet [m], like
+%   TempMeasZLocation, and NaN when no dryout is detected.
 %
 %   Name-value options
 %     RiseThreshold   rise above upstream wet TC that means "dry" [C] (0.75)
 %     WakeMinWidth    wake widths above this count as dry [m]          (0)
-%     ObstructionZ    lower bound of the interval when TC1 is dry [m]  (0)
+%     ObstructionZ    lower bound of the interval when TC1 is dry [m]
+%                     (NaN = each run's ObstructionZLocation, 0 if absent)
 %     WriteXml        add the dryout fields to xmlPath                 (true)
 %     ReportPath      CSV report path; "" to skip       (+data/dryout_report.csv)
 %     Verbose         print the summary table                          (true)
@@ -54,9 +57,9 @@ function results = detectDryout(xmlPath, opts)
 
 arguments
     xmlPath {mustBeTextScalar} = defaultXmlPath()
-    opts.RiseThreshold (1,1) double = 0.75
+    opts.RiseThreshold (1,1) double = 0.5
     opts.WakeMinWidth (1,1) double = 0
-    opts.ObstructionZ (1,1) double = 0
+    opts.ObstructionZ (1,1) double = NaN
     opts.WriteXml (1,1) logical = true
     opts.ReportPath {mustBeTextScalar} = defaultReportPath()
     opts.Verbose (1,1) logical = true
@@ -96,15 +99,17 @@ p = fullfile(fileparts(mfilename('fullpath')), 'dryout_report.csv');
 end
 
 function runs = readRuns(ds)
-runs = struct('name', {}, 'group', {}, 'q', {}, 'T', {}, 'W', {}, 'z', {});
+runs = struct('name', {}, 'group', {}, 'q', {}, 'T', {}, 'W', {}, 'z', {}, 'zObs', {});
 for k = 1:numel(ds)
     name = string(ds(k).TestName);
     runs(k).name = name;
-    runs(k).group = regexprep(name, '_[^_]*$', '');   % 'PARAM03_02' -> 'PARAM03'
+    % Drop the run number: 'PARAM03_02_L' -> 'PARAM03_L', 'PARAM03_02' -> 'PARAM03'
+    runs(k).group = regexprep(name, '_\d+(_[A-Za-z]+)?$', '$1');
     runs(k).q = getNumber(ds(k), 'HeatFlux', 0);
     runs(k).T = getVector(ds(k), 'Temps');
     runs(k).W = getVector(ds(k), 'DryWakeWidth');
-    runs(k).z = getVector(ds(k), 'MeasurementZLocation');
+    runs(k).z = getVector(ds(k), 'TempMeasZLocation');
+    runs(k).zObs = getNumber(ds(k), 'ObstructionZLocation', 0);
 end
 end
 
@@ -150,11 +155,12 @@ for k = 1:numel(runs)
     res.z = r.z;
     res.Temps = r.T;
     res.WakeWidth = r.W;
+    res.ObstructionZ = r.zObs;
 
     n = numel(r.T);
     res.Valid = n > 0 && numel(r.z) == n && numel(r.W) == n;
     if ~res.Valid
-        res.Notes = "Missing or mismatched Temps/DryWakeWidth/MeasurementZLocation";
+        res.Notes = "Missing or mismatched Temps/DryWakeWidth/TempMeasZLocation";
         results(k) = res;
         continue
     end
@@ -176,9 +182,13 @@ for k = 1:numel(runs)
     [res.TCDry, res.Source, res.Rise] = classify(res.Tcorr, r.q, res.WakeDry, opts.RiseThreshold);
 
     % Temperature and wake dryout intervals
-    [idx, res.DryoutZLower, res.DryoutZUpper] = firstDryInterval(res.TCDry, r.z, opts.ObstructionZ);
+    zObs = opts.ObstructionZ;
+    if isnan(zObs)
+        zObs = r.zObs;                                                     % obstruction center of this run
+    end
+    [idx, res.DryoutZLower, res.DryoutZUpper] = firstDryInterval(res.TCDry, r.z, zObs);
     res.DryoutTCIndex = idx;
-    [~, res.WakeDryoutZLower, res.WakeDryoutZUpper] = firstDryInterval(res.WakeDry, r.z, opts.ObstructionZ);
+    [~, res.WakeDryoutZLower, res.WakeDryoutZUpper] = firstDryInterval(res.WakeDry, r.z, zObs);
 
     % Discrepancies (TC1 is set by the wake, nothing to cross-check)
     res.Agree = true(1, n);
@@ -208,7 +218,7 @@ end
 
 function res = emptyResult()
 res = struct('TestName', "", 'Group', "", 'HeatFlux', NaN, 'z', [], 'Temps', [], ...
-    'WakeWidth', [], 'Valid', false, 'HasReference', false, 'Tcorr', [], 'T0', NaN, ...
+    'WakeWidth', [], 'Valid', false, 'ObstructionZ', NaN, 'HasReference', false, 'Tcorr', [], 'T0', NaN, ...
     'Superheat', [], 'Rise', [], 'TCDry', false(1, 0), 'Source', strings(1, 0), ...
     'WakeDry', false(1, 0), 'Agree', true(1, 0), 'DryoutTCIndex', 0, ...
     'DryoutZLower', NaN, 'DryoutZUpper', NaN, 'WakeDryoutZLower', NaN, ...

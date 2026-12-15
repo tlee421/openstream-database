@@ -12,10 +12,9 @@ function T = tcParityData(data, quantity, filterOutliers)
 %                    Predicted: results.DRYWAKEW [m]
 %
 %   Simulated values are given per axial node behind the obstruction; they
-%   are linearly interpolated to each thermocouple's distance behind the
-%   obstruction (entryData.MeasurementZLocation). Node distances are
-%   measured from the obstruction center, the same reference as the
-%   thermocouple locations (see obstructionCenter).
+%   are linearly interpolated to each thermocouple's position
+%   (entryData.TempMeasZLocation, absolute z from the channel inlet, the
+%   same reference as the solver's Z).
 %
 %   filterOutliers applies the image-review exclusions from HTModelEvalFull.m:
 %     1. runs in fullExclude are removed entirely
@@ -24,14 +23,16 @@ function T = tcParityData(data, quantity, filterOutliers)
 %   kept: they show where the model predicts a dry wake but none was
 %   measured. Predictions are removed wherever the measurement was removed.
 
-% Exclusions after image review (same lists as HTModelEvalFull.m)
-fullExclude = {'PARAM_07_03', 'PARAM_07_04', 'PARAM_08_02', 'PARAM_10_02', ...
-               'PARAM_15_02', 'PARAM_13_02', 'PARAM_11_04', 'PARAM_12_03', ...
-               'PARAM_06_04'};
-tcExclude = {'PARAM_05_04', 5; ...
-             'PARAM_03_03', 2; ...
-             'PARAM_09_02', [1, 2]; ...
-             'PARAM_12_04', [1, 2, 3]};
+% Exclusions after image review (same lists as HTModelEvalFull.m). They were
+% made for the large-obstruction runs, now named PARAMxx_yy_L; no small-
+% obstruction (_S) runs are excluded.
+fullExclude = {'PARAM07_03_L', 'PARAM07_04_L', 'PARAM08_02_L', 'PARAM10_02_L', ...
+               'PARAM15_02_L', 'PARAM13_02_L', 'PARAM11_04_L', 'PARAM12_03_L', ...
+               'PARAM06_04_L'};
+tcExclude = {'PARAM05_04_L', 5; ...
+             'PARAM03_03_L', 2; ...
+             'PARAM09_02_L', [1, 2]; ...
+             'PARAM12_04_L', [1, 2, 3]};
 normName = @(s) upper(erase(string(s), "_"));
 
 TestName = strings(0, 1);
@@ -43,7 +44,7 @@ Predicted = zeros(0, 1);
 for k = 1:numel(data)
     e = data(k).entryData;
     name = string(e.TestName);
-    zTC = e.MeasurementZLocation(:).';
+    zTC = e.TempMeasZLocation(:).';                                        % [m] absolute TC positions
     measTemp = e.Temps(:).';
     measWake = e.DryWakeWidth(:).';
     nTC = numel(zTC);
@@ -87,8 +88,7 @@ function pred = getPredicted(dataItem, quantity, zTC, name)
 pred = nan(size(zTC));
 try
     obsSolver = dataItem.results;
-    zNode = obsSolver.solutionSets(3).solver.Z;
-    zNode = zNode(:) - obstructionCenter(obsSolver, zNode);                % [m] distance from obstruction center
+    zNode = obsSolver.solutionSets(3).solver.Z(:);                         % [m] absolute positions of the wake nodes
     if quantity == "temperature"
         if isempty(obsSolver.htSolution) || ~isfield(obsSolver.htSolution, 'centerTemp')
             error('Wall heat transfer solution not found (run solveWallHT).');

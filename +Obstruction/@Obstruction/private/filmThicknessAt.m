@@ -9,18 +9,17 @@ function [thick, thickHH, zUsed] = filmThicknessAt(dataItem, where)
 %                   wake track (obstructed wall + 1)
 %
 %   The measurement location comes from the dataset entry:
-%     PreObsFTZLocation / PostObsFTZLocation
-%   signed distance from the obstruction center [m], negative upstream,
-%   same reference as MeasurementZLocation. The prediction is linearly
-%   interpolated to that location. A location outside the solved segment
-%   gives NaN.
+%     PreObsFTMeasZLocation / PostObsFTMeasZLocation
+%   absolute axial position from the channel inlet [m], the same reference
+%   as the solver's Z. The prediction is linearly interpolated to that
+%   location. A location outside the solved segment gives NaN.
 %
-%   If the entry has no location field (other datasets), the previous
-%   behavior is used: end of the pre-obstruction segment, or the 3rd node
-%   of the post-obstruction segment.
+%   If the entry has no location field (other datasets), the end of the
+%   pre-obstruction segment, or the 3rd node of the post-obstruction
+%   segment, is used.
 %
 %   thickHH is the Henstock & Hanratty thickness at the same location.
-%   zUsed is the location used (distance from obstruction center) [m].
+%   zUsed is the location used (absolute z) [m].
 
 thick = NaN; thickHH = NaN; zUsed = NaN;
 if isempty(dataItem.results)
@@ -34,12 +33,12 @@ if ~isfinite(wall), wall = 1; end
 if where == "pre"
     seg = s.solutionSets(1).solver;
     film = seg.film(end);
-    field = 'PreObsFTZLocation';
+    field = 'PreObsFTMeasZLocation';
 else
     seg = s.solutionSets(3).solver;
     film = seg.film(end);
     wall = wall + 1;
-    field = 'PostObsFTZLocation';
+    field = 'PostObsFTMeasZLocation';
 end
 
 th = film.THICK;
@@ -48,7 +47,7 @@ try
 catch
     thHH = nan(size(th));
 end
-z = seg.Z(:) - obstructionCenter(s, seg.Z);
+z = seg.Z(:);                                                              % [m] absolute axial position
 
 zMeas = entryValue(e, field);
 if isfinite(zMeas)
@@ -62,7 +61,7 @@ if isfinite(zMeas)
     end
 else
     warning('Obstruction:noFTLocation', ...
-        'No %s in the dataset entry; using the previous fixed node.', field);
+        'No %s in the dataset entry; using a fixed node.', field);
     if where == "pre"
         k = numel(z);
     else

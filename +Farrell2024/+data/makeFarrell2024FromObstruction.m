@@ -9,8 +9,8 @@ function makeFarrell2024FromObstruction(xmlPath, opts)
 %
 %   Each Farrell2024 case is the Obstruction case cut at the upstream film
 %   measurement location:
-%     Length    = obstruction center + PreObsFTZLocation
-%                 (center = obsRLocation(1) * Length, PreObsFTZLocation < 0)
+%     Length    = PreObsFTMeasZLocation (absolute z of the upstream film
+%                 thickness measurement)
 %     Power     = Obstruction Power * Length_pre / Length  (uniform heating)
 %     WallMesh  = [Length_pre/2 Length_pre/2], WallPower as in Obstruction
 %     MeasuredFilmThickness = PreObsFilmThickness
@@ -34,9 +34,7 @@ O = O(keep, :);
 L = {'<?xml version=''1.0'' encoding=''utf-8''?>', '<struct>'};
 for i = 1:height(O)
     r = O(i, :);
-    rloc = r.obsRLocation; if iscell(rloc), rloc = rloc{1}; end
-    zc   = rloc(1) * r.Length;
-    Lpre = zc + r.PreObsFTZLocation;
+    Lpre = r.PreObsFTMeasZLocation;                                        % absolute z of the upstream FT measurement
     assert(Lpre > 0 && Lpre < r.Length, 'Bad pre-obstruction length for %s', string(r.TestName));
     wp = r.WallPower; if iscell(wp), wp = wp{1}; end
 

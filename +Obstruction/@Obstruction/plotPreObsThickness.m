@@ -1,8 +1,8 @@
 function plotPreObsThickness(data, solver, range)
 %PLOTPREOBSTHICKNESS Predicted vs measured pre-obstruction film thickness.
 %   The prediction is taken at the measurement location given in the
-%   dataset (PreObsFTZLocation, signed distance from the obstruction
-%   center), see private/filmThicknessAt.m.
+%   dataset (PreObsFTMeasZLocation, absolute z from the channel
+%   inlet), see private/filmThicknessAt.m.
 %   The optional range input selects a subset of the data.
 
 arguments

@@ -1,61 +1,121 @@
 TestName,HeatFlux [W/m^2],Temp dryout z [m],Wake dryout z [m],TC dry (temp),TC dry (wake),Discrepancy,Notes
-PARAM01_01,0,none,none,00000,00000,0,
-PARAM01_02,12899,none,none,00000,00000,0,
-PARAM01_03,26001,0.06-0.07,0.05-0.06,00011,00111,1,TC3 (z=0.06) wet by temperature but wake width is 0.0022 m
-PARAM01_04,26646,0.05-0.06,0.05-0.06,00111,00111,0,
-PARAM02_01,0,none,none,00000,00000,0,
-PARAM02_02,12870,none,none,00000,00000,0,
-PARAM02_03,20737,0.05-0.06,0.05-0.06,00111,00111,0,
-PARAM02_04,23360,0.05-0.06,0.05-0.06,00111,00111,0,
-PARAM03_01,0,none,none,00000,00000,0,
-PARAM03_02,12942,0.06-0.07,0.05-0.06,00011,00111,1,TC3 (z=0.06) wet by temperature but wake width is 0.0035 m
-PARAM03_03,15569,0.05-0.06,0.04-0.05,00111,01111,1,TC2 (z=0.05) wet by temperature but wake width is 0.0024 m
-PARAM03_04,16868,0-0.04,0-0.04,11111,11111,0,
-PARAM04_01,0,none,none,00000,00000,0,
-PARAM04_02,12857,0-0.04,0-0.04,11111,11111,0,
-PARAM04_03,14138,0-0.04,0-0.04,11111,11111,0,
-PARAM04_04,15397,0-0.04,0-0.04,11111,11111,0,
-PARAM05_01,0,none,none,00000,00000,0,
-PARAM05_02,7602.2,0-0.04,0-0.04,11111,11111,0,
-PARAM05_03,10111,0-0.04,0-0.04,11111,11111,0,
-PARAM05_04,12552,0-0.04,0-0.04,11111,11111,0,
-PARAM06_01,0,none,none,00000,00000,0,
-PARAM06_02,13125,none,none,00000,00000,0,
-PARAM06_03,18384,none,none,00000,00000,0,
-PARAM06_04,22300,none,0.07-0.08,00000,00001,1,TC5 (z=0.08) wet by temperature but wake width is 0.0042 m
-PARAM07_01,0,none,none,00000,00000,0,
-PARAM07_02,13114,none,none,00000,00000,0,
-PARAM07_03,18367,0.07-0.08,0.06-0.07,00001,00011,1,TC4 (z=0.07) wet by temperature but wake width is 0.0023 m
-PARAM07_04,21000,0.06-0.07,0.05-0.06,00011,00111,1,TC3 (z=0.06) wet by temperature but wake width is 0.0043 m
-PARAM08_01,0,none,none,00000,00000,0,
-PARAM08_02,13105,0.07-0.08,0.06-0.07,00001,00011,1,TC4 (z=0.07) wet by temperature but wake width is 0.0031 m
-PARAM08_03,15739,0.06-0.07,0.05-0.06,00011,00111,1,TC3 (z=0.06) wet by temperature but wake width is 0.0062 m
-PARAM08_04,18366,0.05-0.06,0.04-0.05,00111,01111,1,TC2 (z=0.05) wet by temperature but wake width is 0.0008 m
-PARAM09_01,0,none,none,00000,00000,0,
-PARAM09_02,10455,0.05-0.06,0.04-0.05,00111,01111,1,TC2 (z=0.05) wet by temperature but wake width is 0.0032 m
-PARAM09_03,13073,0-0.04,0-0.04,11111,11111,0,
-PARAM09_04,15635,0-0.04,0-0.04,11111,11111,0,
-PARAM10_01,0,none,none,00000,00000,0,
-PARAM10_02,2540.3,0.06-0.07,0.06-0.07,00011,00011,0,
-PARAM10_03,8805.2,0-0.04,0-0.04,11111,11111,0,
-PARAM10_04,10008,0-0.04,0-0.04,11111,11111,0,
-PARAM11_01,0,none,none,00000,00000,0,
-PARAM11_02,13028,none,none,00000,00000,0,
-PARAM11_03,26165,none,none,00000,00000,0,
-PARAM11_04,28797,0.07-0.08,0.07-0.08,00001,00001,0,
-PARAM12_01,0,none,none,00000,00000,0,
-PARAM12_02,13050,none,none,00000,00000,0,
-PARAM12_03,23575,0.07-0.08,0.06-0.07,00001,00011,1,TC4 (z=0.07) wet by temperature but wake width is 0.004 m
-PARAM12_04,24886,0.06-0.07,0.05-0.06,00011,00111,1,TC3 (z=0.06) wet by temperature but wake width is 0.0025 m
-PARAM13_01,0,none,none,00000,00000,0,
-PARAM13_02,13057,none,0.07-0.08,00000,00001,1,TC5 (z=0.08) wet by temperature but wake width is 0.0058 m
-PARAM13_03,18317,0.06-0.07,0.05-0.06,00011,00111,1,TC3 (z=0.06) wet by temperature but wake width is 0.0078 m
-PARAM13_04,19628,0.06-0.07,0.05-0.06,00011,00111,1,TC3 (z=0.06) wet by temperature but wake width is 0.0076 m
-PARAM14_01,0,none,none,00000,00000,0,
-PARAM14_02,10385,0.06-0.07,0.05-0.06,00011,00111,1,TC3 (z=0.06) wet by temperature but wake width is 0.0064 m
-PARAM14_03,13023,0.05-0.06,0.04-0.05,00111,01111,1,TC2 (z=0.05) wet by temperature but wake width is 0.0072 m
-PARAM14_04,15641,0-0.04,0-0.04,11111,11111,0,
-PARAM15_01,0,none,none,00000,00000,0,
-PARAM15_02,5062.6,0.05-0.06,0.05-0.06,00111,00111,0,
-PARAM15_03,8915.6,0-0.04,0-0.04,11111,11111,0,
-PARAM15_04,12608,0-0.04,0-0.04,11111,11111,0,
+PARAM01_01_S,0,none,none,00000,00000,0,
+PARAM01_02_S,12880,none,none,00000,00000,0,
+PARAM01_03_S,25949,0.47-0.48,none,00101,00000,1,TC3 (z=0.48) dry by temperature but wake width is 0; TC5 (z=0.5) dry by temperature but wake width is 0
+PARAM01_04_S,27250,0.47-0.48,none,00101,00000,1,TC3 (z=0.48) dry by temperature but wake width is 0; TC5 (z=0.5) dry by temperature but wake width is 0
+PARAM02_01_S,0,none,none,00000,00000,0,
+PARAM02_02_S,12896,none,none,00000,00000,0,
+PARAM02_03_S,20747,none,none,00000,00000,0,
+PARAM02_04_S,23366,none,none,00000,00000,0,
+PARAM03_01_S,0,none,none,00000,00000,0,
+PARAM03_02_S,12884,none,none,00000,00000,0,
+PARAM03_03_S,15503,none,none,00000,00000,0,
+PARAM03_04_S,16818,none,none,00000,00000,0,
+PARAM04_01_S,0,none,none,00000,00000,0,
+PARAM04_02_S,12901,none,none,00000,00000,0,
+PARAM04_03_S,15504,none,none,00000,00000,0,
+PARAM04_04_S,16820,0.49-0.5,0.48-0.49,00001,00011,1,TC4 (z=0.49) wet by temperature but wake width is 0.0022 m
+PARAM05_01_S,0,none,none,00000,00000,0,
+PARAM05_02_S,7667.5,0.48-0.49,0.48-0.49,00011,00011,0,
+PARAM05_03_S,10306,0.47-0.48,0.47-0.48,00111,00111,0,
+PARAM05_04_S,12946,0.42-0.46,0.42-0.46,11111,11111,0,
+PARAM06_01_S,0,none,none,00000,00000,0,
+PARAM06_02_S,12873,none,none,00000,00000,0,
+PARAM06_03_S,18115,0.49-0.5,none,00001,00000,1,TC5 (z=0.5) dry by temperature but wake width is 0
+PARAM06_04_S,22044,0.47-0.48,none,00111,00000,1,TC3 (z=0.48) dry by temperature but wake width is 0; TC4 (z=0.49) dry by temperature but wake width is 0; TC5 (z=0.5) dry by temperature but wake width is 0
+PARAM07_01_S,0,none,none,00000,00000,0,
+PARAM07_02_S,12924,none,none,00000,00000,0,
+PARAM07_03_S,18171,none,none,00000,00000,0,
+PARAM07_04_S,20802,none,none,00000,00000,0,
+PARAM08_01_S,0,none,none,00000,00000,0,
+PARAM08_02_S,12923,none,none,00000,00000,0,
+PARAM08_03_S,15545,none,none,00000,00000,0,
+PARAM08_04_S,18172,none,none,00000,00000,0,
+PARAM09_01_S,0,none,none,00000,00000,0,
+PARAM09_02_S,10305,none,none,00000,00000,0,
+PARAM09_03_S,12930,none,none,00000,00000,0,
+PARAM09_04_S,15561,0.49-0.5,none,00001,00000,1,TC5 (z=0.5) dry by temperature but wake width is 0
+PARAM10_01_S,0,none,none,00000,00000,0,
+PARAM10_02_S,2433,none,none,00000,00000,0,
+PARAM10_03_S,9009,0.48-0.49,0.49-0.5,00011,00001,1,TC4 (z=0.49) dry by temperature but wake width is 0
+PARAM10_04_S,10321,0.48-0.49,0.48-0.49,00011,00011,0,
+PARAM11_01_S,0,none,none,00000,00000,0,
+PARAM11_02_S,12931,none,none,00000,00000,0,
+PARAM11_03_S,26061,0.47-0.48,none,00111,00000,1,TC3 (z=0.48) dry by temperature but wake width is 0; TC4 (z=0.49) dry by temperature but wake width is 0; TC5 (z=0.5) dry by temperature but wake width is 0
+PARAM11_04_S,28685,0.47-0.48,none,00111,00000,1,TC3 (z=0.48) dry by temperature but wake width is 0; TC4 (z=0.49) dry by temperature but wake width is 0; TC5 (z=0.5) dry by temperature but wake width is 0
+PARAM12_01_S,0,none,none,00000,00000,0,
+PARAM12_02_S,12948,none,none,00000,00000,0,
+PARAM12_03_S,23450,none,none,00000,00000,0,
+PARAM12_04_S,24762,none,none,00000,00000,0,
+PARAM13_01_S,0,none,none,00000,00000,0,
+PARAM13_02_S,12931,none,none,00000,00000,0,
+PARAM13_03_S,18186,none,none,00000,00000,0,
+PARAM13_04_S,19498,none,none,00000,00000,0,
+PARAM14_01_S,0,none,none,00000,00000,0,
+PARAM14_02_S,10300,none,none,00000,00000,0,
+PARAM14_03_S,12924,none,none,00000,00000,0,
+PARAM14_04_S,15554,none,0.49-0.5,00000,00001,1,TC5 (z=0.5) wet by temperature but wake width is 0.0035 m
+PARAM15_01_S,0,none,none,00000,00000,0,
+PARAM15_02_S,5049.8,none,none,00000,00000,0,
+PARAM15_03_S,8998.9,0.49-0.5,0.49-0.5,00001,00001,0,
+PARAM15_04_S,12951,0.47-0.48,0.48-0.49,00111,00011,1,TC3 (z=0.48) dry by temperature but wake width is 0
+PARAM01_01_L,0,none,none,00000,00000,0,
+PARAM01_02_L,12874,none,none,00000,00000,0,
+PARAM01_03_L,25979,0.48-0.49,0.47-0.48,00011,00111,1,TC3 (z=0.48) wet by temperature but wake width is 0.0024 m
+PARAM01_04_L,27280,0.47-0.48,0.47-0.48,00111,00111,0,
+PARAM02_01_L,0,none,none,00000,00000,0,
+PARAM02_02_L,12892,none,none,00000,00000,0,
+PARAM02_03_L,20764,0.48-0.49,0.47-0.48,00011,00111,1,TC3 (z=0.48) wet by temperature but wake width is 0.0041 m
+PARAM02_04_L,23390,0.48-0.49,0.47-0.48,00011,00111,1,TC3 (z=0.48) wet by temperature but wake width is 0.0074 m
+PARAM03_01_L,0,none,none,00000,00000,0,
+PARAM03_02_L,12931,0.48-0.49,0.47-0.48,00011,00111,1,TC3 (z=0.48) wet by temperature but wake width is 0.0042 m
+PARAM03_03_L,15553,0.47-0.48,0.46-0.47,00111,01111,1,TC2 (z=0.47) wet by temperature but wake width is 0.0051 m
+PARAM03_04_L,16870,0.42-0.46,0.42-0.46,11111,11111,0,
+PARAM04_01_L,0,none,none,00000,00000,0,
+PARAM04_02_L,12914,0.42-0.46,0.42-0.46,11111,11111,0,
+PARAM04_03_L,15466,0.42-0.46,0.42-0.46,11111,11111,0,
+PARAM04_04_L,16719,0.42-0.46,0.42-0.46,11111,11111,0,
+PARAM05_01_L,0,none,none,00000,00000,0,
+PARAM05_02_L,7476.9,0.42-0.46,0.42-0.46,11111,11111,0,
+PARAM05_03_L,9947.6,0.42-0.46,0.42-0.46,11111,11111,0,
+PARAM05_04_L,12370,0.42-0.46,0.42-0.46,11111,11111,0,
+PARAM06_01_L,0,none,none,00000,00000,0,
+PARAM06_02_L,12920,none,none,00000,00000,0,
+PARAM06_03_L,18168,none,none,00000,00000,0,
+PARAM06_04_L,22107,none,0.49-0.5,00000,00001,1,TC5 (z=0.5) wet by temperature but wake width is 0.0038 m
+PARAM07_01_L,0,none,none,00000,00000,0,
+PARAM07_02_L,12910,none,none,00000,00000,0,
+PARAM07_03_L,18159,none,0.48-0.49,00000,00011,1,TC4 (z=0.49) wet by temperature but wake width is 0.0024 m; TC5 (z=0.5) wet by temperature but wake width is 0.0052 m
+PARAM07_04_L,20788,0.49-0.5,0.47-0.48,00001,00111,1,TC3 (z=0.48) wet by temperature but wake width is 0.005 m; TC4 (z=0.49) wet by temperature but wake width is 0.0071 m
+PARAM08_01_L,0,none,none,00000,00000,0,
+PARAM08_02_L,12928,0.49-0.5,0.48-0.49,00001,00011,1,TC4 (z=0.49) wet by temperature but wake width is 0.0028 m
+PARAM08_03_L,15565,0.48-0.49,0.47-0.48,00011,00111,1,TC3 (z=0.48) wet by temperature but wake width is 0.0059 m
+PARAM08_04_L,18194,0.48-0.49,0.47-0.48,00011,00111,1,TC3 (z=0.48) wet by temperature but wake width is 0.0076 m
+PARAM09_01_L,0,none,none,00000,00000,0,
+PARAM09_02_L,10322,0.47-0.48,0.46-0.47,00111,01111,1,TC2 (z=0.47) wet by temperature but wake width is 0.0042 m
+PARAM09_03_L,12953,0.46-0.47,0.46-0.47,01111,01111,0,
+PARAM09_04_L,15574,0.42-0.46,0.42-0.46,11111,11111,0,
+PARAM10_01_L,0,none,none,00000,00000,0,
+PARAM10_02_L,2424.2,0.49-0.5,0.48-0.49,00001,00011,1,TC4 (z=0.49) wet by temperature but wake width is 0.005 m
+PARAM10_03_L,8832.3,0.42-0.46,0.42-0.46,11111,11111,0,
+PARAM10_04_L,10109,0.42-0.46,0.42-0.46,11111,11111,0,
+PARAM11_01_L,0,none,none,00000,00000,0,
+PARAM11_02_L,12922,none,none,00000,00000,0,
+PARAM11_03_L,26048,none,none,00000,00000,0,
+PARAM11_04_L,28680,none,0.49-0.5,00000,00001,1,TC5 (z=0.5) wet by temperature but wake width is 0.0047 m
+PARAM12_01_L,0,none,none,00000,00000,0,
+PARAM12_02_L,12885,none,none,00000,00000,0,
+PARAM12_03_L,23387,none,0.48-0.49,00000,00011,1,TC4 (z=0.49) wet by temperature but wake width is 0.004 m; TC5 (z=0.5) wet by temperature but wake width is 0.0084 m
+PARAM12_04_L,24701,0.49-0.5,0.47-0.48,00001,00111,1,TC3 (z=0.48) wet by temperature but wake width is 0.0041 m; TC4 (z=0.49) wet by temperature but wake width is 0.0074 m
+PARAM13_01_L,0,none,none,00000,00000,0,
+PARAM13_02_L,12902,none,0.49-0.5,00000,00001,1,TC5 (z=0.5) wet by temperature but wake width is 0.006 m
+PARAM13_03_L,18153,0.49-0.5,0.47-0.48,00001,00111,1,TC3 (z=0.48) wet by temperature but wake width is 0.0082 m; TC4 (z=0.49) wet by temperature but wake width is 0.0103 m
+PARAM13_04_L,19467,0.48-0.49,0.47-0.48,00011,00111,1,TC3 (z=0.48) wet by temperature but wake width is 0.0079 m
+PARAM14_01_L,0,none,none,00000,00000,0,
+PARAM14_02_L,10274,0.49-0.5,0.47-0.48,00001,00111,1,TC3 (z=0.48) wet by temperature but wake width is 0.0078 m; TC4 (z=0.49) wet by temperature but wake width is 0.0096 m
+PARAM14_03_L,12905,0.42-0.46,0.42-0.46,11111,11111,0,
+PARAM14_04_L,15538,0.42-0.46,0.42-0.46,11111,11111,0,
+PARAM15_01_L,0,none,none,00000,00000,0,
+PARAM15_02_L,5017.7,0.47-0.48,0.46-0.47,00111,01111,1,TC2 (z=0.47) wet by temperature but wake width is 0.0065 m
+PARAM15_03_L,8916.7,0.46-0.47,0.46-0.47,01111,01111,0,
+PARAM15_04_L,12673,0.42-0.46,0.42-0.46,11111,11111,0,

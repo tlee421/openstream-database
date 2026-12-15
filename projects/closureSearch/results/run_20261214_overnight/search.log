@@ -1,0 +1,1439 @@
+Closure search on 60 runs (obstruction size L)
+Checkpoints and figures: C:/Users/tlee/OneDrive - UW-Madison/Documents/01_Research/01_OpenSTREAM/GitHub/openstream-database/projects/closureSearch/results/run_20261214_overnight
+
+csRun [full]: 5 configs x 60 runs = 300 cases, 0 cached, 300 to run
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Preserving jobs with IDs: 2 4 7 8 10 11 13 because they contain crash dump files.
+You can use 'delete(myCluster.Jobs)' to remove all jobs created with profile Processes. To create 'myCluster' use 'myCluster = parcluster('Processes')'.
+Connected to parallel pool with 6 workers.
+    48/300 cases | 00:00:59 elapsed | ~00:05:10 left | this batch: 48 ok, 0 not converged, 0 errors
+    96/300 cases | 00:02:16 elapsed | ~00:04:50 left | this batch: 48 ok, 0 not converged, 0 errors
+   144/300 cases | 00:03:31 elapsed | ~00:03:49 left | this batch: 48 ok, 0 not converged, 0 errors
+   192/300 cases | 00:04:34 elapsed | ~00:02:34 left | this batch: 48 ok, 0 not converged, 0 errors
+   240/300 cases | 00:05:28 elapsed | ~00:01:22 left | this batch: 48 ok, 0 not converged, 0 errors
+   288/300 cases | 00:06:12 elapsed | ~00:00:16 left | this batch: 48 ok, 0 not converged, 0 errors
+   300/300 cases | 00:06:24 elapsed | ~00:00:00 left | this batch: 12 ok, 0 not converged, 0 errors
+
+Screening on FTpre (baseline FTpre_rmse_um = 28.9, tolerance 4.3e-06)
+     factor      nLevels    maxEffect     meanEffect             bestLevel              bestMetric    worstMetric    minConvFrac    influential
+    _________    _______    __________    __________    ____________________________    __________    ___________    ___________    ___________
+
+    "MESH"          1       2.2436e-07    8.5018e-08    "NNODES=210, NNODESWAKE=101"      28.895        28.895            1            false   
+    "ERRORWF"       1       6.8208e-10    3.2446e-10    "OPT_ERRORWF=1e-09"               28.902        28.902            1            false   
+    "WAKE"          1                0             0    "NNODESWAKE=101"                  28.902        28.902            1            false   
+    "RELAXUF"       1                0             0    "OPT_RELAXUF=0.05"                28.902        28.902            1            false   
+
+
+Screening on FTpost (baseline FTpost_rmse_um = 21.68, tolerance 4.3e-06)
+     factor      nLevels    maxEffect     meanEffect             bestLevel              bestMetric    worstMetric    minConvFrac    influential
+    _________    _______    __________    __________    ____________________________    __________    ___________    ___________    ___________
+
+    "MESH"          1       4.8039e-06    6.9876e-07    "NNODES=210, NNODESWAKE=101"       21.42         21.42            1            true    
+    "WAKE"          1       2.0013e-07    8.2487e-09    "NNODESWAKE=101"                  21.681        21.681            1            false   
+    "ERRORWF"       1        5.017e-10    2.0811e-10    "OPT_ERRORWF=1e-09"               21.679        21.679            1            false   
+    "RELAXUF"       1                0             0    "OPT_RELAXUF=0.05"                21.679        21.679            1            false   
+
+
+Screening on zDry (baseline DO_mae_mm = 30.63, tolerance 0.002)
+     factor      nLevels    maxEffect    meanEffect             bestLevel              bestMetric    worstMetric    minConvFrac    influential
+    _________    _______    _________    __________    ____________________________    __________    ___________    ___________    ___________
+
+    "MESH"          1        0.0025       0.000595     "NNODES=210, NNODESWAKE=101"      30.857        30.857            1            true    
+    "WAKE"          1         0.001         0.0003     "NNODESWAKE=101"                  30.833        30.833            1            false   
+    "ERRORWF"       1             0              0     "OPT_ERRORWF=1e-09"               30.633        30.633            1            false   
+    "RELAXUF"       1             0              0     "OPT_RELAXUF=0.05"                30.633        30.633            1            false   
+
+[00:53] checkpoint stage0 saved
+
+csRun [full]: 26 configs x 14 runs = 364 cases, 14 cached, 350 to run
+    48/350 cases | 00:00:40 elapsed | ~00:04:09 left | this batch: 48 ok, 0 not converged, 0 errors
+    96/350 cases | 00:01:17 elapsed | ~00:03:24 left | this batch: 48 ok, 0 not converged, 0 errors
+   144/350 cases | 00:01:57 elapsed | ~00:02:47 left | this batch: 48 ok, 0 not converged, 0 errors
+   192/350 cases | 00:15:01 elapsed | ~00:12:21 left | this batch: 34 ok, 14 not converged, 0 errors
+   240/350 cases | 00:15:40 elapsed | ~00:07:11 left | this batch: 48 ok, 0 not converged, 0 errors
+   288/350 cases | 00:16:30 elapsed | ~00:03:33 left | this batch: 48 ok, 0 not converged, 0 errors
+   336/350 cases | 00:17:22 elapsed | ~00:00:43 left | this batch: 48 ok, 0 not converged, 0 errors
+   350/350 cases | 00:17:35 elapsed | ~00:00:00 left | this batch: 14 ok, 0 not converged, 0 errors
+
+Screening on FTpre (baseline FTpre_rmse_um = 27.34, tolerance 4.3e-06)
+        factor         nLevels    maxEffect     meanEffect            bestLevel             bestMetric    worstMetric    minConvFrac    influential
+    _______________    _______    __________    __________    __________________________    __________    ___________    ___________    ___________
+
+    "VOID"                3       0.00039467     0.0002358    "VOID=HOMOGENEOUS"              27.339        261.51            1            true    
+    "ENTRAINMENT"         6       0.00011462    5.0082e-05    "ENTRAINMENT=OKAWARD"           23.047        54.507            1            true    
+    "THINFILMFRIC"        3       7.5103e-05     5.562e-05    "THINFILMFRIC=LAMINAR"          25.149        61.456            1            true    
+    "TPFM"                1       4.8643e-05    3.1945e-05    "TPFM=EPRI"                     40.133        40.133            1            true    
+    "MOMENTFILM"          3       3.1388e-05    1.9434e-05    "MOMENTFILM=EQUILIBRIUM"         29.39        30.379            0            true    
+    "DEPOSITION"          1       1.2178e-05    7.8436e-06    "DEPOSITION=GOVAN"              29.089        29.089            1            true    
+    "OAFTRANSITION"       2       1.7141e-06    4.6952e-07    "OAFTRANSITION=[0.1 -0.3]"      27.339        27.419            1            false   
+    "MOMENTDROP"          4       1.5935e-08    6.9255e-09    "MOMENTDROP=EQUILIBRIUM"         27.34         27.34            1            false   
+    "VAPORFRIC"           2                0             0    "VAPORFRIC=WALLIS"              27.339        27.339            1            false   
+
+
+csRun [full]: 2 configs x 14 runs = 28 cases, 14 cached, 14 to run
+    14/14 cases | 00:00:11 elapsed | ~00:00:00 left | this batch: 14 ok, 0 not converged, 0 errors
+       TestName         G        x_in     q    status    FTpre_meas    FTpre_pred    FTpost_meas    FTpost_pred    zDry_lo_mm    zDry_hi_mm    zDry_pred_mm    DO_err_mm      Epre        WLpre       Upre      massSplit    wakeW_mm
+    ______________    ______    ______    _    ______    __________    __________    ___________    ___________    __________    __________    ____________    _________    _________    ________    _______    _________    ________
+
+    "PARAM02_01_L"    128.35    0.7206    0     "ok"        165.4        162.28        27.296         15.957          NaN           NaN            NaN             0          0.12405     0.14411    0.66413    0.032803      7.3315 
+    "PARAM03_01_L"    128.39    0.8017    0     "ok"       136.51        120.75        24.451         16.011          NaN           NaN            NaN             0          0.17268    0.097577    0.60399    0.055331      7.6336 
+    "PARAM04_01_L"    128.35    0.8812    0     "ok"       117.74        84.318        21.559          16.21          NaN           NaN            NaN             0          0.23938    0.054936    0.48696     0.10876      7.8526 
+    "PARAM05_01_L"    128.35    0.9594    0     "ok"         95.4        58.955        21.611         15.353          NaN           NaN            NaN             0        0.0025183    0.027223    0.34518     0.22351      8.0032 
+    "PARAM06_01_L"    148.28     0.645    0     "ok"       159.37        194.91        30.102         13.494          NaN           NaN            NaN             0          0.11291      0.2131    0.81646    0.018804       7.613 
+    "PARAM07_01_L"    148.33    0.7198    0     "ok"       139.62         155.6        28.866         13.426          NaN           NaN            NaN             0          0.14276     0.16343    0.78514    0.027552      7.9198 
+    "PARAM08_01_L"    148.31    0.7997    0     "ok"       120.36        116.09        25.412         13.588          NaN           NaN            NaN             0          0.19342     0.11097    0.71493    0.046693      8.2164 
+    "PARAM09_01_L"    148.31    0.8785    0     "ok"       105.01        79.767        14.873         13.812          NaN           NaN            NaN             0          0.27003    0.062236    0.58328    0.094523      8.4769 
+    "PARAM10_01_L"    148.28    0.9575    0     "ok"         83.8        54.514        18.982         13.308          NaN           NaN            NaN             0          0.07979    0.030166    0.41356     0.20241      8.6742 
+    "PARAM11_01_L"    168.28    0.6345    0     "ok"       147.19        195.95        55.452         11.657          NaN           NaN            NaN             0          0.12178     0.24637    0.93909    0.015058      8.0765 
+    "PARAM12_01_L"    168.27    0.7058    0     "ok"       125.43        160.92        54.156         11.693          NaN           NaN            NaN             0          0.14829     0.19323    0.89948    0.021208      8.3333 
+    "PARAM13_01_L"    168.25    0.7851    0     "ok"       108.83        119.49        41.819           11.8          NaN           NaN            NaN             0           0.2009     0.13355    0.83704    0.036021      8.6784 
+    "PARAM14_01_L"    168.27    0.8647    0     "ok"         94.9        83.794        36.541         12.141          NaN           NaN            NaN             0          0.26942    0.078335    0.70114     0.07078      8.9231 
+    "PARAM15_01_L"    168.26    0.9455    0     "ok"         81.3        52.073        36.793         12.119          NaN           NaN            NaN             0          0.27998    0.033372    0.48051     0.17974      9.1472 
+
+       TestName         G        x_in     q    status    FTpre_meas    FTpre_pred    FTpost_meas    FTpost_pred    zDry_lo_mm    zDry_hi_mm    zDry_pred_mm    DO_err_mm    Epre      WLpre       Upre      massSplit    wakeW_mm
+    ______________    ______    ______    _    ______    __________    __________    ___________    ___________    __________    __________    ____________    _________    _____    ________    _______    _________    ________
+
+    "PARAM02_01_L"    128.35    0.7206    0     "ok"        165.4        178.66        27.296         13.701          NaN           NaN            NaN             0        1e-06     0.16452    0.68866    0.027195      7.3657 
+    "PARAM03_01_L"    128.39    0.8017    0     "ok"       136.51        137.11        24.451         13.946          NaN           NaN            NaN             0        1e-06     0.11794    0.64297    0.043281      7.6773 
+    "PARAM04_01_L"    128.35    0.8812    0     "ok"       117.74        99.202        21.559         14.511          NaN           NaN            NaN             0        1e-06    0.072225    0.54415    0.079799      7.9085 
+    "PARAM05_01_L"    128.35    0.9594    0     "ok"         95.4        59.034        21.611         15.242          NaN           NaN            NaN             0        1e-06    0.027292    0.34559     0.22296      8.0036 
+    "PARAM06_01_L"    148.28     0.645    0     "ok"       159.37        213.89        30.102         11.098          NaN           NaN            NaN             0        1e-06     0.24022    0.83876    0.015671      7.6482 
+    "PARAM07_01_L"    148.33    0.7198    0     "ok"       139.62        174.53        28.866         11.179          NaN           NaN            NaN             0        1e-06     0.19065    0.81659    0.022017      7.9608 
+    "PARAM08_01_L"    148.31    0.7997    0     "ok"       120.36        134.73        25.412          11.51          NaN           NaN            NaN             0        1e-06     0.13759    0.76373    0.034976      8.2657 
+    "PARAM09_01_L"    148.31    0.8785    0     "ok"       105.01        96.743        14.873         12.073          NaN           NaN            NaN             0        1e-06    0.085258    0.65883    0.065341      8.5384 
+    "PARAM10_01_L"    148.28    0.9575    0     "ok"         83.8        56.994        18.982         12.838          NaN           NaN            NaN             0        1e-06    0.032782    0.42987      0.1864      8.6877 
+    "PARAM11_01_L"    168.28    0.6345    0     "ok"       147.19        217.14        55.452         9.2638          NaN           NaN            NaN             0        1e-06     0.28053    0.96496    0.012305      8.1167 
+    "PARAM12_01_L"    168.27    0.7058    0     "ok"       125.43        182.03        54.156          9.407          NaN           NaN            NaN             0        1e-06     0.22687    0.93359    0.016654      8.3783 
+    "PARAM13_01_L"    168.25    0.7851    0     "ok"       108.83        140.53        41.819         9.6713          NaN           NaN            NaN             0        1e-06     0.16712    0.89071    0.026264      8.7314 
+    "PARAM14_01_L"    168.27    0.8647    0     "ok"         94.9        102.72        36.541          10.29          NaN           NaN            NaN             0        1e-06     0.10722    0.78284    0.047803      8.9832 
+    "PARAM15_01_L"    168.26    0.9455    0     "ok"         81.3        62.396        36.793         11.121          NaN           NaN            NaN             0        1e-06    0.046349    0.55695      0.1281       9.198 
+
+[01:11] checkpoint stage1a saved
+
+Stage factorial on VOID, ENTRAINMENT, THINFILMFRIC, TPFM, MOMENTFILM, DEPOSITION: 3072 configurations per parent
+[Warning: 3072 configurations per parent exceeds maxConfigs = 400. Trim levels or factors.] 
+[> In csStageFactors (line 36)
+In ClosureSearch (line 178)
+In run (line 112)
+In csNight (line 7)] 
+Stage 1b: dropping DEPOSITION (effect 12.18 um) to keep the factorial below 1500.
+
+Stage factorial on VOID, ENTRAINMENT, THINFILMFRIC, TPFM, MOMENTFILM: 1536 configurations per parent
+[Warning: 1536 configurations per parent exceeds maxConfigs = 1500. Trim levels or factors.] 
+[> In csStageFactors (line 36)
+In ClosureSearch (line 187)
+In run (line 112)
+In csNight (line 7)] 
+Stage 1b: dropping MOMENTFILM (effect 31.39 um) to keep the factorial below 1500.
+
+Stage factorial on VOID, ENTRAINMENT, THINFILMFRIC, TPFM: 384 configurations per parent
+
+csRun [full]: 224 configs x 14 runs = 3136 cases, 196 cached, 2940 to run
+    48/2940 cases | 00:00:40 elapsed | ~00:39:46 left | this batch: 48 ok, 0 not converged, 0 errors
+    96/2940 cases | 00:01:24 elapsed | ~00:41:20 left | this batch: 48 ok, 0 not converged, 0 errors
+   144/2940 cases | 00:02:06 elapsed | ~00:40:44 left | this batch: 48 ok, 0 not converged, 0 errors
+   192/2940 cases | 00:02:38 elapsed | ~00:37:39 left | this batch: 48 ok, 0 not converged, 0 errors
+   240/2940 cases | 00:03:10 elapsed | ~00:35:34 left | this batch: 48 ok, 0 not converged, 0 errors
+   288/2940 cases | 00:03:41 elapsed | ~00:33:54 left | this batch: 48 ok, 0 not converged, 0 errors
+   336/2940 cases | 00:04:13 elapsed | ~00:32:37 left | this batch: 48 ok, 0 not converged, 0 errors
+   384/2940 cases | 00:04:45 elapsed | ~00:31:34 left | this batch: 48 ok, 0 not converged, 0 errors
+   432/2940 cases | 00:05:17 elapsed | ~00:30:42 left | this batch: 48 ok, 0 not converged, 0 errors
+   480/2940 cases | 00:05:51 elapsed | ~00:29:56 left | this batch: 48 ok, 0 not converged, 0 errors
+   528/2940 cases | 00:06:24 elapsed | ~00:29:15 left | this batch: 48 ok, 0 not converged, 0 errors
+   576/2940 cases | 00:07:00 elapsed | ~00:28:42 left | this batch: 48 ok, 0 not converged, 0 errors
+   624/2940 cases | 00:07:35 elapsed | ~00:28:08 left | this batch: 48 ok, 0 not converged, 0 errors
+   672/2940 cases | 00:08:09 elapsed | ~00:27:32 left | this batch: 48 ok, 0 not converged, 0 errors
+   720/2940 cases | 00:08:43 elapsed | ~00:26:51 left | this batch: 48 ok, 0 not converged, 0 errors
+   768/2940 cases | 00:09:28 elapsed | ~00:26:47 left | this batch: 48 ok, 0 not converged, 0 errors
+   816/2940 cases | 00:10:12 elapsed | ~00:26:34 left | this batch: 48 ok, 0 not converged, 0 errors
+   864/2940 cases | 00:10:50 elapsed | ~00:26:01 left | this batch: 48 ok, 0 not converged, 0 errors
+   912/2940 cases | 00:11:21 elapsed | ~00:25:15 left | this batch: 48 ok, 0 not converged, 0 errors
+   960/2940 cases | 00:11:55 elapsed | ~00:24:35 left | this batch: 48 ok, 0 not converged, 0 errors
+  1008/2940 cases | 00:12:27 elapsed | ~00:23:52 left | this batch: 48 ok, 0 not converged, 0 errors
+  1056/2940 cases | 00:12:57 elapsed | ~00:23:07 left | this batch: 48 ok, 0 not converged, 0 errors
+  1104/2940 cases | 00:13:31 elapsed | ~00:22:28 left | this batch: 48 ok, 0 not converged, 0 errors
+  1152/2940 cases | 00:14:01 elapsed | ~00:21:45 left | this batch: 48 ok, 0 not converged, 0 errors
+  1200/2940 cases | 00:14:35 elapsed | ~00:21:09 left | this batch: 48 ok, 0 not converged, 0 errors
+  1248/2940 cases | 00:15:08 elapsed | ~00:20:31 left | this batch: 48 ok, 0 not converged, 0 errors
+  1296/2940 cases | 00:15:44 elapsed | ~00:19:57 left | this batch: 48 ok, 0 not converged, 0 errors
+  1344/2940 cases | 00:16:19 elapsed | ~00:19:23 left | this batch: 48 ok, 0 not converged, 0 errors
+  1392/2940 cases | 00:16:52 elapsed | ~00:18:46 left | this batch: 48 ok, 0 not converged, 0 errors
+  1440/2940 cases | 00:17:33 elapsed | ~00:18:17 left | this batch: 48 ok, 0 not converged, 0 errors
+  1488/2940 cases | 00:18:11 elapsed | ~00:17:45 left | this batch: 48 ok, 0 not converged, 0 errors
+  1536/2940 cases | 00:19:04 elapsed | ~00:17:26 left | this batch: 48 ok, 0 not converged, 0 errors
+  1584/2940 cases | 00:19:48 elapsed | ~00:16:57 left | this batch: 48 ok, 0 not converged, 0 errors
+  1632/2940 cases | 00:20:31 elapsed | ~00:16:27 left | this batch: 48 ok, 0 not converged, 0 errors
+  1680/2940 cases | 00:21:08 elapsed | ~00:15:51 left | this batch: 48 ok, 0 not converged, 0 errors
+  1728/2940 cases | 00:21:43 elapsed | ~00:15:14 left | this batch: 48 ok, 0 not converged, 0 errors
+  1776/2940 cases | 00:22:24 elapsed | ~00:14:41 left | this batch: 48 ok, 0 not converged, 0 errors
+  1824/2940 cases | 00:22:59 elapsed | ~00:14:04 left | this batch: 48 ok, 0 not converged, 0 errors
+  1872/2940 cases | 00:23:42 elapsed | ~00:13:31 left | this batch: 48 ok, 0 not converged, 0 errors
+  1920/2940 cases | 00:24:15 elapsed | ~00:12:53 left | this batch: 48 ok, 0 not converged, 0 errors
+  1968/2940 cases | 00:24:56 elapsed | ~00:12:19 left | this batch: 48 ok, 0 not converged, 0 errors
+  2016/2940 cases | 00:25:35 elapsed | ~00:11:43 left | this batch: 48 ok, 0 not converged, 0 errors
+  2064/2940 cases | 00:26:13 elapsed | ~00:11:08 left | this batch: 48 ok, 0 not converged, 0 errors
+  2112/2940 cases | 00:26:55 elapsed | ~00:10:33 left | this batch: 48 ok, 0 not converged, 0 errors
+  2160/2940 cases | 00:27:32 elapsed | ~00:09:57 left | this batch: 48 ok, 0 not converged, 0 errors
+  2208/2940 cases | 00:28:09 elapsed | ~00:09:20 left | this batch: 48 ok, 0 not converged, 0 errors
+  2256/2940 cases | 00:28:45 elapsed | ~00:08:43 left | this batch: 48 ok, 0 not converged, 0 errors
+  2304/2940 cases | 00:29:28 elapsed | ~00:08:08 left | this batch: 48 ok, 0 not converged, 0 errors
+  2352/2940 cases | 00:30:10 elapsed | ~00:07:33 left | this batch: 48 ok, 0 not converged, 0 errors
+  2400/2940 cases | 00:30:52 elapsed | ~00:06:57 left | this batch: 48 ok, 0 not converged, 0 errors
+  2448/2940 cases | 00:31:25 elapsed | ~00:06:19 left | this batch: 48 ok, 0 not converged, 0 errors
+  2496/2940 cases | 00:31:58 elapsed | ~00:05:41 left | this batch: 48 ok, 0 not converged, 0 errors
+  2544/2940 cases | 00:32:33 elapsed | ~00:05:04 left | this batch: 48 ok, 0 not converged, 0 errors
+  2592/2940 cases | 00:33:04 elapsed | ~00:04:26 left | this batch: 48 ok, 0 not converged, 0 errors
+  2640/2940 cases | 00:33:41 elapsed | ~00:03:50 left | this batch: 48 ok, 0 not converged, 0 errors
+  2688/2940 cases | 00:34:12 elapsed | ~00:03:12 left | this batch: 48 ok, 0 not converged, 0 errors
+  2736/2940 cases | 00:34:47 elapsed | ~00:02:36 left | this batch: 48 ok, 0 not converged, 0 errors
+  2784/2940 cases | 00:35:21 elapsed | ~00:01:59 left | this batch: 48 ok, 0 not converged, 0 errors
+  2832/2940 cases | 00:35:56 elapsed | ~00:01:22 left | this batch: 48 ok, 0 not converged, 0 errors
+  2880/2940 cases | 00:36:34 elapsed | ~00:00:46 left | this batch: 48 ok, 0 not converged, 0 errors
+  2928/2940 cases | 00:37:09 elapsed | ~00:00:09 left | this batch: 48 ok, 0 not converged, 0 errors
+  2940/2940 cases | 00:37:18 elapsed | ~00:00:00 left | this batch: 12 ok, 0 not converged, 0 errors
+
+Ranking on FTpre_rmse_um (224 configs, 224 eligible, scored on 14 common runs of 14)
+    rank    eligible    inBeam    FTpre_rmse_um    FTpre_withinU    convFrac                                       label                                   
+    ____    ________    ______    _____________    _____________    ________    ___________________________________________________________________________
+
+      1      true       true         20.462           0.21429          1        "VOID=EPRI, ENTRAINMENT=GOVAN, THINFILMFRIC=TRACE, TPFM=SLIP"              
+      2      true       true         20.731           0.21429          1        "VOID=BESTION, ENTRAINMENT=GOVAN, THINFILMFRIC=TURBULENT, TPFM=SLIP"       
+      3      true       true         23.047           0.14286          1        "VOID=SLIP, ENTRAINMENT=OKAWARD, THINFILMFRIC=TRACE, TPFM=SLIP"            
+      4      true       true         23.047           0.14286          1        "VOID=HOMOGENEOUS, ENTRAINMENT=OKAWARD, THINFILMFRIC=TRACE, TPFM=SLIP"     
+      5      true       true         24.648          0.071429          1        "VOID=EPRI, ENTRAINMENT=GOVAN, THINFILMFRIC=LAMINAR, TPFM=SLIP"            
+      6      true       false        24.648          0.071429          1        "VOID=EPRI, ENTRAINMENT=GOVAN, THINFILMFRIC=TRANSITION, TPFM=SLIP"         
+      7      true       false         25.14           0.14286          1        "VOID=EPRI, ENTRAINMENT=OKAWACT, THINFILMFRIC=LAMINAR, TPFM=SLIP"          
+      8      true       false         25.14           0.14286          1        "VOID=EPRI, ENTRAINMENT=OKAWACT, THINFILMFRIC=TRANSITION, TPFM=SLIP"       
+      9      true       false        25.149           0.14286          1        "VOID=SLIP, ENTRAINMENT=OKAWAMFVAL, THINFILMFRIC=LAMINAR, TPFM=SLIP"       
+     10      true       false        25.149           0.14286          1        "VOID=HOMOGENEOUS, ENTRAINMENT=OKAWAMFVAL, THINFILMFRIC=LAMINAR, TPFM=SLIP"
+     11      true       false        26.484           0.14286          1        "VOID=EPRI, ENTRAINMENT=OKAWARD, THINFILMFRIC=LAMINAR, TPFM=SLIP"          
+     12      true       false        26.484           0.14286          1        "VOID=EPRI, ENTRAINMENT=OKAWARD, THINFILMFRIC=TRANSITION, TPFM=SLIP"       
+     13      true       false        26.855           0.21429          1        "VOID=SLIP, ENTRAINMENT=OKAWACT, THINFILMFRIC=TRACE, TPFM=SLIP"            
+     14      true       false        26.855           0.21429          1        "VOID=HOMOGENEOUS, ENTRAINMENT=OKAWACT, THINFILMFRIC=TRACE, TPFM=SLIP"     
+     15      true       false        27.339           0.14286          1        "VOID=SLIP, ENTRAINMENT=OKAWAMFVAL, THINFILMFRIC=TRACE, TPFM=SLIP"         
+
+
+Leave-one-group-out on FTpre_rmse_um: in-sample best 20.46, cross-validated 20.61 (14 folds)
+    cfg                                   label                                    nFolds
+    ___    ____________________________________________________________________    ______
+
+    177    "VOID=EPRI, ENTRAINMENT=GOVAN, THINFILMFRIC=TRACE, TPFM=SLIP"             10  
+    125    "VOID=BESTION, ENTRAINMENT=GOVAN, THINFILMFRIC=TURBULENT, TPFM=SLIP"       4  
+
+    rank    FTpre_rmse_um    FTpre_bias_um    Epre_mean                                    label                                 
+    ____    _____________    _____________    _________    ______________________________________________________________________
+
+     1         20.462           -13.755          0.392     "VOID=EPRI, ENTRAINMENT=GOVAN, THINFILMFRIC=TRACE, TPFM=SLIP"         
+     2         20.731           -6.6407        0.39198     "VOID=BESTION, ENTRAINMENT=GOVAN, THINFILMFRIC=TURBULENT, TPFM=SLIP"  
+     3         23.047           -10.356         0.2267     "VOID=SLIP, ENTRAINMENT=OKAWARD, THINFILMFRIC=TRACE, TPFM=SLIP"       
+     4         23.047           -10.356         0.2267     "VOID=HOMOGENEOUS, ENTRAINMENT=OKAWARD, THINFILMFRIC=TRACE, TPFM=SLIP"
+     5         24.648           -23.103        0.39201     "VOID=EPRI, ENTRAINMENT=GOVAN, THINFILMFRIC=LAMINAR, TPFM=SLIP"       
+
+[01:48] checkpoint stage1b saved
+
+csRun [full]: 6 configs x 55 runs = 330 cases, 84 cached, 246 to run
+    48/246 cases | 00:01:03 elapsed | ~00:04:18 left | this batch: 48 ok, 0 not converged, 0 errors
+    96/246 cases | 00:02:12 elapsed | ~00:03:26 left | this batch: 48 ok, 0 not converged, 0 errors
+   144/246 cases | 00:03:04 elapsed | ~00:02:10 left | this batch: 48 ok, 0 not converged, 0 errors
+   192/246 cases | 00:04:09 elapsed | ~00:01:10 left | this batch: 48 ok, 0 not converged, 0 errors
+   240/246 cases | 00:05:16 elapsed | ~00:00:08 left | this batch: 48 ok, 0 not converged, 0 errors
+   246/246 cases | 00:05:22 elapsed | ~00:00:00 left | this batch: 6 ok, 0 not converged, 0 errors
+
+Ranking on FTpre_rmse_um (6 configs, 6 eligible, scored on 55 common runs of 55)
+    rank    eligible    inBeam    FTpre_rmse_um    FTpre_withinU    convFrac                                    label                                 
+    ____    ________    ______    _____________    _____________    ________    ______________________________________________________________________
+
+     1       true       true         24.679           0.16364          1        "VOID=EPRI, ENTRAINMENT=GOVAN, THINFILMFRIC=TRACE, TPFM=SLIP"         
+     2       true       true         25.906           0.14545          1        "VOID=SLIP, ENTRAINMENT=OKAWARD, THINFILMFRIC=TRACE, TPFM=SLIP"       
+     3       true       true         25.906           0.14545          1        "VOID=HOMOGENEOUS, ENTRAINMENT=OKAWARD, THINFILMFRIC=TRACE, TPFM=SLIP"
+     4       true       true         27.516          0.036364          1        "VOID=EPRI, ENTRAINMENT=GOVAN, THINFILMFRIC=LAMINAR, TPFM=SLIP"       
+     5       true       true         27.516          0.036364          1        "VOID=EPRI, ENTRAINMENT=GOVAN, THINFILMFRIC=TRANSITION, TPFM=SLIP"    
+     6       true       false        30.804           0.12727          1        "VOID=BESTION, ENTRAINMENT=GOVAN, THINFILMFRIC=TURBULENT, TPFM=SLIP"  
+
+
+Leave-one-group-out on FTpre_rmse_um: in-sample best 24.68, cross-validated 22.67 (14 folds)
+    cfg                                label                                nFolds
+    ___    _____________________________________________________________    ______
+
+     1     "VOID=EPRI, ENTRAINMENT=GOVAN, THINFILMFRIC=TRACE, TPFM=SLIP"      14  
+
+    rank    FTpre_rmse_um    FTpre_bias_um    FTpre_rmsLogAd    FTpre_rmsLogHt    Epre_mean                                    label                                 
+    ____    _____________    _____________    ______________    ______________    _________    ______________________________________________________________________
+
+     1         24.679           -20.662          0.23461           0.44148          0.4176     "VOID=EPRI, ENTRAINMENT=GOVAN, THINFILMFRIC=TRACE, TPFM=SLIP"         
+     2         25.906           -14.346          0.26216           0.45292         0.25417     "VOID=SLIP, ENTRAINMENT=OKAWARD, THINFILMFRIC=TRACE, TPFM=SLIP"       
+     3         25.906           -14.346          0.26216           0.45292         0.25417     "VOID=HOMOGENEOUS, ENTRAINMENT=OKAWARD, THINFILMFRIC=TRACE, TPFM=SLIP"
+     4         27.516           -25.996          0.27623           0.46244         0.41761     "VOID=EPRI, ENTRAINMENT=GOVAN, THINFILMFRIC=LAMINAR, TPFM=SLIP"       
+     5         27.516           -25.996          0.27623           0.46244         0.41761     "VOID=EPRI, ENTRAINMENT=GOVAN, THINFILMFRIC=TRANSITION, TPFM=SLIP"    
+
+[01:54] checkpoint stage1c saved
+
+csRun [full]: 12 configs x 60 runs = 720 cases, 83 cached, 637 to run
+    48/637 cases | 00:01:01 elapsed | ~00:12:27 left | this batch: 48 ok, 0 not converged, 0 errors
+    96/637 cases | 00:02:01 elapsed | ~00:11:22 left | this batch: 48 ok, 0 not converged, 0 errors
+   144/637 cases | 00:03:02 elapsed | ~00:10:23 left | this batch: 48 ok, 0 not converged, 0 errors
+   192/637 cases | 00:03:55 elapsed | ~00:09:06 left | this batch: 48 ok, 0 not converged, 0 errors
+   240/637 cases | 00:04:50 elapsed | ~00:08:00 left | this batch: 48 ok, 0 not converged, 0 errors
+   288/637 cases | 00:05:51 elapsed | ~00:07:05 left | this batch: 48 ok, 0 not converged, 0 errors
+   336/637 cases | 00:06:51 elapsed | ~00:06:09 left | this batch: 48 ok, 0 not converged, 0 errors
+   384/637 cases | 00:07:52 elapsed | ~00:05:11 left | this batch: 48 ok, 0 not converged, 0 errors
+   432/637 cases | 00:08:53 elapsed | ~00:04:13 left | this batch: 48 ok, 0 not converged, 0 errors
+   480/637 cases | 00:09:53 elapsed | ~00:03:14 left | this batch: 48 ok, 0 not converged, 0 errors
+   528/637 cases | 00:10:54 elapsed | ~00:02:15 left | this batch: 48 ok, 0 not converged, 0 errors
+   576/637 cases | 00:11:48 elapsed | ~00:01:15 left | this batch: 48 ok, 0 not converged, 0 errors
+   624/637 cases | 00:12:50 elapsed | ~00:00:16 left | this batch: 48 ok, 0 not converged, 0 errors
+   637/637 cases | 00:13:11 elapsed | ~00:00:00 left | this batch: 13 ok, 0 not converged, 0 errors
+
+Screening on FTpost (baseline FTpost_rmse_um = 17.98, tolerance 4.3e-06)
+       factor       nLevels    maxEffect     meanEffect                     bestLevel                     bestMetric    worstMetric    minConvFrac    influential
+    ____________    _______    __________    __________    ___________________________________________    __________    ___________    ___________    ___________
+
+    "OBSWSPLIT"        1       5.5845e-05    1.8777e-05    "OBSWSPLIT=COEFFICIENT, OBSWSPLITCOEF=0.53"      18.278        18.278            1            true    
+    "VOID"             2       3.6368e-05     2.343e-05    "VOID=BESTION"                                   19.888        20.112            1            true    
+    "BASEYPLUS"        3       3.0128e-05    1.8082e-05    "BASEYPLUS=8"                                    13.729        23.159            1            true    
+    "VELPROFILE"       2        2.079e-05    9.2712e-06    "VELPROFILE=UNIFORM"                             13.749        19.649            1            true    
+    "WAKEWIDTH"        1        1.731e-05     1.248e-05    "WAKEWIDTH=OBSWIDTH"                             13.086        13.086            1            true    
+    "VAPORFRIC"        2       4.7658e-06    2.2666e-06    "VAPORFRIC=SMOOTH"                               16.526        17.321            1            true    
+
+[02:07] checkpoint stage2a saved
+
+csRun [full]: 93 configs x 60 runs = 5580 cases, 530 cached, 5050 to run
+    48/5050 cases | 00:00:54 elapsed | ~01:33:50 left | this batch: 48 ok, 0 not converged, 0 errors
+    96/5050 cases | 00:01:49 elapsed | ~01:34:02 left | this batch: 48 ok, 0 not converged, 0 errors
+   144/5050 cases | 00:02:57 elapsed | ~01:40:29 left | this batch: 48 ok, 0 not converged, 0 errors
+   192/5050 cases | 00:03:53 elapsed | ~01:38:13 left | this batch: 48 ok, 0 not converged, 0 errors
+   240/5050 cases | 00:04:53 elapsed | ~01:38:01 left | this batch: 48 ok, 0 not converged, 0 errors
+   288/5050 cases | 00:06:04 elapsed | ~01:40:22 left | this batch: 48 ok, 0 not converged, 0 errors
+   336/5050 cases | 00:07:02 elapsed | ~01:38:38 left | this batch: 48 ok, 0 not converged, 0 errors
+   384/5050 cases | 00:08:04 elapsed | ~01:38:06 left | this batch: 48 ok, 0 not converged, 0 errors
+   432/5050 cases | 00:08:56 elapsed | ~01:35:31 left | this batch: 48 ok, 0 not converged, 0 errors
+   480/5050 cases | 00:09:51 elapsed | ~01:33:48 left | this batch: 48 ok, 0 not converged, 0 errors
+   528/5050 cases | 00:10:49 elapsed | ~01:32:40 left | this batch: 48 ok, 0 not converged, 0 errors
+   576/5050 cases | 00:11:49 elapsed | ~01:31:49 left | this batch: 48 ok, 0 not converged, 0 errors
+   624/5050 cases | 00:12:58 elapsed | ~01:31:57 left | this batch: 48 ok, 0 not converged, 0 errors
+   672/5050 cases | 00:13:52 elapsed | ~01:30:20 left | this batch: 48 ok, 0 not converged, 0 errors
+   720/5050 cases | 00:14:52 elapsed | ~01:29:26 left | this batch: 48 ok, 0 not converged, 0 errors
+   768/5050 cases | 00:16:04 elapsed | ~01:29:32 left | this batch: 48 ok, 0 not converged, 0 errors
+   816/5050 cases | 00:17:03 elapsed | ~01:28:30 left | this batch: 48 ok, 0 not converged, 0 errors
+   864/5050 cases | 00:18:13 elapsed | ~01:28:16 left | this batch: 48 ok, 0 not converged, 0 errors
+   912/5050 cases | 00:19:08 elapsed | ~01:26:49 left | this batch: 48 ok, 0 not converged, 0 errors
+   960/5050 cases | 00:20:05 elapsed | ~01:25:32 left | this batch: 48 ok, 0 not converged, 0 errors
+  1008/5050 cases | 00:21:07 elapsed | ~01:24:39 left | this batch: 48 ok, 0 not converged, 0 errors
+  1056/5050 cases | 00:22:03 elapsed | ~01:23:23 left | this batch: 48 ok, 0 not converged, 0 errors
+  1104/5050 cases | 00:23:08 elapsed | ~01:22:40 left | this batch: 48 ok, 0 not converged, 0 errors
+  1152/5050 cases | 00:24:06 elapsed | ~01:21:33 left | this batch: 48 ok, 0 not converged, 0 errors
+  1200/5050 cases | 00:25:07 elapsed | ~01:20:34 left | this batch: 48 ok, 0 not converged, 0 errors
+  1248/5050 cases | 00:26:18 elapsed | ~01:20:07 left | this batch: 48 ok, 0 not converged, 0 errors
+  1296/5050 cases | 00:27:18 elapsed | ~01:19:04 left | this batch: 48 ok, 0 not converged, 0 errors
+  1344/5050 cases | 00:28:28 elapsed | ~01:18:29 left | this batch: 48 ok, 0 not converged, 0 errors
+  1392/5050 cases | 00:29:23 elapsed | ~01:17:12 left | this batch: 48 ok, 0 not converged, 0 errors
+  1440/5050 cases | 00:30:22 elapsed | ~01:16:08 left | this batch: 48 ok, 0 not converged, 0 errors
+  1488/5050 cases | 00:31:06 elapsed | ~01:14:28 left | this batch: 48 ok, 0 not converged, 0 errors
+  1536/5050 cases | 00:31:52 elapsed | ~01:12:54 left | this batch: 48 ok, 0 not converged, 0 errors
+  1584/5050 cases | 00:32:39 elapsed | ~01:11:26 left | this batch: 48 ok, 0 not converged, 0 errors
+  1632/5050 cases | 00:33:24 elapsed | ~01:09:57 left | this batch: 48 ok, 0 not converged, 0 errors
+  1680/5050 cases | 00:34:08 elapsed | ~01:08:29 left | this batch: 48 ok, 0 not converged, 0 errors
+  1728/5050 cases | 00:34:54 elapsed | ~01:07:05 left | this batch: 48 ok, 0 not converged, 0 errors
+  1776/5050 cases | 00:35:38 elapsed | ~01:05:42 left | this batch: 48 ok, 0 not converged, 0 errors
+  1824/5050 cases | 00:36:25 elapsed | ~01:04:24 left | this batch: 48 ok, 0 not converged, 0 errors
+  1872/5050 cases | 00:37:10 elapsed | ~01:03:06 left | this batch: 48 ok, 0 not converged, 0 errors
+  1920/5050 cases | 00:37:54 elapsed | ~01:01:47 left | this batch: 48 ok, 0 not converged, 0 errors
+  1968/5050 cases | 00:38:38 elapsed | ~01:00:30 left | this batch: 48 ok, 0 not converged, 0 errors
+  2016/5050 cases | 00:39:21 elapsed | ~00:59:14 left | this batch: 48 ok, 0 not converged, 0 errors
+  2064/5050 cases | 00:40:06 elapsed | ~00:58:01 left | this batch: 48 ok, 0 not converged, 0 errors
+  2112/5050 cases | 00:40:50 elapsed | ~00:56:48 left | this batch: 48 ok, 0 not converged, 0 errors
+  2160/5050 cases | 00:41:33 elapsed | ~00:55:36 left | this batch: 48 ok, 0 not converged, 0 errors
+  2208/5050 cases | 00:42:17 elapsed | ~00:54:26 left | this batch: 48 ok, 0 not converged, 0 errors
+  2256/5050 cases | 00:43:01 elapsed | ~00:53:17 left | this batch: 48 ok, 0 not converged, 0 errors
+  2304/5050 cases | 00:43:46 elapsed | ~00:52:10 left | this batch: 48 ok, 0 not converged, 0 errors
+  2352/5050 cases | 00:44:32 elapsed | ~00:51:05 left | this batch: 48 ok, 0 not converged, 0 errors
+  2400/5050 cases | 00:45:17 elapsed | ~00:50:00 left | this batch: 48 ok, 0 not converged, 0 errors
+  2448/5050 cases | 00:46:03 elapsed | ~00:48:57 left | this batch: 48 ok, 0 not converged, 0 errors
+  2496/5050 cases | 00:46:49 elapsed | ~00:47:54 left | this batch: 48 ok, 0 not converged, 0 errors
+  2544/5050 cases | 00:47:33 elapsed | ~00:46:50 left | this batch: 48 ok, 0 not converged, 0 errors
+  2592/5050 cases | 00:48:19 elapsed | ~00:45:49 left | this batch: 48 ok, 0 not converged, 0 errors
+  2640/5050 cases | 00:49:02 elapsed | ~00:44:46 left | this batch: 48 ok, 0 not converged, 0 errors
+  2688/5050 cases | 00:49:47 elapsed | ~00:43:45 left | this batch: 48 ok, 0 not converged, 0 errors
+  2736/5050 cases | 00:50:32 elapsed | ~00:42:44 left | this batch: 48 ok, 0 not converged, 0 errors
+  2784/5050 cases | 00:51:17 elapsed | ~00:41:44 left | this batch: 48 ok, 0 not converged, 0 errors
+  2832/5050 cases | 00:52:02 elapsed | ~00:40:45 left | this batch: 48 ok, 0 not converged, 0 errors
+  2880/5050 cases | 00:52:48 elapsed | ~00:39:47 left | this batch: 48 ok, 0 not converged, 0 errors
+  2928/5050 cases | 00:53:34 elapsed | ~00:38:49 left | this batch: 48 ok, 0 not converged, 0 errors
+  2976/5050 cases | 00:54:19 elapsed | ~00:37:51 left | this batch: 48 ok, 0 not converged, 0 errors
+  3024/5050 cases | 00:55:04 elapsed | ~00:36:54 left | this batch: 48 ok, 0 not converged, 0 errors
+  3072/5050 cases | 00:55:49 elapsed | ~00:35:56 left | this batch: 48 ok, 0 not converged, 0 errors
+  3120/5050 cases | 00:56:32 elapsed | ~00:34:58 left | this batch: 48 ok, 0 not converged, 0 errors
+  3168/5050 cases | 00:57:16 elapsed | ~00:34:01 left | this batch: 48 ok, 0 not converged, 0 errors
+  3216/5050 cases | 00:57:59 elapsed | ~00:33:04 left | this batch: 48 ok, 0 not converged, 0 errors
+  3264/5050 cases | 00:58:43 elapsed | ~00:32:08 left | this batch: 48 ok, 0 not converged, 0 errors
+  3312/5050 cases | 00:59:27 elapsed | ~00:31:12 left | this batch: 48 ok, 0 not converged, 0 errors
+  3360/5050 cases | 01:00:09 elapsed | ~00:30:15 left | this batch: 48 ok, 0 not converged, 0 errors
+  3408/5050 cases | 01:00:54 elapsed | ~00:29:20 left | this batch: 48 ok, 0 not converged, 0 errors
+  3456/5050 cases | 01:01:38 elapsed | ~00:28:26 left | this batch: 48 ok, 0 not converged, 0 errors
+  3504/5050 cases | 01:02:29 elapsed | ~00:27:34 left | this batch: 48 ok, 0 not converged, 0 errors
+  3552/5050 cases | 01:03:16 elapsed | ~00:26:41 left | this batch: 48 ok, 0 not converged, 0 errors
+  3600/5050 cases | 01:04:02 elapsed | ~00:25:48 left | this batch: 48 ok, 0 not converged, 0 errors
+  3648/5050 cases | 01:04:49 elapsed | ~00:24:55 left | this batch: 48 ok, 0 not converged, 0 errors
+  3696/5050 cases | 01:05:35 elapsed | ~00:24:01 left | this batch: 48 ok, 0 not converged, 0 errors
+  3744/5050 cases | 01:06:21 elapsed | ~00:23:09 left | this batch: 48 ok, 0 not converged, 0 errors
+  3792/5050 cases | 01:07:05 elapsed | ~00:22:15 left | this batch: 48 ok, 0 not converged, 0 errors
+  3840/5050 cases | 01:07:48 elapsed | ~00:21:22 left | this batch: 48 ok, 0 not converged, 0 errors
+  3888/5050 cases | 01:08:32 elapsed | ~00:20:29 left | this batch: 48 ok, 0 not converged, 0 errors
+  3936/5050 cases | 01:09:16 elapsed | ~00:19:36 left | this batch: 48 ok, 0 not converged, 0 errors
+  3984/5050 cases | 01:10:01 elapsed | ~00:18:44 left | this batch: 48 ok, 0 not converged, 0 errors
+  4032/5050 cases | 01:10:46 elapsed | ~00:17:52 left | this batch: 48 ok, 0 not converged, 0 errors
+  4080/5050 cases | 01:11:30 elapsed | ~00:17:00 left | this batch: 48 ok, 0 not converged, 0 errors
+  4128/5050 cases | 01:12:16 elapsed | ~00:16:09 left | this batch: 48 ok, 0 not converged, 0 errors
+  4176/5050 cases | 01:13:03 elapsed | ~00:15:17 left | this batch: 48 ok, 0 not converged, 0 errors
+  4224/5050 cases | 01:13:50 elapsed | ~00:14:26 left | this batch: 48 ok, 0 not converged, 0 errors
+  4272/5050 cases | 01:14:35 elapsed | ~00:13:35 left | this batch: 48 ok, 0 not converged, 0 errors
+  4320/5050 cases | 01:15:21 elapsed | ~00:12:44 left | this batch: 48 ok, 0 not converged, 0 errors
+  4368/5050 cases | 01:16:07 elapsed | ~00:11:53 left | this batch: 48 ok, 0 not converged, 0 errors
+  4416/5050 cases | 01:16:51 elapsed | ~00:11:02 left | this batch: 48 ok, 0 not converged, 0 errors
+  4464/5050 cases | 01:17:36 elapsed | ~00:10:11 left | this batch: 48 ok, 0 not converged, 0 errors
+  4512/5050 cases | 01:18:22 elapsed | ~00:09:21 left | this batch: 48 ok, 0 not converged, 0 errors
+  4560/5050 cases | 01:19:07 elapsed | ~00:08:30 left | this batch: 48 ok, 0 not converged, 0 errors
+  4608/5050 cases | 01:19:53 elapsed | ~00:07:40 left | this batch: 48 ok, 0 not converged, 0 errors
+  4656/5050 cases | 01:20:41 elapsed | ~00:06:50 left | this batch: 48 ok, 0 not converged, 0 errors
+  4704/5050 cases | 01:21:27 elapsed | ~00:05:59 left | this batch: 48 ok, 0 not converged, 0 errors
+  4752/5050 cases | 01:22:13 elapsed | ~00:05:09 left | this batch: 48 ok, 0 not converged, 0 errors
+  4800/5050 cases | 01:22:58 elapsed | ~00:04:19 left | this batch: 48 ok, 0 not converged, 0 errors
+  4848/5050 cases | 01:23:43 elapsed | ~00:03:29 left | this batch: 48 ok, 0 not converged, 0 errors
+  4896/5050 cases | 01:24:28 elapsed | ~00:02:39 left | this batch: 48 ok, 0 not converged, 0 errors
+  4944/5050 cases | 01:25:14 elapsed | ~00:01:50 left | this batch: 48 ok, 0 not converged, 0 errors
+  4992/5050 cases | 01:25:58 elapsed | ~00:01:00 left | this batch: 48 ok, 0 not converged, 0 errors
+  5040/5050 cases | 01:26:43 elapsed | ~00:00:10 left | this batch: 48 ok, 0 not converged, 0 errors
+  5050/5050 cases | 01:26:54 elapsed | ~00:00:00 left | this batch: 10 ok, 0 not converged, 0 errors
+
+Ranking on FTpost_rmse_um (93 configs, 93 eligible, scored on 60 common runs of 60)
+    rank    eligible    inBeam    FTpost_rmse_um    FTpost_withinU    convFrac                                  label                              
+    ____    ________    ______    ______________    ______________    ________    _________________________________________________________________
+
+      1      true       true          13.162           0.37288           1        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=8 [parent 2]" 
+      2      true       true          13.162           0.37288           1        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=8 [parent 3]" 
+      3      true       true          13.316           0.49153           1        "OBSWSPLIT=BASEFILM, VELPROFILE=LINEAR, BASEYPLUS=10 [parent 1]" 
+      4      true       true          13.435           0.23729           1        "OBSWSPLIT=BASEFILM, VELPROFILE=NUSSELT, BASEYPLUS=10 [parent 1]"
+      5      true       true          13.652           0.62712           1        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=6 [parent 2]" 
+      6      true       true          13.652           0.62712           1        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=6 [parent 3]" 
+      7      true       true          13.658           0.15254           1        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=10 [parent 2]"
+      8      true       true          13.658           0.15254           1        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=10 [parent 3]"
+      9      true       true          13.677           0.40678           1        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=6 [parent 1]" 
+     10      true       true          13.729           0.62712           1        "OBSWSPLIT=BASEFILM, VELPROFILE=NUSSELT, BASEYPLUS=8 [parent 1]" 
+     11      true       true          13.749           0.50847           1        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=5 [parent 1]" 
+     12      true       true          14.036           0.10169           1        "OBSWSPLIT=BASEFILM, VELPROFILE=LINEAR, BASEYPLUS=12 [parent 1]" 
+     13      true       true          14.204           0.32203           1        "OBSWSPLIT=BASEFILM, VELPROFILE=NUSSELT, BASEYPLUS=12 [parent 2]"
+     14      true       true          14.204           0.32203           1        "OBSWSPLIT=BASEFILM, VELPROFILE=NUSSELT, BASEYPLUS=12 [parent 3]"
+     15      true       false         14.367           0.62712           1        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=4 [parent 1]" 
+
+    rank    FTpost_rmse_um    FTpost_bias_um    massSplit_mean    wakeWLratio_mean    wakeWLratio_max                                  label                              
+    ____    ______________    ______________    ______________    ________________    _______________    _________________________________________________________________
+
+      1         13.162           -0.7965           0.43551             0.10735            0.25987        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=8 [parent 2]" 
+      2         13.162           -0.7965           0.43551             0.10735            0.25987        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=8 [parent 3]" 
+      3         13.316            -1.689           0.41793             0.10447             0.2604        "OBSWSPLIT=BASEFILM, VELPROFILE=LINEAR, BASEYPLUS=10 [parent 1]" 
+      4         13.435           0.78224           0.47531             0.11945             0.2604        "OBSWSPLIT=BASEFILM, VELPROFILE=NUSSELT, BASEYPLUS=10 [parent 1]"
+      5         13.652            -4.623           0.33262            0.081385            0.25896        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=6 [parent 2]" 
+      6         13.652            -4.623           0.33262            0.081385            0.25896        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=6 [parent 3]" 
+      7         13.658            2.4427           0.52484              0.1302            0.25987        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=10 [parent 2]"
+      8         13.658            2.4427           0.52484              0.1302            0.25987        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=10 [parent 3]"
+      9         13.677           -1.0462           0.38583            0.096897            0.25934        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=6 [parent 1]" 
+     10         13.729           -4.2837           0.34298             0.08544             0.2604        "OBSWSPLIT=BASEFILM, VELPROFILE=NUSSELT, BASEYPLUS=8 [parent 1]" 
+     11         13.749           -3.4594           0.32387            0.081004            0.25415        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=5 [parent 1]" 
+     12         14.036            3.2918           0.56266             0.14225            0.26274        "OBSWSPLIT=BASEFILM, VELPROFILE=LINEAR, BASEYPLUS=12 [parent 1]" 
+     13         14.204           -1.5075           0.48199             0.11906            0.26119        "OBSWSPLIT=BASEFILM, VELPROFILE=NUSSELT, BASEYPLUS=12 [parent 2]"
+     14         14.204           -1.5075           0.48199             0.11906            0.26119        "OBSWSPLIT=BASEFILM, VELPROFILE=NUSSELT, BASEYPLUS=12 [parent 3]"
+
+
+FTpost_rmse_um versus BASEYPLUS (columns: other settings {key prefix})
+    BASEYPLUS    OBSWSPLIT=BASEFILM, VELPROFILE=LINEAR[parent 1] {46dacb}    OBSWSPLIT=BASEFILM, VELPROFILE=NUSSELT[parent 1] {4dd687}    OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM[parent 1] {696e96}
+    _________    ________________________________________________________    _________________________________________________________    _________________________________________________________
+
+        2                                 24.799                                                      24.369                                                       18.055                          
+        3                                 22.468                                                      23.159                                                       15.678                          
+        4                                 22.186                                                      20.345                                                       14.367                          
+        5                                 19.649                                                      17.979                                                       13.749                          
+        6                                 17.633                                                       16.09                                                       13.677                          
+        8                                 14.649                                                      13.729                                                       14.667                          
+       10                                 13.316                                                      13.435                                                       16.524                          
+       12                                 14.036                                                      15.051                                                       18.765                          
+       15                                 17.678                                                      19.078                                                       22.115                          
+       20                                 24.632                                                      25.396                                                       26.638                          
+
+[03:34] checkpoint stage2b saved
+
+Stage factorial on VOID, WAKEWIDTH, VAPORFRIC: 24 configurations per parent
+
+csRun [full]: 184 configs x 60 runs = 11040 cases, 840 cached, 10200 to run
+    48/10200 cases | 00:00:51 elapsed | ~02:59:17 left | this batch: 48 ok, 0 not converged, 0 errors
+    96/10200 cases | 00:01:42 elapsed | ~02:59:45 left | this batch: 48 ok, 0 not converged, 0 errors
+   144/10200 cases | 00:02:31 elapsed | ~02:55:55 left | this batch: 48 ok, 0 not converged, 0 errors
+   192/10200 cases | 00:03:20 elapsed | ~02:54:08 left | this batch: 48 ok, 0 not converged, 0 errors
+   240/10200 cases | 00:04:08 elapsed | ~02:51:12 left | this batch: 48 ok, 0 not converged, 0 errors
+   288/10200 cases | 00:04:53 elapsed | ~02:48:07 left | this batch: 48 ok, 0 not converged, 0 errors
+   336/10200 cases | 00:05:41 elapsed | ~02:46:49 left | this batch: 48 ok, 0 not converged, 0 errors
+   384/10200 cases | 00:06:26 elapsed | ~02:44:27 left | this batch: 48 ok, 0 not converged, 0 errors
+   432/10200 cases | 00:07:12 elapsed | ~02:42:49 left | this batch: 48 ok, 0 not converged, 0 errors
+   480/10200 cases | 00:07:57 elapsed | ~02:40:56 left | this batch: 48 ok, 0 not converged, 0 errors
+   528/10200 cases | 00:08:38 elapsed | ~02:38:18 left | this batch: 48 ok, 0 not converged, 0 errors
+   576/10200 cases | 00:09:22 elapsed | ~02:36:23 left | this batch: 48 ok, 0 not converged, 0 errors
+   624/10200 cases | 00:10:04 elapsed | ~02:34:25 left | this batch: 48 ok, 0 not converged, 0 errors
+   672/10200 cases | 00:10:53 elapsed | ~02:34:14 left | this batch: 48 ok, 0 not converged, 0 errors
+   720/10200 cases | 00:11:50 elapsed | ~02:35:54 left | this batch: 48 ok, 0 not converged, 0 errors
+   768/10200 cases | 00:12:49 elapsed | ~02:37:21 left | this batch: 48 ok, 0 not converged, 0 errors
+   816/10200 cases | 00:13:47 elapsed | ~02:38:27 left | this batch: 48 ok, 0 not converged, 0 errors
+   864/10200 cases | 00:14:41 elapsed | ~02:38:38 left | this batch: 48 ok, 0 not converged, 0 errors
+   912/10200 cases | 00:15:34 elapsed | ~02:38:27 left | this batch: 48 ok, 0 not converged, 0 errors
+   960/10200 cases | 00:16:26 elapsed | ~02:38:09 left | this batch: 48 ok, 0 not converged, 0 errors
+  1008/10200 cases | 00:17:19 elapsed | ~02:37:57 left | this batch: 48 ok, 0 not converged, 0 errors
+  1056/10200 cases | 00:18:19 elapsed | ~02:38:32 left | this batch: 48 ok, 0 not converged, 0 errors
+  1104/10200 cases | 00:19:32 elapsed | ~02:40:57 left | this batch: 48 ok, 0 not converged, 0 errors
+  1152/10200 cases | 00:20:31 elapsed | ~02:41:12 left | this batch: 48 ok, 0 not converged, 0 errors
+  1200/10200 cases | 00:21:42 elapsed | ~02:42:47 left | this batch: 48 ok, 0 not converged, 0 errors
+  1248/10200 cases | 00:22:59 elapsed | ~02:44:51 left | this batch: 48 ok, 0 not converged, 0 errors
+  1296/10200 cases | 00:24:02 elapsed | ~02:45:04 left | this batch: 48 ok, 0 not converged, 0 errors
+  1344/10200 cases | 00:25:10 elapsed | ~02:45:48 left | this batch: 48 ok, 0 not converged, 0 errors
+  1392/10200 cases | 00:26:02 elapsed | ~02:44:47 left | this batch: 48 ok, 0 not converged, 0 errors
+  1440/10200 cases | 00:27:04 elapsed | ~02:44:38 left | this batch: 48 ok, 0 not converged, 0 errors
+  1488/10200 cases | 00:28:17 elapsed | ~02:45:38 left | this batch: 48 ok, 0 not converged, 0 errors
+  1536/10200 cases | 00:29:16 elapsed | ~02:45:05 left | this batch: 48 ok, 0 not converged, 0 errors
+  1584/10200 cases | 00:30:25 elapsed | ~02:45:28 left | this batch: 48 ok, 0 not converged, 0 errors
+  1632/10200 cases | 00:31:22 elapsed | ~02:44:40 left | this batch: 48 ok, 0 not converged, 0 errors
+  1680/10200 cases | 00:32:27 elapsed | ~02:44:35 left | this batch: 48 ok, 0 not converged, 0 errors
+  1728/10200 cases | 00:33:42 elapsed | ~02:45:15 left | this batch: 48 ok, 0 not converged, 0 errors
+  1776/10200 cases | 00:34:48 elapsed | ~02:45:05 left | this batch: 48 ok, 0 not converged, 0 errors
+  1824/10200 cases | 00:36:14 elapsed | ~02:46:25 left | this batch: 48 ok, 0 not converged, 0 errors
+  1872/10200 cases | 00:37:21 elapsed | ~02:46:11 left | this batch: 48 ok, 0 not converged, 0 errors
+  1920/10200 cases | 00:38:39 elapsed | ~02:46:41 left | this batch: 48 ok, 0 not converged, 0 errors
+  1968/10200 cases | 00:39:58 elapsed | ~02:47:09 left | this batch: 48 ok, 0 not converged, 0 errors
+  2016/10200 cases | 00:41:04 elapsed | ~02:46:43 left | this batch: 48 ok, 0 not converged, 0 errors
+  2064/10200 cases | 00:42:17 elapsed | ~02:46:40 left | this batch: 48 ok, 0 not converged, 0 errors
+  2112/10200 cases | 00:43:14 elapsed | ~02:45:34 left | this batch: 48 ok, 0 not converged, 0 errors
+  2160/10200 cases | 00:44:18 elapsed | ~02:44:54 left | this batch: 48 ok, 0 not converged, 0 errors
+  2208/10200 cases | 00:45:32 elapsed | ~02:44:50 left | this batch: 48 ok, 0 not converged, 0 errors
+  2256/10200 cases | 00:46:32 elapsed | ~02:43:52 left | this batch: 48 ok, 0 not converged, 0 errors
+  2304/10200 cases | 00:47:42 elapsed | ~02:43:28 left | this batch: 48 ok, 0 not converged, 0 errors
+  2352/10200 cases | 00:48:39 elapsed | ~02:42:19 left | this batch: 48 ok, 0 not converged, 0 errors
+  2400/10200 cases | 00:49:36 elapsed | ~02:41:12 left | this batch: 48 ok, 0 not converged, 0 errors
+  2448/10200 cases | 00:50:49 elapsed | ~02:40:54 left | this batch: 48 ok, 0 not converged, 0 errors
+  2496/10200 cases | 00:51:46 elapsed | ~02:39:47 left | this batch: 48 ok, 0 not converged, 0 errors
+  2544/10200 cases | 00:52:50 elapsed | ~02:39:00 left | this batch: 48 ok, 0 not converged, 0 errors
+  2592/10200 cases | 00:53:48 elapsed | ~02:37:55 left | this batch: 48 ok, 0 not converged, 0 errors
+  2640/10200 cases | 00:54:52 elapsed | ~02:37:07 left | this batch: 48 ok, 0 not converged, 0 errors
+  2688/10200 cases | 00:55:53 elapsed | ~02:36:11 left | this batch: 48 ok, 0 not converged, 0 errors
+  2736/10200 cases | 00:57:00 elapsed | ~02:35:30 left | this batch: 48 ok, 0 not converged, 0 errors
+  2784/10200 cases | 00:58:13 elapsed | ~02:35:05 left | this batch: 48 ok, 0 not converged, 0 errors
+  2832/10200 cases | 00:59:21 elapsed | ~02:34:24 left | this batch: 48 ok, 0 not converged, 0 errors
+  2880/10200 cases | 01:00:28 elapsed | ~02:33:42 left | this batch: 48 ok, 0 not converged, 0 errors
+  2928/10200 cases | 01:01:40 elapsed | ~02:33:10 left | this batch: 48 ok, 0 not converged, 0 errors
+  2976/10200 cases | 01:02:47 elapsed | ~02:32:24 left | this batch: 48 ok, 0 not converged, 0 errors
+  3024/10200 cases | 01:04:03 elapsed | ~02:31:59 left | this batch: 48 ok, 0 not converged, 0 errors
+  3072/10200 cases | 01:05:08 elapsed | ~02:31:09 left | this batch: 48 ok, 0 not converged, 0 errors
+  3120/10200 cases | 01:05:59 elapsed | ~02:29:45 left | this batch: 48 ok, 0 not converged, 0 errors
+  3168/10200 cases | 01:06:49 elapsed | ~02:28:18 left | this batch: 48 ok, 0 not converged, 0 errors
+  3216/10200 cases | 01:07:40 elapsed | ~02:26:58 left | this batch: 48 ok, 0 not converged, 0 errors
+  3264/10200 cases | 01:08:28 elapsed | ~02:25:30 left | this batch: 48 ok, 0 not converged, 0 errors
+  3312/10200 cases | 01:09:17 elapsed | ~02:24:06 left | this batch: 48 ok, 0 not converged, 0 errors
+  3360/10200 cases | 01:10:04 elapsed | ~02:22:38 left | this batch: 48 ok, 0 not converged, 0 errors
+  3408/10200 cases | 01:10:52 elapsed | ~02:21:14 left | this batch: 48 ok, 0 not converged, 0 errors
+  3456/10200 cases | 01:11:37 elapsed | ~02:19:46 left | this batch: 48 ok, 0 not converged, 0 errors
+  3504/10200 cases | 01:12:22 elapsed | ~02:18:17 left | this batch: 48 ok, 0 not converged, 0 errors
+  3552/10200 cases | 01:13:07 elapsed | ~02:16:52 left | this batch: 48 ok, 0 not converged, 0 errors
+  3600/10200 cases | 01:13:51 elapsed | ~02:15:23 left | this batch: 48 ok, 0 not converged, 0 errors
+  3648/10200 cases | 01:14:34 elapsed | ~02:13:55 left | this batch: 48 ok, 0 not converged, 0 errors
+  3696/10200 cases | 01:15:18 elapsed | ~02:12:31 left | this batch: 48 ok, 0 not converged, 0 errors
+  3744/10200 cases | 01:16:13 elapsed | ~02:11:26 left | this batch: 48 ok, 0 not converged, 0 errors
+  3792/10200 cases | 01:17:12 elapsed | ~02:10:28 left | this batch: 48 ok, 0 not converged, 0 errors
+  3840/10200 cases | 01:18:11 elapsed | ~02:09:29 left | this batch: 48 ok, 0 not converged, 0 errors
+  3888/10200 cases | 01:19:11 elapsed | ~02:08:32 left | this batch: 48 ok, 0 not converged, 0 errors
+  3936/10200 cases | 01:20:05 elapsed | ~02:07:26 left | this batch: 48 ok, 0 not converged, 0 errors
+  3984/10200 cases | 01:20:58 elapsed | ~02:06:20 left | this batch: 48 ok, 0 not converged, 0 errors
+  4032/10200 cases | 01:21:55 elapsed | ~02:05:19 left | this batch: 48 ok, 0 not converged, 0 errors
+  4080/10200 cases | 01:22:50 elapsed | ~02:04:15 left | this batch: 48 ok, 0 not converged, 0 errors
+  4128/10200 cases | 01:23:38 elapsed | ~02:03:01 left | this batch: 48 ok, 0 not converged, 0 errors
+  4176/10200 cases | 01:24:27 elapsed | ~02:01:49 left | this batch: 48 ok, 0 not converged, 0 errors
+  4224/10200 cases | 01:25:15 elapsed | ~02:00:37 left | this batch: 48 ok, 0 not converged, 0 errors
+  4272/10200 cases | 01:26:04 elapsed | ~01:59:26 left | this batch: 48 ok, 0 not converged, 0 errors
+  4320/10200 cases | 01:26:51 elapsed | ~01:58:13 left | this batch: 48 ok, 0 not converged, 0 errors
+  4368/10200 cases | 01:27:38 elapsed | ~01:57:01 left | this batch: 48 ok, 0 not converged, 0 errors
+  4416/10200 cases | 01:28:26 elapsed | ~01:55:50 left | this batch: 48 ok, 0 not converged, 0 errors
+  4464/10200 cases | 01:29:11 elapsed | ~01:54:36 left | this batch: 48 ok, 0 not converged, 0 errors
+  4512/10200 cases | 01:29:56 elapsed | ~01:53:22 left | this batch: 48 ok, 0 not converged, 0 errors
+  4560/10200 cases | 01:30:40 elapsed | ~01:52:08 left | this batch: 48 ok, 0 not converged, 0 errors
+  4608/10200 cases | 01:31:23 elapsed | ~01:50:54 left | this batch: 48 ok, 0 not converged, 0 errors
+  4656/10200 cases | 01:32:05 elapsed | ~01:49:39 left | this batch: 48 ok, 0 not converged, 0 errors
+  4704/10200 cases | 01:32:46 elapsed | ~01:48:23 left | this batch: 48 ok, 0 not converged, 0 errors
+  4752/10200 cases | 01:33:34 elapsed | ~01:47:17 left | this batch: 48 ok, 0 not converged, 0 errors
+  4800/10200 cases | 01:34:32 elapsed | ~01:46:21 left | this batch: 48 ok, 0 not converged, 0 errors
+  4848/10200 cases | 01:35:29 elapsed | ~01:45:24 left | this batch: 48 ok, 0 not converged, 0 errors
+  4896/10200 cases | 01:36:24 elapsed | ~01:44:26 left | this batch: 48 ok, 0 not converged, 0 errors
+  4944/10200 cases | 01:37:17 elapsed | ~01:43:26 left | this batch: 48 ok, 0 not converged, 0 errors
+  4992/10200 cases | 01:38:11 elapsed | ~01:42:26 left | this batch: 48 ok, 0 not converged, 0 errors
+  5040/10200 cases | 01:39:04 elapsed | ~01:41:25 left | this batch: 48 ok, 0 not converged, 0 errors
+  5088/10200 cases | 01:39:57 elapsed | ~01:40:25 left | this batch: 48 ok, 0 not converged, 0 errors
+  5136/10200 cases | 01:40:56 elapsed | ~01:39:31 left | this batch: 48 ok, 0 not converged, 0 errors
+  5184/10200 cases | 01:42:05 elapsed | ~01:38:46 left | this batch: 48 ok, 0 not converged, 0 errors
+  5232/10200 cases | 01:43:03 elapsed | ~01:37:51 left | this batch: 48 ok, 0 not converged, 0 errors
+  5280/10200 cases | 01:44:08 elapsed | ~01:37:02 left | this batch: 48 ok, 0 not converged, 0 errors
+  5328/10200 cases | 01:45:19 elapsed | ~01:36:18 left | this batch: 48 ok, 0 not converged, 0 errors
+  5376/10200 cases | 01:46:20 elapsed | ~01:35:25 left | this batch: 48 ok, 0 not converged, 0 errors
+  5424/10200 cases | 01:47:22 elapsed | ~01:34:33 left | this batch: 48 ok, 0 not converged, 0 errors
+  5472/10200 cases | 01:48:14 elapsed | ~01:33:31 left | this batch: 48 ok, 0 not converged, 0 errors
+  5520/10200 cases | 01:49:09 elapsed | ~01:32:33 left | this batch: 48 ok, 0 not converged, 0 errors
+  5568/10200 cases | 01:50:15 elapsed | ~01:31:43 left | this batch: 48 ok, 0 not converged, 0 errors
+  5616/10200 cases | 01:51:12 elapsed | ~01:30:46 left | this batch: 48 ok, 0 not converged, 0 errors
+  5664/10200 cases | 01:52:16 elapsed | ~01:29:55 left | this batch: 48 ok, 0 not converged, 0 errors
+  5712/10200 cases | 01:53:13 elapsed | ~01:28:57 left | this batch: 48 ok, 0 not converged, 0 errors
+  5760/10200 cases | 01:54:17 elapsed | ~01:28:06 left | this batch: 48 ok, 0 not converged, 0 errors
+  5808/10200 cases | 01:55:26 elapsed | ~01:27:17 left | this batch: 48 ok, 0 not converged, 0 errors
+  5856/10200 cases | 01:56:30 elapsed | ~01:26:25 left | this batch: 48 ok, 0 not converged, 0 errors
+  5904/10200 cases | 01:57:46 elapsed | ~01:25:42 left | this batch: 48 ok, 0 not converged, 0 errors
+  5952/10200 cases | 01:58:53 elapsed | ~01:24:51 left | this batch: 48 ok, 0 not converged, 0 errors
+  6000/10200 cases | 02:00:05 elapsed | ~01:24:03 left | this batch: 48 ok, 0 not converged, 0 errors
+  6048/10200 cases | 02:01:18 elapsed | ~01:23:16 left | this batch: 48 ok, 0 not converged, 0 errors
+  6096/10200 cases | 02:02:22 elapsed | ~01:22:23 left | this batch: 48 ok, 0 not converged, 0 errors
+  6144/10200 cases | 02:03:34 elapsed | ~01:21:34 left | this batch: 48 ok, 0 not converged, 0 errors
+  6192/10200 cases | 02:04:33 elapsed | ~01:20:37 left | this batch: 48 ok, 0 not converged, 0 errors
+  6240/10200 cases | 02:05:37 elapsed | ~01:19:43 left | this batch: 48 ok, 0 not converged, 0 errors
+  6288/10200 cases | 02:06:50 elapsed | ~01:18:54 left | this batch: 48 ok, 0 not converged, 0 errors
+  6336/10200 cases | 02:07:50 elapsed | ~01:17:58 left | this batch: 48 ok, 0 not converged, 0 errors
+  6384/10200 cases | 02:08:59 elapsed | ~01:17:06 left | this batch: 48 ok, 0 not converged, 0 errors
+  6432/10200 cases | 02:09:57 elapsed | ~01:16:08 left | this batch: 48 ok, 0 not converged, 0 errors
+  6480/10200 cases | 02:10:54 elapsed | ~01:15:09 left | this batch: 48 ok, 0 not converged, 0 errors
+  6528/10200 cases | 02:12:06 elapsed | ~01:14:18 left | this batch: 48 ok, 0 not converged, 0 errors
+  6576/10200 cases | 02:13:03 elapsed | ~01:13:20 left | this batch: 48 ok, 0 not converged, 0 errors
+  6624/10200 cases | 02:14:12 elapsed | ~01:12:27 left | this batch: 48 ok, 0 not converged, 0 errors
+  6672/10200 cases | 02:15:10 elapsed | ~01:11:28 left | this batch: 48 ok, 0 not converged, 0 errors
+  6720/10200 cases | 02:16:14 elapsed | ~01:10:33 left | this batch: 48 ok, 0 not converged, 0 errors
+  6768/10200 cases | 02:17:17 elapsed | ~01:09:37 left | this batch: 48 ok, 0 not converged, 0 errors
+  6816/10200 cases | 02:18:23 elapsed | ~01:08:42 left | this batch: 48 ok, 0 not converged, 0 errors
+  6864/10200 cases | 02:19:34 elapsed | ~01:07:50 left | this batch: 48 ok, 0 not converged, 0 errors
+  6912/10200 cases | 02:20:41 elapsed | ~01:06:55 left | this batch: 48 ok, 0 not converged, 0 errors
+  6960/10200 cases | 02:21:57 elapsed | ~01:06:05 left | this batch: 48 ok, 0 not converged, 0 errors
+  7008/10200 cases | 02:23:10 elapsed | ~01:05:13 left | this batch: 48 ok, 0 not converged, 0 errors
+  7056/10200 cases | 02:24:13 elapsed | ~01:04:16 left | this batch: 48 ok, 0 not converged, 0 errors
+  7104/10200 cases | 02:25:30 elapsed | ~01:03:25 left | this batch: 48 ok, 0 not converged, 0 errors
+  7152/10200 cases | 02:26:38 elapsed | ~01:02:30 left | this batch: 48 ok, 0 not converged, 0 errors
+  7200/10200 cases | 02:27:36 elapsed | ~01:01:30 left | this batch: 48 ok, 0 not converged, 0 errors
+  7248/10200 cases | 02:28:42 elapsed | ~01:00:34 left | this batch: 48 ok, 0 not converged, 0 errors
+  7296/10200 cases | 02:29:43 elapsed | ~00:59:35 left | this batch: 48 ok, 0 not converged, 0 errors
+  7344/10200 cases | 02:30:54 elapsed | ~00:58:41 left | this batch: 48 ok, 0 not converged, 0 errors
+  7392/10200 cases | 02:31:52 elapsed | ~00:57:41 left | this batch: 48 ok, 0 not converged, 0 errors
+  7440/10200 cases | 02:32:57 elapsed | ~00:56:44 left | this batch: 48 ok, 0 not converged, 0 errors
+  7488/10200 cases | 02:33:55 elapsed | ~00:55:45 left | this batch: 48 ok, 0 not converged, 0 errors
+  7536/10200 cases | 02:34:48 elapsed | ~00:54:43 left | this batch: 48 ok, 0 not converged, 0 errors
+  7584/10200 cases | 02:35:49 elapsed | ~00:53:45 left | this batch: 48 ok, 0 not converged, 0 errors
+  7632/10200 cases | 02:36:41 elapsed | ~00:52:43 left | this batch: 48 ok, 0 not converged, 0 errors
+  7680/10200 cases | 02:37:47 elapsed | ~00:51:46 left | this batch: 48 ok, 0 not converged, 0 errors
+  7728/10200 cases | 02:38:59 elapsed | ~00:50:51 left | this batch: 48 ok, 0 not converged, 0 errors
+  7776/10200 cases | 02:39:57 elapsed | ~00:49:52 left | this batch: 48 ok, 0 not converged, 0 errors
+  7824/10200 cases | 02:41:04 elapsed | ~00:48:55 left | this batch: 48 ok, 0 not converged, 0 errors
+  7872/10200 cases | 02:42:13 elapsed | ~00:47:58 left | this batch: 48 ok, 0 not converged, 0 errors
+  7920/10200 cases | 02:43:15 elapsed | ~00:47:00 left | this batch: 48 ok, 0 not converged, 0 errors
+  7968/10200 cases | 02:44:29 elapsed | ~00:46:04 left | this batch: 48 ok, 0 not converged, 0 errors
+  8016/10200 cases | 02:45:33 elapsed | ~00:45:06 left | this batch: 48 ok, 0 not converged, 0 errors
+  8064/10200 cases | 02:46:47 elapsed | ~00:44:11 left | this batch: 48 ok, 0 not converged, 0 errors
+  8112/10200 cases | 02:47:54 elapsed | ~00:43:13 left | this batch: 48 ok, 0 not converged, 0 errors
+  8160/10200 cases | 02:49:05 elapsed | ~00:42:16 left | this batch: 48 ok, 0 not converged, 0 errors
+  8208/10200 cases | 02:50:19 elapsed | ~00:41:20 left | this batch: 48 ok, 0 not converged, 0 errors
+  8256/10200 cases | 02:51:21 elapsed | ~00:40:21 left | this batch: 48 ok, 0 not converged, 0 errors
+  8304/10200 cases | 02:52:30 elapsed | ~00:39:23 left | this batch: 48 ok, 0 not converged, 0 errors
+  8352/10200 cases | 02:53:27 elapsed | ~00:38:23 left | this batch: 48 ok, 0 not converged, 0 errors
+  8400/10200 cases | 02:54:30 elapsed | ~00:37:24 left | this batch: 48 ok, 0 not converged, 0 errors
+  8448/10200 cases | 02:55:40 elapsed | ~00:36:26 left | this batch: 48 ok, 0 not converged, 0 errors
+  8496/10200 cases | 02:56:37 elapsed | ~00:35:25 left | this batch: 48 ok, 0 not converged, 0 errors
+  8544/10200 cases | 02:57:44 elapsed | ~00:34:27 left | this batch: 48 ok, 0 not converged, 0 errors
+  8592/10200 cases | 02:58:38 elapsed | ~00:33:26 left | this batch: 48 ok, 0 not converged, 0 errors
+  8640/10200 cases | 02:59:40 elapsed | ~00:32:26 left | this batch: 48 ok, 0 not converged, 0 errors
+  8688/10200 cases | 03:00:47 elapsed | ~00:31:28 left | this batch: 48 ok, 0 not converged, 0 errors
+  8736/10200 cases | 03:01:41 elapsed | ~00:30:27 left | this batch: 48 ok, 0 not converged, 0 errors
+  8784/10200 cases | 03:02:42 elapsed | ~00:29:27 left | this batch: 48 ok, 0 not converged, 0 errors
+  8832/10200 cases | 03:03:39 elapsed | ~00:28:27 left | this batch: 48 ok, 0 not converged, 0 errors
+  8880/10200 cases | 03:04:46 elapsed | ~00:27:28 left | this batch: 48 ok, 0 not converged, 0 errors
+  8928/10200 cases | 03:05:57 elapsed | ~00:26:30 left | this batch: 48 ok, 0 not converged, 0 errors
+  8976/10200 cases | 03:07:03 elapsed | ~00:25:30 left | this batch: 48 ok, 0 not converged, 0 errors
+  9024/10200 cases | 03:08:14 elapsed | ~00:24:32 left | this batch: 48 ok, 0 not converged, 0 errors
+  9072/10200 cases | 03:09:20 elapsed | ~00:23:32 left | this batch: 48 ok, 0 not converged, 0 errors
+  9120/10200 cases | 03:10:28 elapsed | ~00:22:33 left | this batch: 48 ok, 0 not converged, 0 errors
+  9168/10200 cases | 03:11:36 elapsed | ~00:21:34 left | this batch: 48 ok, 0 not converged, 0 errors
+  9216/10200 cases | 03:12:26 elapsed | ~00:20:33 left | this batch: 48 ok, 0 not converged, 0 errors
+  9264/10200 cases | 03:13:16 elapsed | ~00:19:32 left | this batch: 48 ok, 0 not converged, 0 errors
+  9312/10200 cases | 03:14:07 elapsed | ~00:18:31 left | this batch: 48 ok, 0 not converged, 0 errors
+  9360/10200 cases | 03:14:57 elapsed | ~00:17:30 left | this batch: 48 ok, 0 not converged, 0 errors
+  9408/10200 cases | 03:15:45 elapsed | ~00:16:29 left | this batch: 48 ok, 0 not converged, 0 errors
+  9456/10200 cases | 03:16:34 elapsed | ~00:15:28 left | this batch: 48 ok, 0 not converged, 0 errors
+  9504/10200 cases | 03:17:22 elapsed | ~00:14:27 left | this batch: 48 ok, 0 not converged, 0 errors
+  9552/10200 cases | 03:18:09 elapsed | ~00:13:27 left | this batch: 48 ok, 0 not converged, 0 errors
+  9600/10200 cases | 03:18:53 elapsed | ~00:12:26 left | this batch: 48 ok, 0 not converged, 0 errors
+  9648/10200 cases | 03:19:38 elapsed | ~00:11:25 left | this batch: 48 ok, 0 not converged, 0 errors
+  9696/10200 cases | 03:20:21 elapsed | ~00:10:25 left | this batch: 48 ok, 0 not converged, 0 errors
+  9744/10200 cases | 03:21:03 elapsed | ~00:09:25 left | this batch: 48 ok, 0 not converged, 0 errors
+  9792/10200 cases | 03:21:46 elapsed | ~00:08:24 left | this batch: 48 ok, 0 not converged, 0 errors
+  9840/10200 cases | 03:22:29 elapsed | ~00:07:24 left | this batch: 48 ok, 0 not converged, 0 errors
+  9888/10200 cases | 03:23:26 elapsed | ~00:06:25 left | this batch: 48 ok, 0 not converged, 0 errors
+  9936/10200 cases | 03:24:24 elapsed | ~00:05:26 left | this batch: 48 ok, 0 not converged, 0 errors
+  9984/10200 cases | 03:25:21 elapsed | ~00:04:27 left | this batch: 48 ok, 0 not converged, 0 errors
+  10032/10200 cases | 03:26:16 elapsed | ~00:03:27 left | this batch: 48 ok, 0 not converged, 0 errors
+  10080/10200 cases | 03:27:10 elapsed | ~00:02:28 left | this batch: 48 ok, 0 not converged, 0 errors
+  10128/10200 cases | 03:28:01 elapsed | ~00:01:29 left | this batch: 48 ok, 0 not converged, 0 errors
+  10176/10200 cases | 03:28:55 elapsed | ~00:00:30 left | this batch: 48 ok, 0 not converged, 0 errors
+  10200/10200 cases | 03:29:22 elapsed | ~00:00:00 left | this batch: 24 ok, 0 not converged, 0 errors
+
+Ranking on FTpost_rmse_um (184 configs, 64 eligible, scored on 60 common runs of 60)
+    rank    eligible    inBeam    FTpost_rmse_um    FTpost_withinU    convFrac                                   label                               
+    ____    ________    ______    ______________    ______________    ________    ___________________________________________________________________
+
+      1      true       true          13.162           0.37288           1        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=8 [parent 2]"   
+      2      true       true          13.162           0.37288           1        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=8 [parent 3]"   
+      3      true       true          13.187           0.37288           1        "VOID=HOMOGENEOUS, WAKEWIDTH=LARGEOBS, VAPORFRIC=SMOOTH [parent 5]"
+      4      true       true           13.27           0.44068           1        "VOID=HOMOGENEOUS, WAKEWIDTH=LARGEOBS, VAPORFRIC=WALLIS [parent 5]"
+      5      true       true          13.316           0.49153           1        "OBSWSPLIT=BASEFILM, VELPROFILE=LINEAR, BASEYPLUS=10 [parent 1]"   
+      6      true       true          13.435           0.23729           1        "OBSWSPLIT=BASEFILM, VELPROFILE=NUSSELT, BASEYPLUS=10 [parent 1]"  
+      7      true       true          13.474           0.35593           1        "VOID=EPRI, WAKEWIDTH=LARGEOBS, VAPORFRIC=SMOOTH [parent 10]"      
+      8      true       true           13.56           0.25424           1        "VOID=EPRI, WAKEWIDTH=LARGEOBS, VAPORFRIC=WALLIS [parent 3]"       
+      9      true       true          13.607           0.50847           1        "VOID=EPRI, WAKEWIDTH=LARGEOBS, VAPORFRIC=WALLIS [parent 10]"      
+     10      true       true          13.652           0.62712           1        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=6 [parent 2]"   
+     11      true       true          13.652           0.62712           1        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=6 [parent 3]"   
+     12      true       true          13.658           0.15254           1        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=10 [parent 2]"  
+     13      true       true          13.658           0.15254           1        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=10 [parent 3]"  
+     14      true       true          13.677           0.40678           1        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=6 [parent 1]"   
+     15      true       true            13.7           0.15254           1        "VOID=HOMOGENEOUS, WAKEWIDTH=LARGEOBS, VAPORFRIC=WALLIS [parent 1]"
+
+
+Leave-one-group-out on FTpost_rmse_um: in-sample best 13.16, cross-validated 12.98 (15 folds)
+    cfg                                   label                                   nFolds
+    ___    ___________________________________________________________________    ______
+
+     1     "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=8 [parent 2]"         8   
+    73     "VOID=HOMOGENEOUS, WAKEWIDTH=LARGEOBS, VAPORFRIC=SMOOTH [parent 5]"      3   
+     3     "OBSWSPLIT=BASEFILM, VELPROFILE=LINEAR, BASEYPLUS=10 [parent 1]"         1   
+     5     "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=6 [parent 2]"         1   
+    66     "VOID=EPRI, WAKEWIDTH=LARGEOBS, VAPORFRIC=WALLISTHICK [parent 5]"        1   
+    72     "VOID=HOMOGENEOUS, WAKEWIDTH=LARGEOBS, VAPORFRIC=WALLIS [parent 5]"      1   
+
+    rank    FTpost_rmse_um    FTpost_bias_um    massSplit_mean    wakeWLratio_mean    wakeWLratio_max                                   label                               
+    ____    ______________    ______________    ______________    ________________    _______________    ___________________________________________________________________
+
+      1         13.162            -0.7965          0.43551             0.10735            0.25987        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=8 [parent 2]"   
+      2         13.162            -0.7965          0.43551             0.10735            0.25987        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=8 [parent 3]"   
+      3         13.187           -0.93225          0.33262             0.10965            0.31528        "VOID=HOMOGENEOUS, WAKEWIDTH=LARGEOBS, VAPORFRIC=SMOOTH [parent 5]"
+      4          13.27            -2.0544          0.33262             0.10038            0.29396        "VOID=HOMOGENEOUS, WAKEWIDTH=LARGEOBS, VAPORFRIC=WALLIS [parent 5]"
+      5         13.316             -1.689          0.41793             0.10447             0.2604        "OBSWSPLIT=BASEFILM, VELPROFILE=LINEAR, BASEYPLUS=10 [parent 1]"   
+      6         13.435            0.78224          0.47531             0.11945             0.2604        "OBSWSPLIT=BASEFILM, VELPROFILE=NUSSELT, BASEYPLUS=10 [parent 1]"  
+      7         13.474           -0.84322          0.34298             0.11442            0.32433        "VOID=EPRI, WAKEWIDTH=LARGEOBS, VAPORFRIC=SMOOTH [parent 10]"      
+      8          13.56            0.15269          0.41793             0.12297            0.30104        "VOID=EPRI, WAKEWIDTH=LARGEOBS, VAPORFRIC=WALLIS [parent 3]"       
+      9         13.607            -2.6127          0.34298             0.10046            0.30104        "VOID=EPRI, WAKEWIDTH=LARGEOBS, VAPORFRIC=WALLIS [parent 10]"      
+     10         13.652             -4.623          0.33262            0.081385            0.25896        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=6 [parent 2]"   
+     11         13.652             -4.623          0.33262            0.081385            0.25896        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=6 [parent 3]"   
+     12         13.658             2.4427          0.52484              0.1302            0.25987        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=10 [parent 2]"  
+     13         13.658             2.4427          0.52484              0.1302            0.25987        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=10 [parent 3]"  
+     14         13.677            -1.0462          0.38583            0.096897            0.25934        "OBSWSPLIT=BASEFILM, VELPROFILE=UNIFORM, BASEYPLUS=6 [parent 1]"   
+     15           13.7             2.1764          0.43551             0.13258            0.30124        "VOID=HOMOGENEOUS, WAKEWIDTH=LARGEOBS, VAPORFRIC=WALLIS [parent 1]"
+
+[07:03] checkpoint stage2 saved
+
+csRun [full]: 3 configs x 60 runs = 180 cases, 60 cached, 120 to run
+    48/120 cases | 00:00:46 elapsed | ~00:01:08 left | this batch: 48 ok, 0 not converged, 0 errors
+    96/120 cases | 00:01:36 elapsed | ~00:00:24 left | this batch: 48 ok, 0 not converged, 0 errors
+   120/120 cases | 00:02:01 elapsed | ~00:00:00 left | this batch: 24 ok, 0 not converged, 0 errors
+
+Screening on zDry (baseline DO_mae_mm = 13.47, tolerance 0.002)
+        factor         nLevels    maxEffect    meanEffect             bestLevel             bestMetric    worstMetric    minConvFrac    influential
+    _______________    _______    _________    __________    ___________________________    __________    ___________    ___________    ___________
+
+    "DRYWAKEWIDTH"        1         0.08         0.0443      "DRYWAKEWIDTH=TWOTRACK"          21.267        21.267            1            true    
+    "FILMCROSSFLOW"       1            0              0      "FILMCROSSFLOW=FTPOTENTIAL"      13.467        13.467            1            false   
+
+
+csRun [full]: 45 configs x 60 runs = 2700 cases, 960 cached, 1740 to run
+    48/1740 cases | 00:00:51 elapsed | ~00:29:59 left | this batch: 48 ok, 0 not converged, 0 errors
+    96/1740 cases | 00:01:37 elapsed | ~00:27:41 left | this batch: 48 ok, 0 not converged, 0 errors
+   144/1740 cases | 00:02:25 elapsed | ~00:26:43 left | this batch: 48 ok, 0 not converged, 0 errors
+   192/1740 cases | 00:03:10 elapsed | ~00:25:33 left | this batch: 48 ok, 0 not converged, 0 errors
+   240/1740 cases | 00:03:55 elapsed | ~00:24:31 left | this batch: 48 ok, 0 not converged, 0 errors
+   288/1740 cases | 00:04:46 elapsed | ~00:24:04 left | this batch: 48 ok, 0 not converged, 0 errors
+   336/1740 cases | 00:05:33 elapsed | ~00:23:10 left | this batch: 48 ok, 0 not converged, 0 errors
+   384/1740 cases | 00:06:21 elapsed | ~00:22:25 left | this batch: 48 ok, 0 not converged, 0 errors
+   432/1740 cases | 00:07:10 elapsed | ~00:21:42 left | this batch: 48 ok, 0 not converged, 0 errors
+   480/1740 cases | 00:08:10 elapsed | ~00:21:27 left | this batch: 48 ok, 0 not converged, 0 errors
+   528/1740 cases | 00:09:24 elapsed | ~00:21:34 left | this batch: 48 ok, 0 not converged, 0 errors
+   576/1740 cases | 00:10:24 elapsed | ~00:21:00 left | this batch: 48 ok, 0 not converged, 0 errors
+   624/1740 cases | 00:11:36 elapsed | ~00:20:45 left | this batch: 48 ok, 0 not converged, 0 errors
+   672/1740 cases | 00:12:34 elapsed | ~00:19:58 left | this batch: 48 ok, 0 not converged, 0 errors
+   720/1740 cases | 00:13:39 elapsed | ~00:19:20 left | this batch: 48 ok, 0 not converged, 0 errors
+   768/1740 cases | 00:14:53 elapsed | ~00:18:50 left | this batch: 48 ok, 0 not converged, 0 errors
+   816/1740 cases | 00:15:52 elapsed | ~00:17:58 left | this batch: 48 ok, 0 not converged, 0 errors
+   864/1740 cases | 00:17:03 elapsed | ~00:17:17 left | this batch: 48 ok, 0 not converged, 0 errors
+   912/1740 cases | 00:17:59 elapsed | ~00:16:20 left | this batch: 48 ok, 0 not converged, 0 errors
+   960/1740 cases | 00:19:03 elapsed | ~00:15:29 left | this batch: 48 ok, 0 not converged, 0 errors
+  1008/1740 cases | 00:20:16 elapsed | ~00:14:43 left | this batch: 48 ok, 0 not converged, 0 errors
+  1056/1740 cases | 00:21:02 elapsed | ~00:13:38 left | this batch: 48 ok, 0 not converged, 0 errors
+  1104/1740 cases | 00:21:50 elapsed | ~00:12:35 left | this batch: 48 ok, 0 not converged, 0 errors
+  1152/1740 cases | 00:22:37 elapsed | ~00:11:33 left | this batch: 48 ok, 0 not converged, 0 errors
+  1200/1740 cases | 00:23:22 elapsed | ~00:10:31 left | this batch: 48 ok, 0 not converged, 0 errors
+  1248/1740 cases | 00:24:13 elapsed | ~00:09:33 left | this batch: 48 ok, 0 not converged, 0 errors
+  1296/1740 cases | 00:24:57 elapsed | ~00:08:33 left | this batch: 48 ok, 0 not converged, 0 errors
+  1344/1740 cases | 00:25:45 elapsed | ~00:07:35 left | this batch: 48 ok, 0 not converged, 0 errors
+  1392/1740 cases | 00:26:30 elapsed | ~00:06:38 left | this batch: 48 ok, 0 not converged, 0 errors
+  1440/1740 cases | 00:27:14 elapsed | ~00:05:40 left | this batch: 48 ok, 0 not converged, 0 errors
+  1488/1740 cases | 00:28:05 elapsed | ~00:04:45 left | this batch: 48 ok, 0 not converged, 0 errors
+  1536/1740 cases | 00:29:02 elapsed | ~00:03:51 left | this batch: 48 ok, 0 not converged, 0 errors
+  1584/1740 cases | 00:30:10 elapsed | ~00:02:58 left | this batch: 48 ok, 0 not converged, 0 errors
+  1632/1740 cases | 00:31:03 elapsed | ~00:02:03 left | this batch: 48 ok, 0 not converged, 0 errors
+  1680/1740 cases | 00:31:48 elapsed | ~00:01:08 left | this batch: 48 ok, 0 not converged, 0 errors
+  1728/1740 cases | 00:32:37 elapsed | ~00:00:14 left | this batch: 48 ok, 0 not converged, 0 errors
+  1740/1740 cases | 00:32:49 elapsed | ~00:00:00 left | this batch: 12 ok, 0 not converged, 0 errors
+
+Ranking on DO_mae_mm (45 configs, 45 eligible, scored on 60 common runs of 60)
+    rank    eligible    inBeam    DO_mae_mm    DO_hit     convFrac                                label                             
+    ____    ________    ______    _________    _______    ________    ______________________________________________________________
+
+      1      true       true          9.2       0.4375       1        "DRYWAKEWIDTH=EMPIRICAL [parent 12]"                          
+      2      true       true          9.2       0.4375       1        "DRYWAKEWIDTH=EMPIRICAL [parent 13]"                          
+      3      true       true       9.4333        0.375       1        "DRYWAKEWIDTH=EMPIRICAL [parent 15]"                          
+      4      true       true       13.333      0.40625       1        "DRYWAKEWIDTH=EMPIRICAL [parent 3]"                           
+      5      true       true       13.467      0.40625       1        "DRYWAKEWIDTH=EMPIRICAL [parent 1]"                           
+      6      true       false      13.467      0.40625       1        "DRYWAKEWIDTH=EMPIRICAL [parent 2]"                           
+      7      true       false        14.9      0.40625       1        "DRYWAKEWIDTH=EMPIRICAL [parent 4]"                           
+      8      true       false      18.233       0.0625       1        "DRYWAKEWIDTH=TWOTRACK, FILMCROSSFLOW=NONE [parent 10]"       
+      9      true       false      18.233       0.0625       1        "DRYWAKEWIDTH=TWOTRACK, FILMCROSSFLOW=NONE [parent 11]"       
+     10      true       false       18.45       0.4375       1        "DRYWAKEWIDTH=EMPIRICAL [parent 10]"                          
+     11      true       false       18.45       0.4375       1        "DRYWAKEWIDTH=EMPIRICAL [parent 11]"                          
+     12      true       false        18.7       0.0625       1        "DRYWAKEWIDTH=TWOTRACK, FILMCROSSFLOW=NONE [parent 14]"       
+     13      true       false      19.417       0.4375       1        "DRYWAKEWIDTH=EMPIRICAL [parent 6]"                           
+     14      true       false        19.9       0.0625       1        "DRYWAKEWIDTH=TWOTRACK, FILMCROSSFLOW=FTPOTENTIAL [parent 14]"
+     15      true       false      19.967       0.0625       1        "DRYWAKEWIDTH=TWOTRACK, FILMCROSSFLOW=FTPOTENTIAL [parent 10]"
+
+
+Leave-one-group-out on DO_mae_mm: in-sample best 9.2, cross-validated 9.2 (15 folds)
+    cfg                   label                    nFolds
+    ___    ____________________________________    ______
+
+    34     "DRYWAKEWIDTH=EMPIRICAL [parent 12]"      15  
+
+    rank    DO_mae_mm    DO_hit     DO_classAcc    DO_missed    DO_false    FTpre_rmse_um    FTpost_rmse_um
+    ____    _________    _______    ___________    _________    ________    _____________    ______________
+
+     1          9.2       0.4375          0.8          2           10          25.906            13.658    
+     2          9.2       0.4375          0.8          2           10          25.906            13.658    
+     3       9.4333        0.375          0.8          2           10          25.906              13.7    
+     4       13.333      0.40625      0.76667          1           13          25.906            13.187    
+     5       13.467      0.40625      0.76667          1           13          25.906            13.162    
+
+[07:38] checkpoint stage3 saved
+
+csRun [fullHT]: 5 configs x 60 runs = 300 cases, 0 cached, 300 to run
+    48/300 cases | 00:00:51 elapsed | ~00:04:27 left | this batch: 48 ok, 0 not converged, 0 errors
+    96/300 cases | 00:01:41 elapsed | ~00:03:34 left | this batch: 48 ok, 0 not converged, 0 errors
+   144/300 cases | 00:02:32 elapsed | ~00:02:44 left | this batch: 48 ok, 0 not converged, 0 errors
+   192/300 cases | 00:03:23 elapsed | ~00:01:54 left | this batch: 48 ok, 0 not converged, 0 errors
+   240/300 cases | 00:04:14 elapsed | ~00:01:03 left | this batch: 48 ok, 0 not converged, 0 errors
+   288/300 cases | 00:05:04 elapsed | ~00:00:13 left | this batch: 48 ok, 0 not converged, 0 errors
+   300/300 cases | 00:05:18 elapsed | ~00:00:00 left | this batch: 12 ok, 0 not converged, 0 errors
+
+Ranking on DO_mae_mm (5 configs, 5 eligible, scored on 60 common runs of 60)
+    rank    eligible    inBeam    DO_mae_mm    convFrac                   label                
+    ____    ________    ______    _________    ________    ____________________________________
+
+     1       true       true          9.2         1        "DRYWAKEWIDTH=EMPIRICAL [parent 12]"
+     2       true       true          9.2         1        "DRYWAKEWIDTH=EMPIRICAL [parent 13]"
+     3       true       true       9.4333         1        "DRYWAKEWIDTH=EMPIRICAL [parent 15]"
+     4       true       true       13.333         1        "DRYWAKEWIDTH=EMPIRICAL [parent 3]" 
+     5       true       true       13.467         1        "DRYWAKEWIDTH=EMPIRICAL [parent 1]" 
+
+    rank    DO_mae_mm    DO_hit     FTpre_rmse_um    FTpost_rmse_um    DWW_rmse_mm    TW_rmse_C
+    ____    _________    _______    _____________    ______________    ___________    _________
+
+     1          9.2       0.4375       25.906            13.658          3.7966         12.48  
+     2          9.2       0.4375       25.906            13.658          3.7966         12.48  
+     3       9.4333        0.375       25.906              13.7          3.9335        9.3719  
+     4       13.333      0.40625       25.906            13.187          3.7702        10.077  
+     5       13.467      0.40625       25.906            13.162          3.6499        15.337  
+
+
+Ranking on DO_mae_mm (5 configs, 5 eligible, scored on 60 common runs of 60)
+    rank    eligible    inBeam    DO_mae_mm    convFrac                   label                
+    ____    ________    ______    _________    ________    ____________________________________
+
+     1       true       true          9.2         1        "DRYWAKEWIDTH=EMPIRICAL [parent 12]"
+     2       true       true          9.2         1        "DRYWAKEWIDTH=EMPIRICAL [parent 13]"
+     3       true       true       9.4333         1        "DRYWAKEWIDTH=EMPIRICAL [parent 15]"
+     4       true       true       13.333         1        "DRYWAKEWIDTH=EMPIRICAL [parent 3]" 
+     5       true       true       13.467         1        "DRYWAKEWIDTH=EMPIRICAL [parent 1]" 
+
+    rank    DO_mae_mm    DO_hit     FTpre_rmse_um    FTpost_rmse_um    DWW_rmse_mm    TW_rmse_C
+    ____    _________    _______    _____________    ______________    ___________    _________
+
+     1          9.2       0.4375       25.906            13.658          3.9427         12.48  
+     2          9.2       0.4375       25.906            13.658          3.9427         12.48  
+     3       9.4333        0.375       25.906              13.7          4.0136        9.3719  
+     4       13.333      0.40625       25.906            13.187          3.8968        10.077  
+     5       13.467      0.40625       25.906            13.162          3.9469        15.337  
+
+            VOID: "SLIP"
+     ENTRAINMENT: "OKAWARD"
+    THINFILMFRIC: "TRACE"
+            TPFM: "SLIP"
+       OBSWSPLIT: "BASEFILM"
+      VELPROFILE: "UNIFORM"
+       BASEYPLUS: 10
+    DRYWAKEWIDTH: "EMPIRICAL"
+
+       TestName         G        x_in       q       status    FTpre_meas    FTpre_pred    FTpost_meas    FTpost_pred    zDry_lo_mm    zDry_hi_mm    zDry_pred_mm    DO_err_mm       Epre         WLpre         Upre      massSplit    wakeW_mm
+    ______________    ______    ______    ______    ______    __________    __________    ___________    ___________    __________    __________    ____________    _________    __________    __________    ________    _________    ________
+
+    "PARAM01_01_L"     128.3    0.6386         0     "ok"          NaN        197.03        37.582         48.171          NaN           NaN            NaN             0           0.14599       0.18065     0.68493     0.25844      7.0067 
+    "PARAM01_02_L"     128.3    0.6386     12874     "ok"          NaN        174.46        30.231         44.831          NaN           NaN             89             0           0.15852       0.15314     0.66071     0.28984      7.1502 
+    "PARAM01_03_L"     128.3    0.6386     25979     "ok"          NaN        150.72        18.714          41.06           60            70             41            19           0.17622       0.12478      0.6286     0.33359      7.3077 
+    "PARAM01_04_L"     128.3    0.6386     27280     "ok"          NaN        149.49        22.306         40.871           50            60             39            11           0.17591        0.1223     0.62222     0.33712      7.3042 
+    "PARAM02_01_L"    128.35    0.7206         0     "ok"        165.4        155.06        27.296         43.846          NaN           NaN            NaN             0           0.17831       0.13519       0.652     0.31767      7.3157 
+    "PARAM02_02_L"    128.35    0.7206     12892     "ok"       147.79        132.39        24.013         40.172          NaN           NaN             77             3           0.20171       0.10738     0.61149     0.37083      7.4635 
+    "PARAM02_03_L"    128.35    0.7206     20764     "ok"       140.59        117.54        26.555         37.436           60            70             45            15           0.22254      0.090068     0.58087     0.41646      7.5757 
+    "PARAM02_04_L"    128.35    0.7206     23390     "ok"       128.32        113.81        21.863         36.732           60            70             39            21           0.22663      0.084725     0.56612     0.43151      7.5857 
+    "PARAM03_01_L"    128.39    0.8017         0     "ok"       136.51        116.81        24.451         39.321          NaN           NaN            NaN             0           0.21381      0.092726     0.59335     0.41094      7.6224 
+    "PARAM03_02_L"    128.39    0.8017     12931     "ok"       118.74        94.354         24.13         34.885           60            70             61             0           0.25548      0.065022     0.52046     0.51077      7.7619 
+    "PARAM03_03_L"    128.39    0.8017     15553     "ok"       117.47        88.935        21.984         33.368           50            60             49             1           0.26959      0.059123     0.50315     0.54129      7.8118 
+    "PARAM03_04_L"    128.39    0.8017     16870     "ok"       112.57        87.769        21.271         33.154            0            40             45             5           0.26965      0.056793     0.49109     0.55159      7.7901 
+    "PARAM04_01_L"    128.35    0.8812         0     "ok"       117.74          84.1        21.559         34.691          NaN           NaN            NaN             0           0.24277      0.054691     0.48605     0.56736      7.8517 
+    "PARAM04_02_L"    128.35    0.8812     12914     "ok"       100.11        60.457        15.099         28.254            0            40             41             1           0.30704      0.028844     0.36163     0.80341      7.9568 
+    "PARAM04_03_L"    128.35    0.8812     15466     "ok"         95.1        55.627         13.47         26.585            0            40             33             0           0.31649       0.02452     0.33553     0.87576      8.0002 
+    "PARAM04_04_L"    128.35    0.8812     16719     "ok"         94.3        53.396        12.022         25.781            0            40             29             0           0.32076      0.022366     0.32027     0.91702      8.0041 
+    "PARAM05_01_L"    128.35    0.9594         0     "ok"         95.4        58.973        21.611         29.458          NaN           NaN            NaN             0         0.0019533      0.027239     0.34527     0.83159      8.0033 
+    "PARAM05_02_L"    128.35    0.9594    7476.9     "ok"         79.6        38.762        13.529         19.122            0            40             33             0        0.00013856      0.010943      0.2172     0.98226      8.0316 
+    "PARAM05_03_L"    128.35    0.9594    9947.6     "ok"           69        28.856        11.731         11.357            0            40             13             0        0.00017807      0.005516     0.15368     0.95305      8.0535 
+    "PARAM05_04_L"    128.35    0.9594     12370     "ok"         63.9        13.032        12.034              0            0            40              5             0        0.00086727    0.00017712    0.027195           0      8.4511 
+    "PARAM06_01_L"    148.28     0.645         0     "ok"       159.37        180.59        30.102           40.9          NaN           NaN            NaN             0           0.19746       0.19279     0.79724     0.24643      7.5854 
+    "PARAM06_02_L"    148.28     0.645     12920     "ok"       142.42        159.34        23.923         37.954          NaN           NaN             83             0           0.21605       0.16465     0.77625     0.27669      7.7507 
+    "PARAM06_03_L"    148.28     0.645     18168     "ok"       129.31        150.87         23.13         36.727          NaN           NaN             59            21            0.2246       0.15323     0.76508     0.29134      7.8173 
+    "PARAM06_04_L"    148.28     0.645     22107     "ok"       127.46        144.54        22.632         35.781          NaN           NaN             47            33           0.23154       0.14466      0.7556     0.30351      7.8678 
+    "PARAM07_01_L"    148.33    0.7198         0     "ok"       139.62        143.69        28.866         37.539          NaN           NaN            NaN             0           0.23177       0.14646     0.76195     0.30057      7.8928 
+    "PARAM07_02_L"    148.33    0.7198     12910     "ok"       119.32        123.67        23.846         34.517          NaN           NaN             73             7           0.25883       0.11856      0.7218     0.34789      8.0454 
+    "PARAM07_03_L"    148.33    0.7198     18159     "ok"          NaN        116.56         24.94         33.364          NaN           NaN             51            29           0.26859       0.10773     0.69873     0.36988      8.0865 
+    "PARAM07_04_L"    148.33    0.7198     20788     "ok"       114.43        111.58        20.583         32.492           70            80             43            27           0.27863        0.1016     0.68931     0.38541       8.138 
+    "PARAM08_01_L"    148.31    0.7997         0     "ok"       120.36        108.63        25.412         33.982          NaN           NaN            NaN             0           0.26971       0.10048     0.69174     0.38907      8.1953 
+    "PARAM08_02_L"    148.31    0.7997     12928     "ok"       106.71        88.909        19.245         30.372           70            80             59            11           0.31473      0.072759     0.61773     0.47673      8.3401 
+    "PARAM08_03_L"    148.31    0.7997     15565     "ok"         97.6        84.471        15.591          29.22           60            70             47            13           0.32766      0.066936     0.59946     0.50179      8.3803 
+    "PARAM08_04_L"    148.31    0.7997     18194     "ok"         96.1        80.824        12.848         28.438           60            70             39            21           0.33713       0.06159     0.57836     0.52616      8.3961 
+    "PARAM09_01_L"    148.31    0.8785         0     "ok"       105.01        77.593        14.873         29.962          NaN           NaN            NaN             0           0.30353       0.05938     0.57215     0.54036      8.4683 
+    "PARAM09_02_L"    148.31    0.8785     10322     "ok"         92.1        61.222        15.009          25.93           50            60             55             0           0.36841      0.037668     0.46578     0.69503      8.5412 
+    "PARAM09_03_L"    148.31    0.8785     12953     "ok"         88.3        56.505         13.94         24.604           40            50             41             0           0.38679      0.032483     0.43597     0.75386      8.5836 
+    "PARAM09_04_L"    148.31    0.8785     15574     "ok"         82.1        52.467        13.861         23.348            0            40             31             0           0.39785      0.028098     0.40714     0.81417      8.6133 
+    "PARAM10_01_L"    148.28    0.9575         0     "ok"         83.8        54.643        18.982         25.603          NaN           NaN            NaN             0          0.075692      0.030301     0.41442     0.78644       8.675 
+    "PARAM10_02_L"    148.28    0.9575    2424.2     "ok"         81.9        51.541        17.689         24.616           70            80            NaN            25          0.042267      0.026772     0.38897     0.83908      8.6859 
+    "PARAM10_03_L"    148.28    0.9575    8832.3     "ok"         70.4        37.734        10.424         18.055            0            40             33             0          0.036989      0.013533     0.27483     0.98484      8.7083 
+    "PARAM10_04_L"    148.28    0.9575     10109     "ok"         70.1        34.137        7.7137         15.525            0            40             23             0          0.042381      0.010727     0.24359     0.97777       8.703 
+    "PARAM11_01_L"    168.28    0.6345         0     "ok"       147.19        175.23        55.452         36.219          NaN           NaN            NaN             0            0.2395       0.21335     0.90937     0.22799      8.0354 
+    "PARAM11_02_L"    168.28    0.6345     12922     "ok"       128.66        157.62        52.795         33.931          NaN           NaN             81             0           0.25561       0.18598     0.88664     0.25192      8.1747 
+    "PARAM11_03_L"    168.28    0.6345     26048     "ok"       111.67        139.58        50.359         31.453          NaN           NaN             39            41           0.27562       0.15797     0.85648     0.28318      8.3207 
+    "PARAM11_04_L"    168.28    0.6345     28680     "ok"        108.2        135.73         48.03         30.901          NaN           NaN             35            45           0.28075       0.15221     0.84989     0.29088      8.3545 
+    "PARAM12_01_L"    168.27    0.7058         0     "ok"       125.43        143.74        54.156         33.856          NaN           NaN            NaN             0           0.26754       0.16618     0.86601     0.27179       8.295 
+    "PARAM12_02_L"    168.27    0.7058     12885     "ok"       113.29         126.7        48.632         31.514          NaN           NaN             73             7           0.28975       0.13902     0.82775     0.30789       8.422 
+    "PARAM12_03_L"    168.27    0.7058     23387     "ok"       105.14        111.83        46.964         29.264          NaN           NaN             37            43           0.31487       0.11626     0.78942     0.34834      8.5459 
+    "PARAM12_04_L"    168.27    0.7058     24701     "ok"       101.89        111.37        49.196         29.176           70            80             35            35           0.31315       0.11433     0.78096     0.35097      8.5325 
+    "PARAM13_01_L"    168.25    0.7851         0     "ok"       108.83         107.1        41.819         30.568          NaN           NaN            NaN             0           0.31758       0.11405     0.79756     0.35536      8.6453 
+    "PARAM13_02_L"    168.25    0.7851     12902     "ok"         97.5        90.596        38.685         27.869          NaN           NaN             59            21           0.35474      0.087148     0.72707     0.42221      8.7592 
+    "PARAM13_03_L"    168.25    0.7851     18153     "ok"           92         83.42        41.925         26.326           70            80             41            29           0.37467      0.075994     0.69171     0.45961      8.8148 
+    "PARAM13_04_L"    168.25    0.7851     19467     "ok"         90.5        83.121        39.791         26.206           60            70             37            23           0.36865      0.074713     0.68389     0.46297      8.8043 
+    "PARAM14_01_L"    168.27    0.8647         0     "ok"         94.9        77.613        36.541         27.418          NaN           NaN            NaN             0           0.35475      0.069185     0.66855     0.48776      8.9015 
+    "PARAM14_02_L"    168.27    0.8647     10274     "ok"         86.9        63.147        34.437         24.169           70            80             57            13           0.41248      0.047563     0.57063     0.60546      8.9935 
+    "PARAM14_03_L"    168.27    0.8647     12905     "ok"         84.5        59.204         35.06         23.202            0            40             43             3           0.43088      0.042034     0.53993     0.64812      9.0178 
+    "PARAM14_04_L"    168.27    0.8647     15538     "ok"         81.9        55.244        37.947          22.16            0            40             33             0           0.45008      0.036598     0.50627     0.69802      9.0369 
+    "PARAM15_01_L"    168.26    0.9455         0     "ok"         81.3        52.093        36.793           23.2          NaN           NaN            NaN             0           0.27946      0.033396     0.48067     0.73908      9.1473 
+    "PARAM15_02_L"    168.26    0.9455    5017.7     "ok"         77.7        46.786        42.231         21.522           50            60             89            29           0.25296      0.026866     0.43171     0.82978      9.1896 
+    "PARAM15_03_L"    168.26    0.9455    8916.7     "ok"           73        40.942        36.721         19.651           40            50             43             0           0.26301      0.020099     0.37261     0.96195      9.2021 
+    "PARAM15_04_L"    168.26    0.9455     12673     "ok"         66.1         32.62         26.44         14.498            0            40             19             0           0.31337      0.012286     0.29168     0.97988       9.253 
+
+[07:43] checkpoint stage4 saved
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+[Warning: Unable to load Python object. Saving (serializing) Python objects into a MAT-file is not supported.] 
+[> In parallel.internal.parfor/ParforEngine/getCompleteIntervals (line 238)
+In parallel_function>distributed_execution (line 705)
+In parallel_function (line 537)
+In csRebuild (line 25)
+In ClosureSearch (line 340)
+In run (line 112)
+In csNight (line 7)] 
+
+Dryout location (60 runs):
+  Dryout measured and predicted:           31 (14 inside the measured interval)
+  Measured only (no predicted dryout):     1
+  Predicted only (at or before last TC):   10
+  Predicted past last TC, none measured:   3
+  No dryout in either:                     15
+
+
+Wall temperature parity (300 TC points): RMSE 12.48 C | MAE 7.40 C | MBE 6.48 C
+
+[07:45] checkpoint winner saved
+
+CLOSURE SEARCH FINISHED in 06:58:18

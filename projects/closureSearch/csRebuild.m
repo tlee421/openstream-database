@@ -18,20 +18,26 @@ ent = cell(1, n);
 for i = 1:n
     ent{i} = alldata.dataset(runIdx(i), :);
 end
-out = cell(1, n);
-ok  = false(1, n);
 wd  = char(workDir);
+% Sliced object array, as in projects/Obstruction.m: returning the solved
+% objects through a cell array failed to deserialize on the client (the
+% solver holds Python/CoolProp objects that cannot be transferred).
 parfor i = 1:n
-    [out{i}, ok(i)] = runOne(opts, ent{i}, runIdx(i), wd);
+    data(i) = runOne(opts, ent{i}, runIdx(i), wd);
 end
-data = [out{ok}];
+ok = false(1, n);
+for i = 1:n
+    ok(i) = ~isempty(data(i).results) && isprop(data(i).results, 'STATE') && ...
+            data(i).results.STATE == Solvers.SolverState.SOLVEDCONVERGED;
+end
+data = data(ok);
 failed = string(cellfun(@(e) string(e.TestName), ent(~ok), 'UniformOutput', false));
 if ~isempty(failed)
     fprintf('csRebuild: %d run(s) failed or did not converge: %s\n', numel(failed), strjoin(failed, ', '));
 end
 end
 
-function [d, ok] = runOne(opts, entry, runIdx, workDir)
+function d = runOne(opts, entry, runIdx, workDir)
 oldDir = cd(workDir);
 c1 = onCleanup(@() cd(oldDir)); %#ok<NASGU>
 ws = warning('off', 'all');
@@ -39,10 +45,8 @@ c2 = onCleanup(@() warning(ws)); %#ok<NASGU>
 d = Obstruction.Obstruction(runIdx, 'isLightWeight', true, 'lightWeightEntryData', entry);
 d.entryID = sprintf('cs-p%d', feature('getpid'));
 d.makeInputFiles(opts);
-ok = false;
 try
     evalc("d.runCase('Obstruction', 'inputSetOpts', {'overwriteSessionFiles', true, 'LOGMODE', 'NONE'}, 'saveResultsToFile', false)");
-    ok = ~isempty(d.results) && d.results.STATE == Solvers.SolverState.SOLVEDCONVERGED;
 catch
 end
 end

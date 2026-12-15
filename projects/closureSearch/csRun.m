@@ -3,14 +3,11 @@ function R = csRun(configs, runIdx, alldata, so)
 %   R = csRun(configs, runIdx, alldata, cacheDir=..., mode="full")
 %
 %   configs   config array (csConfig / csExpand / csOAT)
-%   runIdx    dataset row indices to run (1..60)
+%   runIdx    dataset row indices to run
 %   alldata   Obstruction() object holding the full dataset table
 %
 %   Name-value options
-%     mode         "upstream" | "full" | "fullHT" | "pre"   ("full")
-%     preData      Farrell2024() object, required for mode "pre". Runs
-%                  are matched by TestName. A run with no Farrell2024
-%                  entry gets status "nodata" and is not simulated.
+%     mode         "full" | "fullHT"                         ("full")
 %     cacheDir     folder for cached results (required)
 %     workDir      folder where input files are written     (tempdir/closureSearch)
 %     chunkSize    tasks per parfor batch; the cache is saved after each
@@ -22,19 +19,20 @@ function R = csRun(configs, runIdx, alldata, so)
 %
 %   R is an nConfig x nRun struct array of records (csEmptyRecord).
 %   A cached record satisfies a request when it was made with the same or
-%   a more complete mode (fullHT > full > upstream). "pre" records solve a
-%   different domain, so they only satisfy "pre" requests and vice versa.
-%   Use a separate cacheDir for "pre" anyway, to keep things readable.
+%   a more complete mode (fullHT > full), with csVersion() or later, and
+%   for the same TestName as the dataset row (so a cache made from another
+%   version of the dataset is never reused). The cache key covers only the
+%   model and options values, not the data: bump csVersion or use a new
+%   cacheDir after changing the dataset.
 %
 %   One cache file per configuration: <cacheDir>/<key>.mat holding the
-%   configuration (cfg) and a 1x60 cell of records (recs).
+%   configuration (cfg) and a 1 x nDatasetRows cell of records (recs).
 
 arguments
     configs struct
     runIdx (1,:) double
     alldata
-    so.mode (1,1) string {mustBeMember(so.mode, ["upstream" "full" "fullHT" "pre"])} = "full"
-    so.preData = []
+    so.mode (1,1) string {mustBeMember(so.mode, ["full" "fullHT"])} = "full"
     so.cacheDir (1,1) string
     so.workDir (1,1) string = string(fullfile(tempdir, 'closureSearch'))
     so.chunkSize (1,1) double {mustBePositive, mustBeInteger} = 48
@@ -44,13 +42,11 @@ arguments
     so.verbose (1,1) logical = true
 end
 
-modeRank = @(m) max([0, find(m == ["upstream" "full" "fullHT"], 1)]);
+modeRank = @(m) max([0, find(m == ["full" "fullHT"], 1)]);
 need = modeRank(so.mode);
-modeOK = @(m) (so.mode == "pre" && m == "pre") || (so.mode ~= "pre" && m ~= "pre" && modeRank(m) >= need);
-if so.mode == "pre" && isempty(so.preData)
-    error('csRun:noPreData', 'mode "pre" needs preData = Farrell2024().');
-end
+modeOK = @(m) modeRank(m) >= need;
 nRunTotal = height(alldata.dataset);
+names = string(alldata.dataset.TestName);
 
 if ~isfolder(so.cacheDir), mkdir(so.cacheDir); end
 if ~isfolder(so.workDir),  mkdir(so.workDir);  end
@@ -68,7 +64,7 @@ for c = 1:nC
     for r = 1:nR
         rec = cache{c}{runIdx(r)};
         usable = ~isempty(rec) && isfield(rec, 'version') && rec.version >= csVersion() && ...
-                 modeOK(rec.mode) && ...
+                 modeOK(rec.mode) && string(rec.TestName) == names(runIdx(r)) && ...
                  ~(so.retryErrors && rec.status == "error");
         if usable
             R(c, r) = csConformRecord(rec, template);
@@ -112,18 +108,11 @@ for c0 = 1:so.chunkSize:nTask
         optsT{t} = configs(tasks(ch(t), 1)).opts;
         runT(t)  = runIdx(tasks(ch(t), 2));
         entT{t}  = alldata.dataset(runT(t), :);
-        if mode == "pre", entT{t} = preEntry(so.preData.dataset, entT{t}); end
     end
 
     out = cell(1, n);
     parfor (t = 1:n, M)
-        if isempty(entT{t})
-            r0 = csEmptyRecord(); r0.runIdx = runT(t); r0.mode = mode;
-            r0.status = "nodata"; r0.message = "no Farrell2024 entry for this run";
-            out{t} = r0;
-        else
-            out{t} = csRunOne(optsT{t}, entT{t}, runT(t), mode, workDir);
-        end
+        out{t} = csRunOne(optsT{t}, entT{t}, runT(t), mode, workDir);
     end
 
     dirty = false(nC, 1);
@@ -171,24 +160,3 @@ if ~isfinite(sec), s = "?"; return; end
 s = string(duration(0, 0, round(sec), 'Format', 'hh:mm:ss'));
 end
 
-function e = preEntry(P, obsRow)
-%PREENTRY Farrell2024 row matching an Obstruction run, plus its FT location.
-i = find(string(P.TestName) == string(obsRow.TestName), 1);
-if isempty(i)
-    e = [];
-    return
-end
-e = P(i, :);
-if ismember('PreObsFTZLocation', obsRow.Properties.VariableNames)
-    e.PreObsFTZLocation = obsRow.PreObsFTZLocation;
-else
-    e.PreObsFTZLocation = -0.017;
-end
-% makeInputFiles also writes an obstruction file for every dataset; the
-% pre solve never reads it, but the fields must exist.
-for f = ["obsWall" "obsShape" "obsDiameter" "obsRLocation"]
-    if ~ismember(f, e.Properties.VariableNames) && ismember(f, obsRow.Properties.VariableNames)
-        e.(f) = obsRow.(f);
-    end
-end
-end

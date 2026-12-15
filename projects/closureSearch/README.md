@@ -1,9 +1,17 @@
-# Closure search for wake dryout (Farrell obstructed annular flow)
+# Closure search for wake dryout (obstructed annular flow)
 
 Tools to find the combination of available openstream closure relations that
-best predicts dryout onset behind the obstruction, using the 60 Farrell runs in
-`+Obstruction`. The driver is `projects/ClosureSearch.m`; this folder holds the
-functions it uses.
+best predicts dryout onset behind the obstruction, using the 60
+large-obstruction runs (`*_L`) of `+Obstruction`
+(`Obstructed_Annular_Flow_Data.xlsx`, sheet "Joes Data", 4-wall MFVAL
+geometry: heated 36 mm walls 1 and 3, unheated 12 mm walls 2 and 4). The
+driver is `projects/ClosureSearch.m` (`obsSize` selects the obstruction size);
+this folder holds the functions it uses.
+
+Every stage runs the full `ObstructionSolver.solve`, the same solver as
+`projects/Obstruction.m`. There is no separate pre-obstruction (Farrell2024)
+or upstream-only solve any more, so changes to the obstruction solver are
+always part of the search.
 
 ## 1. How a two-track solve is put together (what the search relies on)
 
@@ -95,8 +103,8 @@ manageable and stops downstream closures from compensating for upstream errors.
 | Stage | Solver mode | Varies | Ranked on | Constraint |
 |---|---|---|---|---|
 | 0 Numerics | full | `NNODES`/`NNODESWAKE`, `ERRORWF`, `RELAXUF` | effects must be below tolerances | |
-| 1a/1b Adiabatic upstream | pre (Farrell2024 cases) | mixture + three-field closures, unheated runs | `FTpre_rmse_um` | |
-| 1c Heated upstream | pre (Farrell2024 cases) | closure sets within 2 ties of the adiabatic best, all pre-obstruction runs | `FTpre_rmse_um` | adiabatic score within 2 ties |
+| 1a/1b Adiabatic upstream | full | mixture + three-field closures, unheated runs | `FTpre_rmse_um` | |
+| 1c Heated upstream | full | closure sets within 2 ties of the adiabatic best, all pre-obstruction runs | `FTpre_rmse_um` | adiabatic score within 2 ties |
 | 2 Split/wake | full | `OBSWSPLIT` (`COEFFICIENT` 0.53, or `BASEFILM` × `VELPROFILE` × `BASEYPLUS` grid), `WAKEWIDTH`, re-opened `VAPORFRIC`/`VOID` | `FTpost_rmse_um` | FTpre within 2 tie widths of the best stage-2 FTpre (full solve) |
 | 3 Dryout | full | `DRYWAKEWIDTH`, `FILMCROSSFLOW` (with `TWOTRACK`) | `DO_mae_mm` | FTpre and FTpost within 2 tie widths |
 | 4 Validation | full + wall HT | finalists only | reports DWW and wall temperature | |
@@ -112,14 +120,17 @@ manageable and stops downstream closures from compensating for upstream errors.
   at its own coefficients: `COEFFICIENT` at 0.53, `TWOTRACK` at the default
   `WLDRY`. `csProfile` shows whether the `BASEYPLUS` optimum is clear, flat
   or at the grid edge.
-- Dryout location from the thermocouple rise (`detectDryout`, 0.75 °C
-  above the most upstream wet TC).
+- Dryout location from the thermocouple rise (`detectDryout`, 0.5 °C
+  above the most upstream wet TC; `riseThreshold` in `ClosureSearch.m`,
+  which recomputes the measured interval at that threshold).
 
 **Measurement locations.** Film thickness is compared where it was measured.
-Every dataset entry carries `PreObsFTZLocation` and `PostObsFTZLocation`,
-signed distances from the obstruction center (17 mm upstream and 17.5 mm
-downstream for this dataset). `plotPreObsThickness`, `plotPostObsThickness`
-and `csErrors` interpolate the predicted profile to these locations. The
+Every dataset entry carries `PreObsFTMeasZLocation` and
+`PostObsFTMeasZLocation`, absolute positions from the channel inlet (0.403 m
+and 0.4375 m for the large obstruction; obstruction center
+`ObstructionZLocation` = 0.42 m). `plotPreObsThickness`,
+`plotPostObsThickness` and `csErrors` interpolate the predicted profile to
+these locations (`csErrors` works relative to the obstruction center). The
 private helper `filmThicknessAt` does it for the plots. Datasets without the
 fields fall back to the old fixed nodes.
 
@@ -177,23 +188,21 @@ end-to-end check on 3 runs.
 | `csRebuild` | Re-run one closure set as `Obstruction` objects for the existing plots |
 | `csPlotScreen`, `csPlotRanking` | Charts |
 
-**Cost.** One case takes 5–10 s for the full solve on one worker and about
-4 s in upstream mode. With 6 workers, a closure set costs roughly 40 s
-(upstream) to 80 s (full) for all 60 runs. A 250-member factorial is then
-about 3 h upstream or 6 h full. Wall HT adds about 1 s per case and is only
-run in stage 4.
+**Cost.** One case takes 5–10 s for the full solve on one worker. With 6
+workers, a closure set costs roughly 80 s for all 60 runs (stage 1 uses
+the 14 adiabatic or 55 pre-obstruction runs). A 250-member factorial on all
+60 runs is then about 6 h. Wall HT adds about 1 s per case and is only run
+in stage 4.
 
-**Cache.** `results/cache/<md5>.mat` per closure set, keyed on every model and
-options value. A changed baseline value gives new keys, so stale results are
-never reused. A solver code change does not change the key: bump
-`csVersion` (older records are then re-run) or delete the folder. Input files for
-the parallel workers go to `tempdir/closureSearch`, one folder per process, so
-a closure set's cases never share a folder.
-
-**Upstream mode** repeats the first lines of `ObstructionSolver.solve` (mixture
-solve, subset, segment-1 three-field solve). It reproduced the full-solve
-pre-obstruction thickness exactly on PARAM01_03 and PARAM05_04. If that part
-of `solve` changes, update `csRunOne` to match.
+**Cache.** `results/cache_v3/<md5>.mat` per closure set, keyed on every model
+and options value. A changed baseline value gives new keys, so stale results
+are never reused. Neither a solver code change nor a dataset change alters
+the key: bump `csVersion` (older records are then re-run) or use a new
+folder. A cached record is also only reused for the same `TestName` as the
+dataset row. The older folders `results/cache` and `results/cache_pre` hold
+records of the previous (single-wall, Farrell2024) setup and are not read.
+Input files for the parallel workers go to `tempdir/closureSearch`, one
+folder per process, so a closure set's cases never share a folder.
 
 ## 5. Things found in the code that affect the search
 
@@ -208,64 +217,45 @@ of `solve` changes, update `csRunOne` to match.
   wake node), which should stay below 1 given the observed deficit.
 - **`BASEYPLUS` has two roles.** It sets the `BASEFILM` split (stage 2) and the
   wet-wall HTC (stage 4). Choosing it in stage 2 fixes the HTC.
-- **`EMPIRICAL` distance reference.** The wake boiling number uses distance
-  from the first wake node (obstruction trailing edge). The thermocouple
-  locations and the predicted onset in `plotDryoutLocation` are measured from
-  the obstruction center, about 1.25 mm upstream.
+- **`EMPIRICAL` distance reference (fixed, Dec 2026).** The wake boiling
+  number now uses the distance from the obstruction center, the same
+  reference as the measured dryout interval (`csErrors` shifts the absolute
+  dataset locations by `ObstructionZLocation`).
 - **`EMPIRICAL` onset.** Dryout starts where the wake boiling number reaches
   its fitted threshold, so the onset scales with the initial wake film flow
   per unit width divided by the heat flux. Matching post-obstruction film
   flow largely fixes the onset for this model.
-- **`VAPORFRIC = CONSTANT` is broken.** In `AbstractFilm.CV`, `C` is now a
-  vector (Haaland friction from the vapor Reynolds number), but the
-  `CONSTANT` branch still does `repmat(C, length(zIdx), nwall)`, giving the
-  wrong size. Anything that evaluates `FVAPOR` fails: `LARGEOBS`, the
-  non-algebraic film momentum models, `THICKHH`. With `ALGEBRAIC` film
-  momentum the upstream solve itself still runs. Fix this before including
-  `CONSTANT` in a search. Re-run errored cache entries with
-  `csRun(..., retryErrors=true)`.
-- **`Obstruction.m` aborts on one failure.** `runCase` calls `solveWallHT`,
-  which throws if the solve did not converge, and an error inside `parfor`
-  stops the whole loop. `csRunOne` catches errors per case.
-- **Stage 1 runs on the Farrell2024 dataset (mode `"pre"`).** That dataset
-  (as used by `projects/Farrell.m`) is a channel ending at the upstream
-  film measurement location (0.403 m, 17 mm before the obstruction center
-  at 0.42 m). It is solved with the three-field solver alone, which is
-  faster and avoids obstruction-solver convergence failures. Heat input per
-  unit area matches the Obstruction cases. Runs are matched by `TestName`.
-  Pre records are cached separately (`results/cache_pre`).
-  The Farrell2024 source xml is now generated from the Obstruction dataset
-  (`+Farrell2024/+data/makeFarrell2024FromObstruction.m`), so both projects
-  share per-run pressure, inlet enthalpy and mass flow. With the old fixed
-  150 kPa pressure the pre and full-solve upstream films differed by several
-  um; after regeneration they agree within 0.2 um.
-- **Runs with suspect upstream film.** PARAM01_01 to _04 and PARAM07_03 were
-  filtered out of Farrell2024 by the experimenter (reason not recorded),
-  so their upstream film is treated as suspect. They are not run in stage
-  1, and `csErrors` leaves their upstream film out of the score by default
+- **`VAPORFRIC = CONSTANT` (fixed, Dec 2026).** `CONSTANT`, `WALLIS` and
+  `WALLISTHICK` use `VAPORFRICCST` (0.005) again; the Haaland-based Wallis
+  forms are `WALLISSMOOTH` / `WALLISTHICKSMOOTH`. `CONSTANT` can now be
+  screened.
+- **Errors are caught per case.** `csRunOne` (and `Dataset.runCase`, since
+  Dec 2026) catch errors per run, so one failure does not stop a batch.
+- **Stage 1 uses the full obstruction solve (changed Dec 2026).** Earlier
+  versions ran stage 1 on the Farrell2024 pre-obstruction dataset (a
+  three-field solve of a channel ending at the upstream measurement) or in
+  an "upstream" mode that copied the first lines of `ObstructionSolver.solve`.
+  Both could drift from the obstruction solver, so both were removed. The
+  segment-1 film of the full solve is interpolated to
+  `PreObsFTMeasZLocation` (0.403 m). Stage 1 now costs about twice as much
+  per case.
+- **Runs with suspect upstream film.** PARAM01_01_L to _04_L and
+  PARAM07_03_L were filtered by the experimenter (reason not recorded), so
+  their upstream film is treated as suspect. They are not run in stage 1,
+  and `csErrors` leaves their upstream film out of the score by default
   (`excludeFTpre`). Their wake and dryout data are still used.
-- **`makeInputFiles` needs obstruction fields for every dataset.**
-  `Dataset.makeInputFiles` writes an obstruction file from `entry.obsWall`
-  and similar fields, which Farrell2024 rows do not have, so
-  `projects/Farrell.m` failed with the old xml (the regenerated xml now
-  carries them). `csRun` copies those fields from the
-  matching Obstruction row for mode `"pre"` (the file is not read by the
-  three-field solve).
-- **Upstream film bias (found before the search).** With the baseline
-  closures, unheated runs are about 25 um thin on average, up to 40 % at
-  high inlet quality, where the model has almost no entrainment. In 34 of
-  45 heated runs the measured film is thicker than the model predicts with
-  zero heat. So the upstream gap is mainly film velocity (wall shear and
-  film friction), not heat distribution. The two-wall geometry cannot help
-  either: equal film on all walls is already the most the heated wall can
-  hold for a given liquid flow.
+- **Upstream film bias (found with the old single-wall setup).** With the
+  baseline closures and the old single 0.096 m wall, unheated runs were
+  about 25 um thin on average, up to 40 % at high inlet quality. This
+  predates the 4-wall geometry (the heated walls now get the measured heat
+  flux, about 33 % more than the single-wall average) and the corrected
+  pressure/Tsat data, so it needs to be checked again.
 - **`FILMCROSSFLOW = FTPOTENTIAL` has a placeholder coefficient.**
   `AbstractFilm.CROSSFLOWW` hardcodes `C = 0.5` kg/(s m^2), chosen only to
   demonstrate the model. For a 20 um thickness difference it moves several
   hundred times less liquid than the heated wall evaporates, so it behaves
   like `NONE`, upstream and in the wake. Screening it in stage 3 at this
   value is not informative. Once the adiabatic film agrees, the plan is
-  to expose `C`, sweep it on the two-wall Farrell2024 geometry
-  (`+data/Farrell2024_two_wall.xml` and the variants with the development
-  section), and see which crossflow form between walls best predicts the
-  heated upstream film.
+  to expose `C`, sweep it on the 4-wall geometry, and see which crossflow
+  form between the heated and unheated walls best predicts the heated
+  upstream film.

@@ -1,6 +1,7 @@
 % Evaluate the upstream film thickness, downstream film thickness, dryout location, dry wake width, and wall temperature response predicted by the two-track solver and
 % compared to Farell2024 obstructed annular flow dataset 
-% Currently only large (2.5mm) obstuction data is included in the dataset. 
+% Data: +Obstruction/+data/Obstructed_Annular_Flow_Data.xlsx ("Joes Data"), small (1.25 mm, *_S) and
+% large (2.5 mm, *_L) obstructions. Measurement locations are absolute z from the channel inlet (see +Obstruction/README.md).
 
 % openstream and openstream-database must be in the MATLAB search path
 
@@ -14,11 +15,16 @@ solver = 'Obstruction';
 import Obstruction.*
 alldata = Obstruction();  % Load all data first
 
-%can add code here to filter out some data runs. See groeneveld project for
-%example
+% Run selection: obstruction size to simulate
+obsSize = "L";                                                             % "L" = large (2.5 mm, *_L runs), "S" = small (1.25 mm, *_S runs), "all" = both
 
-TestName = unique(alldata.dataset.TestName,'stable');                      % Available test names
-runs = 1:length(TestName);
+TestName = string(alldata.dataset.TestName);                               % Available test names (one per dataset row)
+if obsSize == "all"
+    runs = 1:numel(TestName);
+else
+    runs = find(endsWith(TestName, "_" + obsSize)).';                      % Dataset rows of the selected obstruction size
+end
+fprintf('Running %d of %d runs (obstruction size: %s)\n', numel(runs), numel(TestName), obsSize);
 
 % Input models and options
 opts = alldata.inputOptions();                                             % Initilize input options structure
@@ -38,10 +44,10 @@ opts.model.TPFM = "SLIP";                                                  % Two
 opts.model.OAFENTRAINED  = 'EQUILIBRIUM';                                  % Entrained model at onset of annular flow
 opts.model.OAFDROPRATIO  =  0.001;                                         % Ratio of Drops to film at OAF
 opts.model.DEPOSITION    = 'OKAWA';                                        % Drop deposition model
-opts.model.ENTRAINMENT   = 'OKAWAMFVAL';                                      % Film entrainment model
+opts.model.ENTRAINMENT   = 'OKAWARD';                                      % Film entrainment model
 %opts.model.OKAWACOEFS    = [320 0 0.0310 2.3 0.0675 1 0.2950 0.5];
 opts.model.MOMENTFILM    = 'ALGEBRAIC';                                    % Film momentum conservation model
-opts.model.THINFILMFRIC  = 'LAMINAR';                                        % Thin film wall friction model
+opts.model.THINFILMFRIC  = 'TRACE';                                        % Thin film wall friction model
 opts.model.THINFILMTHICK = 5E-6;                                           % Minimum Film Thickness
 opts.model.VAPORFRIC = 'WALLISTHICK';                                      % Interfacial friction factor model
 opts.model.OAFTRANSITION = [0.1 -0.1];                                     % Onset of annular flow transition smoothing coefficients
@@ -52,7 +58,7 @@ opts.model.OBSWSPLIT = 'BASEFILM';                                         % Mas
 opts.model.OBSWSPLITCOEF = 0.53;                                           % Scalar value for film mass division at the obstruction
 opts.model.VELPROFILE = 'UNIFORM';                                         % Film velocity profile used to compute mass flow rate of basefilm in OBSWSPLIT
 opts.model.WAKEWIDTH = 'LARGEOBS';                                         % Wake width model
-opts.model.BASEYPLUS = 8;                                                  % Base film Y plus, used for HTC calc
+opts.model.BASEYPLUS = 10;                                                  % Base film Y plus, used for HTC calc
 opts.model.MNODEHT = 125;                                                  % Number of nodes in HT model in lateral direction
 opts.model.NNODEHT = 125;                                                  % Number of nodes in HT model in the wall normal direction
 opts.model.FILMCROSSFLOW = 'NONE';                                         % Film crossflow model
@@ -78,6 +84,7 @@ if isempty(gcp('nocreate'))                                                %Crea
     parpool("Processes", 6);
 end
 
+tic                                                                        % start timing the runs
 parfor i = 1:length(runs)
     
     % Initialize

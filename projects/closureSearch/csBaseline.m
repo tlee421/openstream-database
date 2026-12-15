@@ -14,17 +14,19 @@ opts.model.NNODESWAKE    = 51;
 % Mixture model
 opts.model.VOID          = "SLIP";
 opts.model.SLIP          = 1.0;
+opts.model.TPFM          = "SLIP";
 
 % Three-field model
 opts.model.OAFENTRAINED  = "EQUILIBRIUM";
 opts.model.OAFDROPRATIO  = 0.001;
 opts.model.DEPOSITION    = "OKAWA";
-opts.model.ENTRAINMENT   = "OKAWACT";
+opts.model.ENTRAINMENT   = "OKAWAMFVAL";
 opts.model.MOMENTFILM    = "ALGEBRAIC";
 opts.model.THINFILMFRIC  = "TRACE";
 opts.model.THINFILMTHICK = 5E-6;
 opts.model.VAPORFRIC     = "WALLISTHICK";
 opts.model.OAFTRANSITION = [0.1 -0.1];
+opts.model.FWLAM         = 16;
 
 % Obstruction model
 opts.model.OBSWSPLIT     = "BASEFILM";
